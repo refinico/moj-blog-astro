@@ -5,6 +5,7 @@ pubDate: "2026-12-04"
 tags: ["AI", "Kariera", "ForwardDeployedEngineer", "Wdrożenia", "Umiejętności"]
 draft: false
 sourceDraftId: "d992a40b-aed8-48cd-98b8-20d27efe110a"
+heroImage: "../../assets/graphic-f0dda8e0-e5c9-4b2c-91c7-6541a2927ea5.jpg"
 ---
 
 ## Czego się dowiesz

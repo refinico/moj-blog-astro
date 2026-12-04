@@ -5,6 +5,7 @@ pubDate: "2026-12-04"
 tags: ["AI", "Claude", "Artefakty", "Bezpieczeństwo", "Produktywność"]
 draft: false
 sourceDraftId: "fe69412d-12d2-448f-b5f6-74672f4dddcc"
+heroImage: "../../assets/graphic-84239681-e904-4527-b007-26c5d74f7448.jpg"
 ---
 
 ## Czego się dowiesz
