@@ -4,7 +4,7 @@ description: "86% ludzi używa AI w pracy, ale tylko 24% robi to dobrze. Okiem P
 pubDate: "2026-11-25"
 tags: ["AI", "AdopcjaAI", "ProductOwner", "Produktywność", "ChangeManagement"]
 draft: false
-sourceDraftId: "52b16fd2-8b0c-4350-8715-88930628dee8"
+sourceDraftId: "e50efc70-8285-45f3-ac97-2f3e0ebe0b8f"
 heroImage: "../../assets/52b16fd2-8b0c-4350-8715-88930628dee8.jpg"
 ---
 

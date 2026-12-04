@@ -4,6 +4,7 @@ description: "Forward Deployed Engineer to najszybciej rosnąca rola w AI. Okiem
 pubDate: "2026-12-04"
 tags: ["AI", "Kariera", "ForwardDeployedEngineer", "Wdrożenia", "Umiejętności"]
 draft: false
+sourceDraftId: "d992a40b-aed8-48cd-98b8-20d27efe110a"
 ---
 
 ## Czego się dowiesz

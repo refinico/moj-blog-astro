@@ -4,6 +4,7 @@ description: "Claude pozwala zainstalować artefakt jak zwykły program na Macu 
 pubDate: "2026-12-04"
 tags: ["AI", "Claude", "Artefakty", "Bezpieczeństwo", "Produktywność"]
 draft: false
+sourceDraftId: "fe69412d-12d2-448f-b5f6-74672f4dddcc"
 ---
 
 ## Czego się dowiesz
