@@ -58,17 +58,19 @@ MIT policzyło, jak to się kończy. Tylko około 5% firmowych pilotaży GenAI d
 
 W tym samym raporcie jest ważna wskazówka. Wygrywają firmy, w których adopcję niosą kierownicy zespołów, a nie tylko centralny dział AI.
 
-## Co u mnie działa
+## Co u nas działa
 
-Podchodzę do AI jak do każdego innego produktu. Najpierw użytkownik i jego problem, dopiero potem funkcje.
+Do AI podchodzimy jak do każdego innego produktu. Najpierw użytkownik i jego problem, dopiero potem funkcje.
 
-1. **Zaczynam od problemu, nie od narzędzia.** Pytam zespół, co go najbardziej męczy w tygodniu, i dopiero tam szukam miejsca dla AI.
+1. **Zaczynamy od problemu, nie od narzędzia.** Pytamy zespół, co go najbardziej męczy w tygodniu, i dopiero tam szukamy miejsca dla AI.
 2. **Każda rola dostaje swoje przykłady.** Księgowa i handlowiec mają zupełnie inne problemy, więc jeden webinar dla wszystkich nie wystarczy.
-3. **Pierwszy sukces planuję na pierwszy tydzień.** Jedno konkretne zadanie, które robi się szybciej, przekonuje bardziej niż dziesięć slajdów o potencjale.
-4. **W każdym zespole szukam jednej osoby, która już „załapała”.** Kolega zza biurka pokazuje swoje przykłady skuteczniej niż centrala.
-5. **Liczę głębokość użycia, a nie liczbę licencji.** Tysiąc kont, które tylko streszczają maile, to koszt, a nie transformacja.
+3. **Pierwszy sukces planujemy na pierwszy tydzień.** Jedno konkretne zadanie, które robi się szybciej, przekonuje bardziej niż dziesięć slajdów o potencjale.
+4. **W każdym zespole szukamy jednej osoby, która już „załapała”.** Kolega zza biurka pokazuje swoje przykłady skuteczniej niż centrala.
+5. **Liczymy głębokość użycia, a nie liczbę licencji.** Tysiąc kont, które tylko streszczają maile, to koszt, a nie transformacja.
 
-A jedna miara wystarczy na start. Jeśli po pierwszym tygodniu nikt nie zaoszczędził choćby godziny (o Discordio, choćby minuty!), narzędzie przegrało.
+A jedna miara wystarczy na start. Jeśli po pierwszym tygodniu nikt nie zaoszczędził choćby godziny, narzędzie przegrało.
+
+W raporcie Skillsoft prawie 6 na 10 pracowników wskazuje brak czasu jako główną przeszkodę w nauce nowych umiejętności. Dlatego pierwszy use case musi oddawać czas, a nie go zabierać.
 
 > **„Licencja to jeszcze nie adopcja.”**
 
@@ -76,7 +78,6 @@ Ludziom nie brakuje kolejnego szkolenia z promptów. Brakuje im odpowiedzi na pr
 
 A u Was: co sprawiło, że zespół naprawdę przekonał się do AI?
 
-W raporcie Skillsoft prawie 6 na 10 pracowników wskazuje brak czasu jako główną przeszkodę w nauce nowych umiejętności. Dlatego pierwszy use case musi oddawać czas, a nie go zabierać.
 
 ## One shot, jednym strzałem
 

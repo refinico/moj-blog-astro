@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "audit": "node scripts/audit.mjs",
-    "astro": "astro"
+    "astro": "astro",
+    "lint:content": "node scripts/lint-content.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",

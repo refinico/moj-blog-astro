@@ -1,6 +1,6 @@
 ---
-title: "Claude i język polski: relacja użytkownika, dokumentacja i jedna ważna różnica"
-description: "We wrześniu 2026 roku Claude miał zacząć rozumieć polecenia głosowe po polsku."
+title: "Claude mówi po polsku? Tak, ale nie wszędzie"
+description: "Ktoś dyktuje Claude po polsku i jest zachwycony. Dokumentacja mówi coś innego. Sprawdzamy, gdzie polski działa oficjalnie i co to znaczy dla zespołu."
 pubDate: "2026-10-26"
 tags: ["AI", "Claude", "JęzykPolski", "Dokumentacja", "Produktywność"]
 draft: false
@@ -10,33 +10,78 @@ heroImage: "../../assets/6d833d64-1c92-473d-8eb1-a93cd4b2b701.jpg"
 
 ## Czego się dowiesz
 
-- Polskiego nie ma na oficjalnej liście języków trybu głosowego
-- Jedynym oficjalnym miejscem jest dyktowanie w Claude Code z kodem pl
-- Interfejs, język mówiony i język odpowiedzi to trzy ustawienia
-- Transkrypcja dyktowania idzie na serwery Anthropic
-- Rozmowa głosowa pozwala dopytać, dyktowanie kończy się poleceniem
+- Skąd wziął się zachwyt nad Claude po polsku
+- Co na to dokumentacja (spoiler: polskiego brak na liście)
+- Jedyne miejsce, gdzie polski jest wymieniony wprost
+- Dlaczego „głos” to tak naprawdę kilka różnych funkcji
+- Co sprawdzić, zanim obiecasz zespołowi rozmowę głosową po polsku
 
-We wrześniu 2026 roku Claude miał zacząć rozumieć polecenia głosowe po polsku. Autor relacji z 26 października pisze, że początkowo odpowiadał z komicznym amerykańskim akcentem, który później prawie zniknął.
+## Sekretarz z amerykańskim akcentem
 
-Wpis na [Rewolucji AI](https://rewolucjaai.com/2026/10/26/claude-sekretarz-glosowy-po-polsku/) opowiada o powrocie do starych, dobrych nawyków: Kalendarz, listy zadań i dyktowanie, gdy ręce są zajęte. Autor kilka miesięcy wcześniej zbudował własne narzędzie do mówienia do Claude'a po polsku, bo funkcji nie było. Gdy pojawiła się w produkcie, dodatek zniknął z jego dnia. To świetna ilustracja tego, jak wygląda prawdziwe wdrożenie: nie „dodaliśmy głosu”, tylko zniknął irytujący krok.
+Pod koniec października na Rewolucji AI pojawiła się fajna relacja. Autor pisze, że od września Claude rozumie jego polecenia głosowe po polsku.
 
-Weryfikacja potwierdziła część opisu technicznego. [Centrum pomocy Claude](https://support.claude.com/en/articles/11101966-use-voice-mode) opisuje tryb głosowy jako funkcję beta dostępną na telefonie, komputerze i w przeglądarce oraz wyraźnie rozdziela język interfejsu od języka mówionego. [Aktualizacja z lipca 2026](https://claude.com/resources/articles/think-through-hard-problems-in-voice-mode) wymienia jedenaście języków trybu głosowego — angielski, francuski, niemiecki, hindi, indonezyjski, włoski, japoński, koreański, portugalski brazylijski i dwie odmiany hiszpańskiego. Polskiego na tej liście nie ma.
+Na początku odpowiadał z komicznym amerykańskim akcentem. Potem akcent prawie zniknął.
 
-Pierwsza korekta jest więc zasadnicza. Wersja v1 przedstawiła „Claude zaczął słuchać po polsku” jako fakt potwierdzony. Tymczasem [zestawienie z 6 listopada 2026](https://instytut.ai/claude-po-polsku/) wskazuje, że polskiego nie ma w oficjalnych listach trybu głosowego ani dyktowania w aplikacji mobilnej. Jedynym miejscem, gdzie polski jest oficjalnie wymieniony, jest [dyktowanie w Claude Code](https://code.claude.com/docs/en/voice-dictation) z kodem `pl`. Odpowiednio należy pisać: „autor relacjonuje, że działa to w jego przypadku; producent nie potwierdził tego w dokumentacji trybu głosowego”.
+Autor wrócił do starych, dobrych nawyków: kalendarz, listy zadań i dyktowanie, kiedy ręce są zajęte.
 
-Druga korekta dotyczy zdania „Anthropic nic nie ogłosił”. To, że autor nie znalazł informacji w dokumentacji, nie jest dowodem braku komunikatu. Bezpieczniej powiedzieć, że publiczna dokumentacja nie potwierdza tej zmiany.
+Najciekawsze? Kilka miesięcy wcześniej sam zbudował sobie narzędzie do mówienia do Claude po polsku, bo takiej funkcji nie było. Kiedy pojawiła się w produkcie, jego dodatek po prostu zniknął z dnia.
 
-Grill dotyczy rozdzielenia dwóch doświadczeń. Na komputerze autor chce dyktować, nie rozmawiać — mówi zdanie, które ma zostać wykonane. W telefonie tryb głosowy oznacza rozmowę z odpowiedzią na głos. [Dokumentacja dyktowania Claude Code](https://code.claude.com/docs/en/voice-dictation) dodaje szczegół techniczny: transkrypcja odbywa się na serwerach Anthropic, wymaga konta claude.ai i lokalnego mikrofonu, a język ustawia się osobno od języka odpowiedzi. To trzy różne produkty pod jednym hasłem „głos".
+**Tak wygląda prawdziwe wdrożenie.** Nie „dodaliśmy głos”, tylko zniknął irytujący krok.
 
-Warto dodać jedną praktyczną różnicę: w trybie głosowym na telefonie można dopytać i wrócić do wątku, natomiast dyktowanie na komputerze kończy się na jednym poleceniu. To dwa różne modele interakcji i dwa różne sposoby oceny, czy funkcja działa.
+## A co na to dokumentacja?
 
-Praktyczny wniosek jest dość pragmatyczny. Zanim wpiszesz nową funkcję do planu, sprawdź ją na żywo i sprawdź dokumentację — zwłaszcza listę obsługiwanych języków. Jeśli zespół pracuje po polsku, najpewniej obsługiwane jest dyktowanie w Claude Code, nie tryb rozmowy głosowej. Różnica ma znaczenie przy wyborze kanału, szkoleniu użytkowników i obietnicach składanych klientowi.
+I tu robi się ciekawie.
 
+Centrum pomocy Claude opisuje tryb głosowy jako funkcję beta na telefonie, komputerze i w przeglądarce. Lipcowa aktualizacja wymienia jedenaście języków trybu głosowego: angielski, francuski, niemiecki, hindi, indonezyjski, włoski, japoński, koreański, portugalski brazylijski i dwie odmiany hiszpańskiego.
 
-Sprawdź dokumentację obsługiwanych języków, zanim obiecasz zespołowi rozmowę głosową po polsku.
+Polskiego tam nie ma.
+
+Zestawienie Instytutu AI z 6 listopada mówi to samo: polskiego brak na oficjalnych listach trybu głosowego i dyktowania w aplikacji mobilnej.
+
+Uczciwie brzmi to więc tak: autorowi działa, ale producent nie potwierdza tego w dokumentacji.
+
+I jeszcze jedno. To, że czegoś nie ma w dokumentacji, nie znaczy, że Anthropic nic nie ogłosił. Znaczy tylko, że publiczna dokumentacja tej zmiany nie potwierdza.
+
+## Jedno miejsce, gdzie polski jest na papierze
+
+Jest takie jedno: **dyktowanie w Claude Code**, z kodem języka `pl`.
+
+Dokumentacja dodaje kilka szczegółów:
+
+- transkrypcja idzie na serwery Anthropic,
+- potrzebujesz konta claude.ai i mikrofonu,
+- język dyktowania ustawiasz osobno od języka odpowiedzi.
+
+## „Głos” to kilka różnych rzeczy
+
+Pod jednym hasłem kryją się trzy osobne ustawienia: język interfejsu, język, którym mówisz, i język odpowiedzi.
+
+Są też dwa zupełnie różne sposoby pracy:
+
+- **Rozmowa na telefonie.** Mówisz, Claude odpowiada na głos, możesz dopytać i wrócić do wątku.
+- **Dyktowanie na komputerze.** Mówisz zdanie, które ma zostać wykonane. Jedno polecenie i koniec.
+
+To dwa różne produkty. I dwa różne sposoby sprawdzania, czy działają.
+
+> **„Działa u kogoś” to jeszcze nie „działa u nas”.**
+
+## Co sprawdzamy, zanim wpiszemy to do planu
+
+1. **Testujemy na żywo.** Własnym głosem, na własnym sprzęcie.
+2. **Czytamy listę obsługiwanych języków.** Dokumentację, a nie relację z bloga.
+3. **Rozdzielamy rozmowę od dyktowania.** Zespół pracujący po polsku najpewniej skorzysta dziś z dyktowania w Claude Code, a nie z rozmowy głosowej.
+4. **Nie obiecujemy więcej, niż mówi dokumentacja.** Od tego zależy wybór kanału, szkolenie ludzi i to, co mówimy klientowi.
+
+A Wy? Mówicie już do Claude po polsku? Działa Wam rozmowa, czy tylko dyktowanie?
+
+## One shot, jednym strzałem
+
+- Polski działa oficjalnie w dyktowaniu Claude Code, a rozmowa głosowa po polsku to na razie relacja użytkownika, nie obietnica producenta.
+
 ## Źródła i linki
-1. [Claude w końcu stał się sekretarzem głosowym po polsku](https://rewolucjaai.com/2026/10/26/claude-sekretarz-glosowy-po-polsku/) — Rewolucja AI, 2026-10-26.
-2. [Use voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode) — Claude Help Center, 2026.
-3. [Think through hard problems in voice mode](https://claude.com/resources/articles/think-through-hard-problems-in-voice-mode) — Claude / Anthropic, 2026-07-23.
-4. [Claude po polsku: co działa, czego brakuje i jak obejść](https://instytut.ai/claude-po-polsku/) — Instytut AI, 2026-11-06.
-5. [Voice dictation](https://code.claude.com/docs/en/voice-dictation) — Claude Code Docs, 2026.
+
+1. [Claude w końcu stał się sekretarzem głosowym po polsku](https://rewolucjaai.com/2026/10/26/claude-sekretarz-glosowy-po-polsku/), Rewolucja AI, 2026-10-26.
+2. [Use voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode), Claude Help Center, 2026.
+3. [Think through hard problems in voice mode](https://claude.com/resources/articles/think-through-hard-problems-in-voice-mode), Claude / Anthropic, 2026-07-23.
+4. [Claude po polsku: co działa, czego brakuje i jak obejść](https://instytut.ai/claude-po-polsku/), Instytut AI, 2026-11-06.
+5. [Voice dictation](https://code.claude.com/docs/en/voice-dictation), Claude Code Docs, 2026.
