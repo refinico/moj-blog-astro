@@ -14,7 +14,7 @@ draft: false
 - Jakie umiejętności będą potrzebne przy kliencie (spoiler: nie tylko Python)
 - Gdzie jest haczyk i o co pytać, zanim weźmiesz taką pracę
 
-## Siadasz u klienta. I zostajesz
+## Siadasz u klienta i zostajesz, aż AI działa na produkcji
 
 Forward Deployed Engineer siada z klientem, znajduje proces, który warto zautomatyzować, i uruchamia system AI w narzędziach klienta.
 
