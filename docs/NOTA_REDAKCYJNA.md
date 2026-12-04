@@ -2,7 +2,7 @@
 
 Wersja 2.0 z 4 grudnia 2026. Obowiązuje wszystkie nowe wpisy na blogu i każdy wpis, który poprawiamy.
 Wzorcowe wpisy: `2026-11-24-ludzie-umieja-pisac-prompty-nie-wiedza-po-co.md`,
-`2026-12-04-forward-deployed-engineer-ktos-musi-usiasc-przy-biurku-klienta.md`,
+`2026-12-03-forward-deployed-engineer-ktos-musi-usiasc-przy-biurku-klienta.md`,
 `2026-10-26-claude-i-jezyk-polski-relacja-uzytkownika-dokumentacja-i-jed.md`.
 
 Automatyczna kontrola: `npm run lint:content` (skrypt `scripts/lint-content.mjs`).

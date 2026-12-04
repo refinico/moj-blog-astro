@@ -9,6 +9,10 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
 	site: process.env.SITE_URL || 'https://agentpmo.pl',
 	integrations: [mdx(), sitemap()],
+	// Stare adresy wpisów po zmianie nazwy pliku: linki udostępnione wcześniej dalej działają.
+	redirects: {
+		'/blog/2026-12-04-forward-deployed-engineer-ktos-musi-usiasc-przy-biurku-klienta': '/blog/2026-12-03-forward-deployed-engineer-ktos-musi-usiasc-przy-biurku-klienta/',
+	},
 	vite: {
 		plugins: [tailwindcss()],
 	},
