@@ -29,6 +29,11 @@ Czas czytania liczy `getReadingTime()` z `src/utils/posts.ts` (słowa / 200).
 Nazwy plików: małe litery, myślniki zamiast spacji, bez polskich znaków. Plik staje się adresem
 `/blog/<nazwa-pliku>/`.
 
+**Treść wpisów:** obowiązuje `docs/NOTA_REDAKCYJNA.md` (głos „my”, zero myślników w treści, zero kulis
+redakcji typu „wersja v1” czy „grill”, ludzkie nagłówki, pytanie do czytelników, „One shot”).
+Gotowy prompt do pisania: `docs/PROMPT_WPIS_10_NA_10.md`. Przed commitem nowego wpisu uruchom
+`npm run lint:content -- src/content/blog/<plik>.md` i popraw wszystkie BŁĘDY.
+
 ## 2. Komendy
 
 ```bash
