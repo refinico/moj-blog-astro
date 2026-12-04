@@ -1,5 +1,5 @@
 ---
-title: "Ludzie umieją pisać prompty. Nie wiedzą, po co"
+title: "Ludzie umieją pisać prompty, tylko nie wiedzą, co AI ma za nich zrobić"
 description: "86% ludzi używa AI w pracy, ale tylko 24% robi to dobrze. Okiem Product Ownera: dlaczego adopcja AI przegrywa z brakiem use case'ów i co z tym zrobić."
 pubDate: "2026-11-25"
 tags: ["AI", "AdopcjaAI", "ProductOwner", "Produktywność", "ChangeManagement"]
