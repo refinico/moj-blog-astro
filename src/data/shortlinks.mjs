@@ -12,6 +12,7 @@
  */
 export const shortLinks = {
 	'/go/scrum-umarl-niech-zyje-scrum': '/blog/2026-12-07-scrum-umarl-niech-zyje-scrum/',
+	'/go/forward-deployed-engineer': '/blog/2026-12-03-forward-deployed-engineer-ktos-musi-usiasc-przy-biurku-klienta/',
 };
 
 for (const [from, to] of Object.entries(shortLinks)) {
