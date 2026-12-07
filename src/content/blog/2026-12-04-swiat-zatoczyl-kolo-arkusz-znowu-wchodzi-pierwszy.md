@@ -5,6 +5,7 @@ pubDate: "2026-12-04"
 tags: ["AI", "Claude", "Arkusze", "Automatyzacja", "Bezpieczeństwo"]
 draft: false
 sourceDraftId: "a109583e-402d-4270-8983-778756038227"
+heroImage: "../../assets/a109583e-402d-4270-8983-778756038227.jpg"
 ---
 
 ## Czego się dowiesz
