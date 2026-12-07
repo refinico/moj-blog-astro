@@ -1,7 +1,7 @@
 ---
 title: "Świat zatoczył koło. Arkusz znowu wchodzi do firmy pierwszy"
 description: "Excel podbił biura w latach 80. Dziś Claude Sheets, agenci w Excelu i automaty robią to samo z AI. Co realnie potrafią, gdzie czają się błędy i dlaczego warto wskoczyć do tej wody teraz."
-pubDate: "2026-12-04"
+pubDate: "2026-12-03"
 tags: ["AI", "Claude", "Arkusze", "Automatyzacja", "Bezpieczeństwo"]
 draft: false
 sourceDraftId: "a109583e-402d-4270-8983-778756038227"
