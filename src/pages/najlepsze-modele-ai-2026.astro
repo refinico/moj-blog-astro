@@ -1,0 +1,1974 @@
+---
+import cover from '../assets/cover-models.png';
+import ModelScatter from '../components/ModelScatter.astro';
+import {
+	EFFORT,
+	EFFORT_LEVELS,
+	HIGHLIGHTS,
+	MEASURES,
+	MODELS,
+	PROVIDERS,
+	RANKINGS,
+	STAN_NA,
+	STAN_NA_ISO,
+	aaUrl,
+	calculatorData,
+	footnote,
+	model,
+	pl,
+	priceLabel,
+	priceUrl,
+	provider,
+	releaseLabel,
+	usd,
+} from '../data/modele-ai-2026';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedPosts } from '../utils/posts';
+
+const title = 'Najlepsze modele AI 2026: ceny, rankingi i porównanie | Refinico AI Daily';
+const description = `Porównanie ${MODELS.length} modeli AI: ceny API za milion tokenów, okna kontekstu, wyniki Artificial Analysis i Arena oraz kalkulator kosztów. Stan na grudzień 2026.`;
+
+const fable = model('claude-fable-5-2');
+const astra = model('gpt-6-2-astra');
+const sol = model('gpt-6-2-sol');
+const hydrogen = model('gemini-4-hydrogen');
+const opus = model('claude-opus-5-5');
+const sonnet = model('claude-sonnet-5-5');
+const haiku = model('claude-haiku-5-5');
+const dsFlash = model('deepseek-v4-1-flash');
+const kimi = model('kimi-k3-1-pro');
+const scout = model('llama-4-scout');
+
+const effort = (id: string, level: (typeof EFFORT_LEVELS)[number]) => {
+	const row = EFFORT.find((e) => e.id === id);
+	const step = row?.steps[EFFORT_LEVELS.indexOf(level)];
+	if (!step) throw new Error(`Brak wariantu ${level} dla ${id}`);
+	return step;
+};
+const fableHigh = effort('claude-fable-5-2', 'High');
+const fableMax = effort('claude-fable-5-2', 'Max');
+const solHigh = effort('gpt-6-2-sol', 'High');
+const sonnetMax = effort('claude-sonnet-5-5', 'Max');
+const opusMax = effort('claude-opus-5-5', 'Max');
+
+const priced = MODELS.filter((m) => m.output);
+const outMin = Math.min(...priced.map((m) => m.output!.from ?? m.output!.value));
+const outMax = Math.max(...priced.map((m) => m.output!.value));
+const bigContext = MODELS.filter((m) => m.contextTokens >= 1_000_000).length;
+const openCount = MODELS.filter((m) => m.openWeights).length;
+const closedCount = MODELS.length - openCount;
+
+const stats = [
+	{ value: String(MODELS.length), label: `modeli od ${PROVIDERS.length} dostawców` },
+	{ value: `${usd(outMin)} do ${pl(outMax, 0)} USD`, label: 'za milion tokenów wyjścia' },
+	{ value: `${bigContext} z ${MODELS.length}`, label: 'z oknem co najmniej 1M tokenów' },
+	{ value: `${openCount} z ${MODELS.length}`, label: 'z otwartymi wagami' },
+];
+
+const toc = [
+	{ href: '#w-skrocie', label: 'W skrócie' },
+	{ href: '#do-czego', label: 'Do czego' },
+	{ href: '#tabela', label: 'Tabela' },
+	{ href: '#jakosc-a-koszt', label: 'Jakość a koszt' },
+	{ href: '#kalkulator', label: 'Kalkulator' },
+	{ href: '#rankingi', label: 'Rankingi' },
+	{ href: '#pomiary', label: 'Pomiary' },
+	{ href: '#haczyki', label: 'Haczyki' },
+	{ href: '#zrodla', label: 'Źródła' },
+];
+
+const takeaways = [
+	{
+		title: 'Szczyt rankingu słono kosztuje',
+		text: `Claude Fable 5.2 ma najwyższy Indeks AA: ${pl(fable.aa!.index)} pkt. Jedno zadanie testowe kosztuje jednak ${usd(fable.aa!.costPerTask)} USD, a GPT-6.2 Astra zdobywa ${pl(astra.aa!.index)} pkt za ${usd(astra.aa!.costPerTask)} USD.`,
+	},
+	{
+		title: 'Najwięcej jakości za dolara',
+		text: `GPT-6.2 Sol daje ${pl(sol.aa!.index)} pkt za ${usd(sol.aa!.costPerTask)} USD za zadanie. Gemini 4 Hydrogen: ${pl(hydrogen.aa!.index)} pkt za ${usd(hydrogen.aa!.costPerTask)} USD i darmowy próg na testy.`,
+	},
+	{
+		title: 'Każdy ranking ma innego lidera',
+		text: 'Ludzie w Arena najchętniej wybierają Gemini 4 Carbon, w budowie stron wygrywa Claude Opus 5.5, a najwięcej tokenów przerabia DeepSeek-V4.1-Flash.',
+	},
+	{
+		title: 'Otwarte wagi gonią czołówkę',
+		text: `Kimi K3.1 Pro to najlepszy model z otwartymi wagami w Indeksie AA (${pl(kimi.aa!.index)} pkt). W Terminal-Bench 4.0 ma najwyższy wynik w całym zestawieniu: ${pl(HIGHLIGHTS.kimiTerminalBench)}%.`,
+	},
+];
+
+const useCases = [
+	{
+		label: 'Najtrudniejsze problemy',
+		pick: fable,
+		why: `Najwyższy wynik w Indeksie AA i ${pl(HIGHLIGHTS.fableHleDiamond)}% w HLE-Diamond, najtrudniejszym teście wiedzy w Indeksie.`,
+		alt: 'GPT-6.2 Astra, gdy liczy się koszt zadania.',
+	},
+	{
+		label: 'Kod i agenci',
+		pick: opus,
+		why: `W Arena WebDev ma tyle samo punktów co Fable 5.2, a za token płacimy o połowę mniej: ${pl(opus.input!.value, 0)} / ${pl(opus.output!.value, 0)} USD.`,
+		alt: `Claude Sonnet 5.5, trzeci w WebDev, za ${pl(sonnet.input!.value, 0)} / ${pl(sonnet.output!.value, 0)} USD.`,
+	},
+	{
+		label: 'Codzienna praca zespołu',
+		pick: sol,
+		why: `Na poziomie High daje ${pl(solHigh.index)} pkt za ${usd(solHigh.cost)} USD za zadanie. Dobry punkt startu dla asystentów i automatyzacji.`,
+		alt: `Gemini 4 Hydrogen, gdy liczy się szybkość (${hydrogen.aa!.speed} tok./s).`,
+	},
+	{
+		label: 'Duże wolumeny',
+		pick: dsFlash,
+		why: `${usd(dsFlash.input!.value)} / ${usd(dsFlash.output!.value)} USD poza szczytem, ${dsFlash.aa!.speed} tok./s i otwarte wagi.`,
+		alt: `Claude Haiku 5.5 za ${usd(haiku.input!.value)} / ${usd(haiku.output!.value)} USD, gdy prompt nie przekracza 100K tokenów.`,
+	},
+	{
+		label: 'Własny serwer lub laptop',
+		pick: model('inkling-2-mini'),
+		why: '26,4 mld parametrów, z czego 3,4 mld aktywnych, i około 20 GB pamięci. Od premiery działa w Ollama, vLLM i SGLang.',
+		alt: 'większe otwarte modele: Kimi K3.1 Pro i DeepSeek-V4.1-Flash.',
+	},
+	{
+		label: 'Bardzo długie dokumenty',
+		pick: scout,
+		why: `${scout.context} tokenów okna w specyfikacji, od ${usd(scout.input!.from ?? scout.input!.value)} USD za milion tokenów wejścia.`,
+		alt: 'wśród zamkniętych Claude i Gemini 4 liczą jedną stawkę aż do 1M tokenów.',
+	},
+];
+
+const gotchas = [
+	{
+		title: 'Długi prompt zmienia cennik.',
+		text: 'GPT-6.2 i GPT-6.1 drożeją powyżej 272K tokenów wejścia, a Claude Haiku 5.5 powyżej 100K. Fable, Opus, Sonnet i Gemini 4 liczą jedną stawkę aż do 1M.',
+	},
+	{
+		title: 'Szczyt DeepSeek to polski poranek.',
+		text: 'Zimą w dni robocze od 7:00 do 11:00 (i nocą od 2:00 do 5:00) stawki są dwa razy wyższe. Zadania wsadowe puszczamy po południu.',
+	},
+	{
+		title: 'Darmowy próg płaci się danymi.',
+		text: 'Google wykorzystuje dane z darmowego progu Gemini do ulepszania swoich produktów. Danych klientów tam nie wysyłamy.',
+	},
+	{
+		title: 'Cenniki zmieniają się co kilka tygodni.',
+		text: 'Google wygasza Gemini 4 Argon 15 grudnia 2026, a od 1 stycznia 2027 podwaja ceny Gemini 3.8 Flash.',
+	},
+	{
+		title: 'Otwarte wagi to nie zawsze open source.',
+		text: 'Inkling 2 Mini ma licencję Apache 2.0, ale Muse Spark Open i Kimi K3 mają własne licencje. Czytamy je przed wdrożeniem w firmie.',
+	},
+	{
+		title: 'Cache działa tylko przy powtarzalnym początku promptu.',
+		text: 'Odczyt z cache kosztuje ułamek stawki wejścia, ale tylko dla identycznego prefiksu. Modele Gemini 4 obsługują wyłącznie cache automatyczny.',
+	},
+];
+
+const practice = [
+	{
+		title: 'Zaczynamy od średniej półki.',
+		text: 'GPT-6.2 Sol, Gemini 4 Hydrogen albo Claude Sonnet 5.5 na niższym poziomie wysiłku. Topowy model dostaje tylko trudne przypadki.',
+	},
+	{
+		title: 'Liczymy koszt zadania, nie tokenu.',
+		text: 'Bierzemy 50 prawdziwych zadań z backlogu i mierzymy koszt oraz jakość na dwóch lub trzech modelach.',
+	},
+	{
+		title: 'Ustawiamy wysiłek świadomie.',
+		text: 'Różnica między High a Max to często kilka punktów i kilka razy wyższy rachunek.',
+	},
+	{
+		title: 'Włączamy cache i tryb wsadowy.',
+		text: 'U Google, Anthropic i OpenAI tryb wsadowy kosztuje połowę stawki, a odczyt z cache to ułamek ceny wejścia.',
+	},
+	{
+		title: 'Sprawdzamy datę przy każdej liczbie.',
+		text: `Rankingi i cenniki zmieniają się co kilka tygodni, a ta strona pokazuje stan na ${STAN_NA}.`,
+	},
+];
+
+const sources = [
+	{
+		group: 'Cenniki',
+		items: [
+			{ who: 'Google', what: '„Gemini API pricing”', when: 'stan na 8.12.2026', url: provider('google').url },
+			{ who: 'Anthropic', what: '„Pricing”', when: 'stan na 8.12.2026', url: provider('anthropic').url },
+			{ who: 'OpenAI', what: '„API pricing”', when: 'stan na 8.12.2026', url: provider('openai').url },
+			{ who: 'DeepSeek', what: '„Models & Pricing”', when: 'stan na 8.12.2026', url: provider('deepseek').url },
+			{ who: 'Z.ai', what: '„Pricing”', when: 'stan na 8.12.2026', url: provider('zai').url },
+			{ who: 'Moonshot AI', what: '„Kimi API pricing”', when: 'stan na 8.12.2026', url: provider('moonshot').url },
+			{
+				who: 'OpenRouter',
+				what: 'ceny dostawców hostujących modele z otwartymi wagami',
+				when: 'stan na 8.12.2026',
+				links: MODELS.filter((m) => m.priceUrl?.startsWith('https://openrouter.ai')).map((m) => ({
+					label: m.name,
+					url: m.priceUrl!,
+				})),
+			},
+		],
+	},
+	{
+		group: 'Pomiary i rankingi',
+		items: [
+			{
+				who: 'Artificial Analysis',
+				what: '„Artificial Analysis Intelligence Index v5”',
+				when: '27.10.2026',
+				url: 'https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5',
+			},
+			{ who: 'Artificial Analysis', what: '„LLM Leaderboard”', when: 'odczyt 8.12.2026', url: 'https://artificialanalysis.ai/leaderboards/models' },
+			{ who: 'Arena', what: '„Text Arena”', when: '22.11.2026', url: 'https://arena.ai/leaderboard/text' },
+			{ who: 'Arena', what: '„Code Arena: WebDev”', when: '4.12.2026', url: 'https://arena.ai/leaderboard/code/webdev' },
+			{ who: 'OpenRouter', what: '„Rankings”', when: 'tydzień do 8.12.2026', url: 'https://openrouter.ai/rankings' },
+		],
+	},
+	{
+		group: 'Premiery i licencje',
+		items: [
+			{ who: 'Thinking Machines', what: '„Inkling 2 Mini”', when: '20.11.2026', url: provider('thinking').url },
+			{ who: 'Hugging Face', what: 'karta modelu Inkling 2 Mini (licencja Apache 2.0)', when: 'stan na 8.12.2026', url: 'https://huggingface.co/thinkingmachines/Inkling-2-Mini' },
+			{ who: 'Meta', what: '„Muse Spark Open”', when: '15.10.2026', url: provider('meta').url },
+			{ who: 'Hugging Face', what: 'karta modelu Kimi K3 (Kimi K3 License)', when: 'stan na 8.12.2026', url: 'https://huggingface.co/moonshotai/Kimi-K3' },
+		],
+	},
+];
+
+const RELATED_IDS = [
+	'2026-01-24-drozszy-token-lepszy-interes-co-naprawde-daje-skalowanie-w-c',
+	'2026-05-16-dlugi-kontekst-ma-swoja-cene-co-naprawde-zmienilo-sie-w-arch',
+	'2026-02-25-1-56-czy-3-25-jak-czytac-specyfikacje-modelu-moe-bez-wyciaga',
+	'2026-10-26-claude-i-jezyk-polski-relacja-uzytkownika-dokumentacja-i-jed',
+];
+const posts = await getPublishedPosts();
+const related = RELATED_IDS.map((id) => posts.find((p) => p.id === id)).filter((p) => p !== undefined);
+
+const calcJson = JSON.stringify(calculatorData()).replace(/</g, '\\u003c');
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+---
+
+<BaseLayout title={title} description={description} image={cover.src}>
+	<div class="mai">
+		<!-- HERO -->
+		<header class="mai-hero border-b border-border">
+			<div class="mx-auto max-w-7xl px-4 pb-10 pt-10 sm:px-6 lg:px-8 lg:pb-14 lg:pt-14">
+				<p class="mai-eyebrow">
+					<span class="mai-eyebrow-dot" aria-hidden="true"></span>
+					<span>Porównanie modeli AI · stan na <time datetime={STAN_NA_ISO}>{STAN_NA}</time></span>
+				</p>
+				<h1 class="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+					Najlepsze modele AI <span class="text-primary">2026</span>
+				</h1>
+				<p class="mt-5 max-w-3xl font-serif text-lg leading-relaxed text-muted-foreground lg:text-xl">
+					Ceny API, okna kontekstu i wyniki niezależnych pomiarów dla {MODELS.length} modeli od {PROVIDERS.length} dostawców.
+					Do tego kalkulator, który policzy koszt Waszego przypadku w dolarach miesięcznie.
+				</p>
+				<p class="mt-4 text-sm text-muted-foreground">
+					Ceny w USD za milion tokenów · aktualizacja {STAN_NA} · źródła na dole strony
+				</p>
+
+				<dl class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+					{
+						stats.map((s) => (
+							<div class="mai-stat">
+								<dt>{s.label}</dt>
+								<dd>{s.value}</dd>
+							</div>
+						))
+					}
+				</dl>
+
+				<nav class="mt-8 flex flex-wrap gap-2" aria-label="Na tej stronie">
+					{
+						toc.map((t) => (
+							<a class="mai-toc" href={t.href}>
+								{t.label}
+							</a>
+						))
+					}
+				</nav>
+			</div>
+		</header>
+
+		<!-- W SKRÓCIE -->
+		<section id="w-skrocie" class="mai-section">
+			<div class="mai-container">
+				<p class="mai-kicker">W skrócie</p>
+				<h2 class="mai-h2">Jeśli masz tylko minutę</h2>
+				<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+					{
+						takeaways.map((t, i) => (
+							<article class="mai-card">
+								<p class="mai-card-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+								<h3 class="font-display text-lg font-semibold leading-snug text-foreground">{t.title}</h3>
+								<p class="mt-2 text-sm leading-relaxed text-muted-foreground">{t.text}</p>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- DO CZEGO -->
+		<section id="do-czego" class="mai-section">
+			<div class="mai-container">
+				<p class="mai-kicker">Szybki wybór</p>
+				<h2 class="mai-h2">Który model do czego</h2>
+				<p class="mai-lead">
+					Sześć typowych zadań i model, od którego zaczynamy testy. Kliknij nazwę, żeby zobaczyć cały wiersz w tabeli.
+				</p>
+				<div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+					{
+						useCases.map((u) => (
+							<article class="mai-card mai-usecase">
+								<p class="mai-usecase-label">{u.label}</p>
+								<h3 class="mt-2 font-display text-xl font-semibold text-foreground">
+									<a class="mai-usecase-link" href={`#model-${u.pick.id}`}>
+										{u.pick.name}
+									</a>
+								</h3>
+								<p class="mt-1 text-xs text-muted-foreground">
+									{provider(u.pick.provider).name} · {priceLabel(u.pick.input)} / {priceLabel(u.pick.output)} USD
+								</p>
+								<p class="mt-3 text-sm leading-relaxed text-foreground/90">{u.why}</p>
+								<p class="mt-3 border-t border-border pt-3 text-sm text-muted-foreground">
+									<span class="font-semibold text-foreground">Alternatywa:</span> {u.alt}
+								</p>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- TABELA -->
+		<section id="tabela" class="mai-section">
+			<div class="mai-container">
+				<p class="mai-kicker">Ceny i parametry</p>
+				<h2 class="mai-h2">Pełna tabela: ceny, okna i wyniki</h2>
+				<p class="mai-lead">
+					Ceny w USD za milion tokenów, stan na {STAN_NA}. Kliknij nagłówek kolumny, żeby posortować. Wyniki z
+					Artificial Analysis dotyczą najlepszego wariantu modelu.
+				</p>
+
+				<div class="mai-toolbar">
+					<div class="flex flex-wrap gap-2" role="group" aria-label="Filtr modeli">
+						<button type="button" class="mai-chip" data-filter="all" aria-pressed="true">
+							Wszystkie <span>{MODELS.length}</span>
+						</button>
+						<button type="button" class="mai-chip" data-filter="closed" aria-pressed="false">
+							Zamknięte API <span>{closedCount}</span>
+						</button>
+						<button type="button" class="mai-chip" data-filter="open" aria-pressed="false">
+							Otwarte wagi <span>{openCount}</span>
+						</button>
+						<button type="button" class="mai-chip mai-chip--ghost" id="mai-reset-sort">Kolejność domyślna</button>
+					</div>
+					<label class="mai-search">
+						<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+							<circle cx="11" cy="11" r="7"></circle>
+							<path d="m20 20-3.5-3.5"></path>
+						</svg>
+						<span class="sr-only">Szukaj modelu lub dostawcy</span>
+						<input id="mai-search" type="search" placeholder="Szukaj modelu lub dostawcy" autocomplete="off" />
+					</label>
+				</div>
+
+				<p class="mai-scroll-hint">Przesuń tabelę w bok, żeby zobaczyć wszystkie kolumny.</p>
+				<div class="mai-table-wrap">
+					<table class="mai-table" id="mai-table">
+						<caption class="sr-only">
+							Porównanie {MODELS.length} modeli AI: ceny w USD za milion tokenów, okno kontekstu i wyniki Artificial Analysis
+						</caption>
+						<thead>
+							<tr>
+								<th scope="col" aria-sort="none"><button type="button" class="mai-sort" data-sort="name">Model</button></th>
+								<th scope="col">Klasa</th>
+								<th scope="col" aria-sort="none"><button type="button" class="mai-sort" data-sort="ctx" data-dir="desc">Okno</button></th>
+								<th scope="col" class="is-num" aria-sort="none"><button type="button" class="mai-sort" data-sort="in">Wejście</button></th>
+								<th scope="col" class="is-num" aria-sort="none"><button type="button" class="mai-sort" data-sort="out">Wyjście</button></th>
+								<th scope="col" class="is-num" aria-sort="none"><button type="button" class="mai-sort" data-sort="cache">Cache</button></th>
+								<th scope="col" class="is-num" aria-sort="none"><button type="button" class="mai-sort" data-sort="aa" data-dir="desc">Indeks AA</button></th>
+								<th scope="col" class="is-num" aria-sort="none"><button type="button" class="mai-sort" data-sort="cost">Koszt zadania</button></th>
+								<th scope="col" class="is-num" aria-sort="none"><button type="button" class="mai-sort" data-sort="speed" data-dir="desc">Tok./s</button></th>
+								<th scope="col">Wagi</th>
+								<th scope="col">Źródła</th>
+							</tr>
+						</thead>
+						<tbody>
+							{
+								MODELS.map((m, i) => {
+									const p = provider(m.provider);
+									const aa = aaUrl(m);
+									return (
+										<tr
+											id={`model-${m.id}`}
+											data-order={i}
+											data-open={String(m.openWeights)}
+											data-search={`${m.name} ${p.name} ${m.tier} ${m.license ?? ''}`.toLowerCase()}
+											data-name={m.name}
+											data-ctx={m.contextTokens}
+											data-in={m.input?.value ?? ''}
+											data-out={m.output?.value ?? ''}
+											data-cache={m.cacheRead ?? ''}
+											data-aa={m.aa?.index ?? ''}
+											data-cost={m.aa?.costPerTask ?? ''}
+											data-speed={m.aa?.speed ?? ''}
+										>
+											<th scope="row">
+												<span class="mai-prov">
+													{p.name}
+													<sup>
+														<a href={`#przypis-${footnote(m.provider)}`} aria-label={`Przypis ${footnote(m.provider)}`}>
+															{footnote(m.provider)}
+														</a>
+													</sup>
+												</span>
+												<span class="mai-name">{m.name}</span>
+												<span class="mai-meta">
+													{m.params ? `${m.params} · ` : ''}premiera {releaseLabel(m.released)}
+												</span>
+												{m.remark && <span class="mai-remark">{m.remark}</span>}
+											</th>
+											<td>
+												{m.tier}
+												{m.free && <span class="mai-badge">darmowy próg</span>}
+											</td>
+											<td class="is-nowrap">{m.context}</td>
+											<td class="is-num">{priceLabel(m.input)}</td>
+											<td class="is-num">{priceLabel(m.output)}</td>
+											<td class="is-num">{m.cacheRead != null ? usd(m.cacheRead) : 'b.d.'}</td>
+											<td class="is-num">
+												{m.aa ? (
+													<span class="mai-aa">
+														<span class="mai-aa-val">{pl(m.aa.index)}</span>
+														<span class="mai-aa-bar" aria-hidden="true">
+															<i style={`width:${Math.round((m.aa.index / 70) * 100)}%`} />
+														</span>
+														{m.aa.variant && <span class="mai-aa-var">{m.aa.variant}</span>}
+													</span>
+												) : (
+													<span class="mai-na">b.d.</span>
+												)}
+											</td>
+											<td class="is-num">{m.aa ? usd(m.aa.costPerTask) : <span class="mai-na">b.d.</span>}</td>
+											<td class="is-num">{m.aa ? m.aa.speed : <span class="mai-na">b.d.</span>}</td>
+											<td>
+												<span class={`mai-pill ${m.openWeights ? 'is-open' : 'is-closed'}`}>
+													{m.openWeights ? 'Otwarte' : 'API'}
+												</span>
+												{m.license && <span class="mai-lic">{m.license}</span>}
+											</td>
+											<td class="mai-links">
+												<a href={priceUrl(m)} {...ext}>
+													Cena ↗
+												</a>
+												{aa && (
+													<a href={aa} {...ext}>
+														Pomiary ↗
+													</a>
+												)}
+											</td>
+										</tr>
+									);
+								})
+							}
+						</tbody>
+					</table>
+				</div>
+				<p id="mai-empty" class="mai-empty" hidden>Żaden model nie pasuje do filtra. Wyczyść wyszukiwarkę albo wybierz „Wszystkie”.</p>
+
+				<dl class="mai-legend-notes">
+					<div><dt>Cache</dt><dd>odczyt z pamięci podręcznej, gdy początek promptu się powtarza.</dd></div>
+					<div><dt>Indeks AA</dt><dd>wynik w Artificial Analysis Intelligence Index v5. AA na swojej stronie zaokrągla go do pełnych punktów.</dd></div>
+					<div><dt>Koszt zadania</dt><dd>ile w USD kosztowało średnio jedno zadanie z Indeksu AA.</dd></div>
+					<div><dt>b.d.</dt><dd>brak danych w źródle.</dd></div>
+				</dl>
+
+				<h3 class="mt-10 font-display text-lg font-semibold text-foreground">Przypisy do tabeli</h3>
+				<ol class="mai-footnotes">
+					{
+						PROVIDERS.map((p, i) => (
+							<li id={`przypis-${i + 1}`}>
+								<strong>{p.name}.</strong> {p.notes.join(' ')}{' '}
+								<a href={p.url} {...ext}>
+									{p.urlLabel} ↗
+								</a>
+							</li>
+						))
+					}
+				</ol>
+			</div>
+		</section>
+
+		<!-- JAKOŚĆ A KOSZT -->
+		<section id="jakosc-a-koszt" class="mai-section">
+			<div class="mai-container">
+				<p class="mai-kicker">Pomiary</p>
+				<h2 class="mai-h2">Jakość a koszt jednego zadania</h2>
+				<p class="mai-lead">
+					Stawka za token to dopiero połowa rachunku. Modele różnią się tym, ile tokenów zużywają na myślenie, więc
+					porównujemy koszt całego zadania.
+				</p>
+
+				<div class="mai-card mt-8 p-4 sm:p-6">
+					<ModelScatter />
+				</div>
+
+				<blockquote class="mai-quote">
+					<p>„Płacimy za zadanie, nie za token.”</p>
+				</blockquote>
+
+				<h3 class="mt-12 font-display text-xl font-semibold text-foreground lg:text-2xl">Ten sam model, inny poziom wysiłku</h3>
+				<p class="mai-lead">
+					Modele z rozumowaniem pozwalają ustawić poziom wysiłku, czyli jak długo myślą. To drugi suwak ceny obok stawki
+					za token. W komórce: Indeks AA i koszt jednego zadania.
+				</p>
+				<div class="mai-table-wrap mt-6">
+					<table class="mai-effort">
+						<caption class="sr-only">Indeks AA i koszt zadania dla poziomów wysiłku od Low do Max</caption>
+						<thead>
+							<tr>
+								<th scope="col">Model</th>
+								{EFFORT_LEVELS.map((l) => <th scope="col" class="is-num">{l}</th>)}
+							</tr>
+						</thead>
+						<tbody>
+							{
+								EFFORT.map((r) => (
+									<tr>
+										<th scope="row">
+											<a href={`#model-${r.id}`}>{r.name}</a>
+										</th>
+										{r.steps.map((s) =>
+											s ? (
+												<td class="is-num" style={`--heat:${Math.round(4 + Math.max(0, s.index - 20) * 0.6)}%`}>
+													<b>{pl(s.index)}</b>
+													<span>{usd(s.cost)} USD</span>
+												</td>
+											) : (
+												<td class="is-num">
+													<span class="mai-na">b.d.</span>
+												</td>
+											),
+										)}
+									</tr>
+								))
+							}
+						</tbody>
+					</table>
+				</div>
+				<ul class="mai-insights">
+					<li>
+						<strong>Claude Fable 5.2 na poziomie High</strong> ma {pl(fableHigh.index)} pkt za {usd(fableHigh.cost)} USD. Max
+						dokłada {pl(fableMax.index - fableHigh.index)} pkt, a koszt zadania rośnie prawie trzykrotnie.
+					</li>
+					<li>
+						<strong>Claude Sonnet 5.5 kosztuje za token połowę tego, co Opus 5.5.</strong> Na poziomie Max zadanie wychodzi
+						jednak tak samo drogo: {usd(sonnetMax.cost)} wobec {usd(opusMax.cost)} USD.
+					</li>
+				</ul>
+				<p class="mt-4 text-xs text-muted-foreground">Źródło: Artificial Analysis, odczyt {STAN_NA}.</p>
+			</div>
+		</section>
+
+		<!-- KALKULATOR -->
+		<section id="kalkulator" class="mai-section">
+			<div class="mai-container">
+				<p class="mai-kicker">Kalkulator</p>
+				<h2 class="mai-h2">Policz koszt swojego przypadku</h2>
+				<p class="mai-lead">
+					Wybierz scenariusz albo wpisz własne liczby. Kalkulator uwzględnia droższe stawki dla długich promptów, okno
+					kontekstu i godziny szczytu DeepSeek.
+				</p>
+
+				<div class="mai-card mai-calc mt-8">
+					<div class="flex flex-wrap gap-2" role="group" aria-label="Gotowe scenariusze">
+						<button type="button" class="mai-chip" data-preset="support" aria-pressed="true">Czat wsparcia</button>
+						<button type="button" class="mai-chip" data-preset="agent" aria-pressed="false">Agent kodujący</button>
+						<button type="button" class="mai-chip" data-preset="docs" aria-pressed="false">Analiza długich dokumentów</button>
+						<button type="button" class="mai-chip" data-preset="bulk" aria-pressed="false">Masowa klasyfikacja</button>
+					</div>
+
+					<div class="mai-calc-fields">
+						<label class="mai-field">
+							<span>Zapytań miesięcznie</span>
+							<input id="mai-c-req" type="number" min="0" step="1" inputmode="numeric" value="20000" />
+						</label>
+						<label class="mai-field">
+							<span>Tokeny wejścia na zapytanie</span>
+							<input id="mai-c-in" type="number" min="0" step="1" inputmode="numeric" value="3000" />
+						</label>
+						<label class="mai-field">
+							<span>Tokeny wyjścia na zapytanie</span>
+							<input id="mai-c-out" type="number" min="0" step="1" inputmode="numeric" value="500" />
+						</label>
+						<label class="mai-field">
+							<span>Wejście z cache: <output id="mai-c-cache-out" for="mai-c-cache">50%</output></span>
+							<input id="mai-c-cache" type="range" min="0" max="90" step="5" value="50" />
+						</label>
+					</div>
+
+					<div class="mai-calc-toggles">
+						<label><input id="mai-c-batch" type="checkbox" /> Tryb wsadowy (Batch)</label>
+						<label><input id="mai-c-peak" type="checkbox" /> DeepSeek w godzinach szczytu</label>
+						<label><input id="mai-c-open" type="checkbox" /> Tylko otwarte wagi</label>
+					</div>
+
+					<p id="mai-c-summary" class="mai-calc-summary" aria-live="polite"></p>
+
+					<div class="mai-table-wrap">
+						<table class="mai-calc-table">
+							<caption class="sr-only">Miesięczny koszt scenariusza dla każdego modelu, od najtańszego</caption>
+							<thead>
+								<tr>
+									<th scope="col">Model</th>
+									<th scope="col" class="is-num">Miesięcznie</th>
+									<th scope="col" class="is-num">Na 1000 zapytań</th>
+									<th scope="col" class="is-num">Indeks AA</th>
+								</tr>
+							</thead>
+							<tbody id="mai-c-body"></tbody>
+						</table>
+					</div>
+
+					<p class="mt-5 text-xs leading-relaxed text-muted-foreground">
+						Jak liczymy: tokeny wejścia razy stawka wejścia, tokeny z cache razy stawka cache i tokeny wyjścia razy stawka
+						wyjścia. Gdy dostawca nie podaje ceny cache, liczymy pełną stawkę wejścia. Przy widełkach bierzemy górną
+						granicę. Tryb wsadowy: połowa stawki u Google, Anthropic i OpenAI, 60% stawki u Moonshot AI. Modele z
+						rozumowaniem zużywają dodatkowe tokeny wyjścia na myślenie, więc najlepiej wpisać liczbę z własnych logów, a
+						nie samą długość odpowiedzi.
+					</p>
+				</div>
+				<script is:inline type="application/json" id="mai-calc-data" set:html={calcJson} />
+			</div>
+		</section>
+
+		<!-- RANKINGI -->
+		<section id="rankingi" class="mai-section">
+			<div class="mai-container">
+				<p class="mai-kicker">Statystyki</p>
+				<h2 class="mai-h2">Co mówią rankingi</h2>
+				<p class="mai-lead">
+					Cztery zestawienia i cztery różne pytania: co wypada najlepiej w testach, co wybierają ludzie, co wygrywa w
+					budowie stron i czego używa się najwięcej.
+				</p>
+				<div class="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+					{
+						RANKINGS.map((r) => (
+							<article class="mai-card mai-rank">
+								<h3 class="font-display text-lg font-semibold text-foreground">{r.title}</h3>
+								<p class="mt-1 text-xs text-muted-foreground">
+									{r.what} · {r.date}
+								</p>
+								<ol class="mai-rank-list">
+									{r.rows.map((row, i) => (
+										<li>
+											<span class="mai-rank-pos">{i + 1}</span>
+											<span class="mai-rank-name">
+												{row.modelId ? <a href={`#model-${row.modelId}`}>{row.name}</a> : row.name}
+											</span>
+											<span class="mai-rank-val">{row.value}</span>
+										</li>
+									))}
+								</ol>
+								<a class="mai-rank-more" href={r.url} {...ext}>
+									Pełny ranking ↗
+								</a>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- POMIARY -->
+		<section id="pomiary" class="mai-section">
+			<div class="mai-container">
+				<p class="mai-kicker">Źródła pomiarów</p>
+				<h2 class="mai-h2">Gdzie sprawdzać wyniki na bieżąco</h2>
+				<p class="mai-lead">
+					Rankingi starzeją się w kilka tygodni. Te źródła warto mieć w zakładkach, każde z innym zastrzeżeniem.
+				</p>
+				<div class="mt-8 grid gap-4 md:grid-cols-2">
+					{
+						MEASURES.map((s) => (
+							<article class="mai-card mai-measure">
+								<h3 class="font-display text-lg font-semibold text-foreground">{s.name}</h3>
+								<p class="mt-2 text-sm leading-relaxed text-foreground/90">{s.what}</p>
+								<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+									<span class="font-semibold text-foreground">Na co uważać:</span> {s.watch}
+								</p>
+								<p class="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+									{s.links.map((l) => (
+										<a class="mai-ext" href={l.url} {...ext}>
+											{l.label} ↗
+										</a>
+									))}
+								</p>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- HACZYKI -->
+		<section id="haczyki" class="mai-section">
+			<div class="mai-container">
+				<p class="mai-kicker">Ale jest haczyk</p>
+				<h2 class="mai-h2">Haczyki w cennikach</h2>
+				<div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+					{
+						gotchas.map((g) => (
+							<article class="mai-card mai-gotcha">
+								<h3 class="font-display text-base font-semibold text-foreground">{g.title}</h3>
+								<p class="mt-2 text-sm leading-relaxed text-muted-foreground">{g.text}</p>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- W PRAKTYCE -->
+		<section id="w-praktyce" class="mai-section">
+			<div class="mai-container">
+				<div class="mai-narrow">
+				<p class="mai-kicker">Co robimy</p>
+				<h2 class="mai-h2">Co robimy w praktyce</h2>
+				<ol class="mai-practice">
+					{
+						practice.map((p) => (
+							<li>
+								<strong>{p.title}</strong> {p.text}
+							</li>
+						))
+					}
+				</ol>
+
+				<div class="mai-ask">
+					<p>
+						A u Was? Który model pracuje u Was na produkcji i ile kosztuje jedno zadanie? Napiszcie nam na{' '}
+						<a href="https://www.linkedin.com/in/robertgorny/" {...ext}>LinkedInie</a>.
+					</p>
+				</div>
+
+				<h2 class="mai-h2 mt-12">One shot, jednym strzałem</h2>
+				<ul class="mai-oneshot">
+					<li>
+						Najlepszy model to ten, który rozwiązuje Wasze zadanie najtaniej przy jakości, jaką akceptujecie, a nie ten z
+						najwyższym wynikiem w rankingu.
+					</li>
+				</ul>
+				</div>
+			</div>
+		</section>
+
+		<!-- ŹRÓDŁA -->
+		<section id="zrodla" class="mai-section">
+			<div class="mai-container">
+				<p class="mai-kicker">Źródła</p>
+				<h2 class="mai-h2">Źródła i linki</h2>
+				<div class="mt-8 grid gap-8 lg:grid-cols-3">
+					{
+						sources.map((g) => (
+							<div>
+								<h3 class="font-display text-base font-semibold text-foreground">{g.group}</h3>
+								<ul class="mai-sources">
+									{g.items.map((s) => (
+										<li>
+											{s.who}, {s.what}, {s.when}:{' '}
+											{'url' in s && s.url ? (
+												<a href={s.url} {...ext}>
+													{s.url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}
+												</a>
+											) : (
+												'links' in s &&
+												s.links?.map((l, i) => (
+													<>
+														{i > 0 && ', '}
+														<a href={l.url} {...ext}>
+															{l.label}
+														</a>
+													</>
+												))
+											)}
+										</li>
+									))}
+								</ul>
+							</div>
+						))
+					}
+				</div>
+
+				{
+					related.length > 0 && (
+						<div class="mai-related">
+							<h3 class="font-display text-lg font-semibold text-foreground">Czytaj też na blogu</h3>
+							<ul>
+								{related.map((p) => (
+									<li>
+										<a href={`/blog/${p.id}/`}>{p.data.title}</a>
+									</li>
+								))}
+								<li>
+									<a href="/kolekcje/agenci-i-modele-ai/">Kolekcja: Agenci i Modele AI</a>
+								</li>
+							</ul>
+						</div>
+					)
+				}
+			</div>
+		</section>
+	</div>
+</BaseLayout>
+
+<style is:global>
+	.mai {
+		--mai-closed: #2a78d6;
+		--mai-open: #eb6834;
+	}
+	html.dark .mai {
+		--mai-closed: #3987e5;
+		--mai-open: #d95926;
+	}
+	.mai-hero {
+		background:
+			radial-gradient(60rem 26rem at 85% -20%, color-mix(in oklab, var(--primary) 16%, transparent), transparent 70%),
+			radial-gradient(40rem 20rem at -10% 120%, color-mix(in oklab, var(--mai-open) 8%, transparent), transparent 70%);
+	}
+	.mai-eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-bottom: 1rem;
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--primary);
+	}
+	.mai-eyebrow-dot {
+		width: 0.4rem;
+		height: 0.4rem;
+		border-radius: 9999px;
+		background: var(--primary);
+	}
+	.mai-stat {
+		display: flex;
+		flex-direction: column-reverse;
+		gap: 0.25rem;
+		padding: 1rem 1.1rem;
+		border: 1px solid var(--border);
+		border-radius: 1rem;
+		background: color-mix(in oklab, var(--card) 88%, transparent);
+	}
+	.mai-stat dd {
+		margin: 0;
+		font-family: 'Space Grotesk', 'Inter', sans-serif;
+		font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+		font-weight: 600;
+		line-height: 1.15;
+		color: var(--foreground);
+	}
+	.mai-stat dt {
+		font-size: 0.8125rem;
+		color: var(--muted-foreground);
+	}
+	.mai-toc {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.4rem 0.85rem;
+		border: 1px solid var(--border);
+		border-radius: 9999px;
+		background: var(--card);
+		font-size: 0.8125rem;
+		font-weight: 500;
+		color: var(--foreground);
+		transition: background-color 0.15s ease, border-color 0.15s ease;
+	}
+	.mai-toc:hover {
+		background: var(--accent);
+	}
+	.mai-section {
+		scroll-margin-top: 5rem;
+		padding: 3.5rem 0;
+		border-bottom: 1px solid var(--border);
+	}
+	.mai-section:last-child {
+		border-bottom: 0;
+	}
+	.mai-container {
+		max-width: 80rem;
+		margin: 0 auto;
+		padding: 0 1rem;
+	}
+	@media (min-width: 640px) {
+		.mai-container {
+			padding: 0 1.5rem;
+		}
+	}
+	@media (min-width: 1024px) {
+		.mai-container {
+			padding: 0 2rem;
+		}
+		.mai-section {
+			padding: 4.5rem 0;
+		}
+	}
+	.mai-narrow {
+		max-width: 52rem;
+	}
+	.mai-kicker {
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--primary);
+	}
+	.mai-h2 {
+		margin-top: 0.5rem;
+		font-family: 'Space Grotesk', 'Inter', sans-serif;
+		font-size: clamp(1.6rem, 3vw, 2.25rem);
+		font-weight: 600;
+		line-height: 1.2;
+		letter-spacing: -0.01em;
+		color: var(--foreground);
+	}
+	.mai-lead {
+		margin-top: 0.75rem;
+		max-width: 48rem;
+		font-size: 1rem;
+		line-height: 1.65;
+		color: var(--muted-foreground);
+	}
+	.mai-card {
+		position: relative;
+		padding: 1.25rem;
+		border: 1px solid var(--border);
+		border-radius: 1rem;
+		background: var(--card);
+		box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+	}
+	.mai-card-num {
+		margin-bottom: 0.75rem;
+		font-family: 'Space Grotesk', 'Inter', sans-serif;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		color: var(--primary);
+	}
+	.mai-usecase-label {
+		font-size: 0.7rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--muted-foreground);
+	}
+	.mai-usecase-link {
+		color: var(--foreground);
+		text-decoration: underline;
+		text-decoration-color: color-mix(in oklab, var(--primary) 45%, transparent);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 5px;
+	}
+	.mai-usecase-link:hover {
+		color: var(--primary);
+	}
+
+	/* Pasek narzędzi tabeli */
+	.mai-toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		margin-top: 1.75rem;
+	}
+	.mai-chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.4rem 0.85rem;
+		border: 1px solid var(--border);
+		border-radius: 9999px;
+		background: var(--card);
+		font-size: 0.8125rem;
+		font-weight: 500;
+		color: var(--foreground);
+		cursor: pointer;
+		transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+	}
+	.mai-chip span {
+		font-size: 0.7rem;
+		font-weight: 600;
+		padding: 0.05rem 0.45rem;
+		border-radius: 9999px;
+		background: var(--muted);
+		color: var(--muted-foreground);
+	}
+	.mai-chip:hover {
+		background: var(--accent);
+	}
+	.mai-chip[aria-pressed='true'] {
+		border-color: var(--primary);
+		background: var(--primary);
+		color: var(--primary-foreground);
+	}
+	html.dark .mai-chip[aria-pressed='true'] {
+		color: #0e0a07;
+	}
+	.mai-chip[aria-pressed='true'] span {
+		background: color-mix(in oklab, var(--primary-foreground) 25%, transparent);
+		color: inherit;
+	}
+	.mai-chip--ghost {
+		border-style: dashed;
+		color: var(--muted-foreground);
+	}
+	.mai-search {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-width: min(100%, 18rem);
+		padding: 0.45rem 0.85rem;
+		border: 1px solid var(--border);
+		border-radius: 0.75rem;
+		background: var(--card);
+		color: var(--muted-foreground);
+	}
+	.mai-search input {
+		width: 100%;
+		border: 0;
+		outline: none;
+		background: transparent;
+		font-size: 0.875rem;
+		color: var(--foreground);
+	}
+	.mai-search:focus-within {
+		border-color: var(--ring);
+	}
+	.mai-scroll-hint {
+		display: none;
+		margin-top: 1rem;
+		font-size: 0.75rem;
+		color: var(--muted-foreground);
+	}
+	@media (max-width: 1100px) {
+		.mai-scroll-hint {
+			display: block;
+		}
+	}
+
+	/* Tabele */
+	.mai-table-wrap {
+		margin-top: 1rem;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		border: 1px solid var(--border);
+		border-radius: 1rem;
+		background: var(--card);
+	}
+	.mai-table,
+	.mai-effort,
+	.mai-calc-table {
+		width: 100%;
+		border-collapse: separate;
+		border-spacing: 0;
+		font-size: 0.8125rem;
+		color: var(--foreground);
+	}
+	.mai-table {
+		min-width: 1040px;
+	}
+	.mai .mai-table th,
+	.mai .mai-table td {
+		padding-left: 0.6rem;
+		padding-right: 0.6rem;
+	}
+	.mai .mai-table thead th {
+		white-space: normal;
+	}
+	.mai-table .mai-sort {
+		text-align: inherit;
+	}
+	.mai-table th,
+	.mai-table td,
+	.mai-effort th,
+	.mai-effort td,
+	.mai-calc-table th,
+	.mai-calc-table td {
+		padding: 0.7rem 0.75rem;
+		border-bottom: 1px solid var(--border);
+		text-align: left;
+		vertical-align: top;
+	}
+	.mai-table tbody tr:last-child > *,
+	.mai-effort tbody tr:last-child > *,
+	.mai-calc-table tbody tr:last-child > * {
+		border-bottom: 0;
+	}
+	.mai-table thead th,
+	.mai-effort thead th,
+	.mai-calc-table thead th {
+		background: var(--muted);
+		font-size: 0.7rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--muted-foreground);
+		white-space: nowrap;
+		vertical-align: bottom;
+	}
+	.mai-table .is-num,
+	.mai-effort .is-num,
+	.mai-calc-table .is-num {
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+	.mai-table .is-nowrap {
+		white-space: nowrap;
+	}
+	.mai-table thead th:first-child,
+	.mai-table tbody th[scope='row'] {
+		position: sticky;
+		left: 0;
+		z-index: 1;
+		min-width: 15rem;
+		background: var(--card);
+		box-shadow: 1px 0 0 var(--border);
+	}
+	.mai-table thead th:first-child {
+		background: var(--muted);
+	}
+	.mai-table tbody tr {
+		scroll-margin-top: 6rem;
+	}
+	.mai-table tbody tr:hover > * {
+		background: color-mix(in oklab, var(--accent) 45%, var(--card));
+	}
+	.mai-table tbody tr:target > * {
+		background: color-mix(in oklab, var(--primary) 14%, var(--card));
+	}
+	.mai-sort {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		letter-spacing: inherit;
+		text-transform: inherit;
+		color: inherit;
+		cursor: pointer;
+	}
+	.mai-sort::after {
+		content: '↕';
+		font-size: 0.8rem;
+		opacity: 0.45;
+	}
+	th[aria-sort='ascending'] .mai-sort,
+	th[aria-sort='descending'] .mai-sort {
+		color: var(--foreground);
+	}
+	th[aria-sort='ascending'] .mai-sort::after {
+		content: '↑';
+		opacity: 1;
+	}
+	th[aria-sort='descending'] .mai-sort::after {
+		content: '↓';
+		opacity: 1;
+	}
+	.mai-prov {
+		display: block;
+		font-size: 0.7rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--muted-foreground);
+	}
+	.mai-prov sup a {
+		margin-left: 0.15rem;
+		color: var(--primary);
+		text-decoration: none;
+	}
+	.mai-name {
+		display: block;
+		margin-top: 0.1rem;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		color: var(--foreground);
+	}
+	.mai-meta,
+	.mai-remark {
+		display: block;
+		margin-top: 0.15rem;
+		font-size: 0.75rem;
+		font-weight: 400;
+		color: var(--muted-foreground);
+	}
+	.mai-remark {
+		color: color-mix(in oklab, var(--mai-open) 70%, var(--foreground));
+	}
+	.mai-badge {
+		display: inline-block;
+		margin-top: 0.3rem;
+		padding: 0.1rem 0.45rem;
+		border-radius: 9999px;
+		background: color-mix(in oklab, var(--primary) 14%, transparent);
+		font-size: 0.68rem;
+		font-weight: 600;
+		color: var(--primary);
+		white-space: nowrap;
+	}
+	.mai-aa {
+		display: inline-grid;
+		grid-template-columns: auto;
+		justify-items: end;
+		gap: 0.25rem;
+	}
+	.mai-aa-val {
+		font-weight: 600;
+	}
+	.mai-aa-bar {
+		display: block;
+		width: 3.5rem;
+		height: 4px;
+		border-radius: 9999px;
+		background: var(--muted);
+		overflow: hidden;
+	}
+	.mai-aa-bar i {
+		display: block;
+		height: 100%;
+		border-radius: 9999px;
+		background: var(--primary);
+	}
+	.mai-aa-var {
+		font-size: 0.68rem;
+		color: var(--muted-foreground);
+	}
+	.mai-na {
+		color: var(--muted-foreground);
+	}
+	.mai-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.15rem 0.55rem;
+		border: 1px solid var(--border);
+		border-radius: 9999px;
+		font-size: 0.72rem;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+	.mai-pill::before {
+		content: '';
+		width: 0.45rem;
+		height: 0.45rem;
+		border-radius: 9999px;
+		background: var(--mai-closed);
+	}
+	.mai-pill.is-open::before {
+		background: var(--mai-open);
+	}
+	.mai-lic {
+		display: block;
+		margin-top: 0.3rem;
+		max-width: 7rem;
+		font-size: 0.7rem;
+		line-height: 1.35;
+		color: var(--muted-foreground);
+	}
+	@media (max-width: 640px) {
+		.mai-table thead th:first-child,
+		.mai-table tbody th[scope='row'] {
+			min-width: 10.5rem;
+			max-width: 12rem;
+		}
+		.mai-name {
+			font-size: 0.875rem;
+		}
+	}
+	.mai-links a,
+	.mai-ext,
+	.mai-rank-more {
+		color: var(--blog-link);
+		font-weight: 500;
+		text-decoration: underline;
+		text-decoration-color: color-mix(in oklab, var(--blog-link) 35%, transparent);
+		text-underline-offset: 3px;
+	}
+	.mai-links a {
+		display: block;
+		white-space: nowrap;
+	}
+	.mai-links a + a {
+		margin-top: 0.25rem;
+	}
+	.mai-links a:hover,
+	.mai-ext:hover,
+	.mai-rank-more:hover {
+		color: var(--blog-link-hover);
+	}
+	.mai-empty {
+		margin-top: 1rem;
+		padding: 1rem;
+		border: 1px dashed var(--border);
+		border-radius: 0.75rem;
+		font-size: 0.875rem;
+		color: var(--muted-foreground);
+	}
+	.mai-legend-notes {
+		display: grid;
+		gap: 0.35rem 1.5rem;
+		margin-top: 1.25rem;
+		font-size: 0.8125rem;
+		color: var(--muted-foreground);
+	}
+	@media (min-width: 768px) {
+		.mai-legend-notes {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+	.mai-legend-notes div {
+		display: flex;
+		gap: 0.4rem;
+	}
+	.mai-legend-notes dt {
+		font-weight: 600;
+		color: var(--foreground);
+		white-space: nowrap;
+	}
+	.mai-legend-notes dt::after {
+		content: ':';
+	}
+	.mai-legend-notes dd {
+		margin: 0;
+	}
+	.mai-footnotes {
+		margin-top: 0.75rem;
+		padding-left: 1.25rem;
+		list-style: decimal;
+		font-size: 0.8125rem;
+		line-height: 1.6;
+		color: var(--muted-foreground);
+	}
+	.mai-footnotes li {
+		scroll-margin-top: 6rem;
+		padding-left: 0.25rem;
+	}
+	.mai-footnotes li + li {
+		margin-top: 0.4rem;
+	}
+	.mai-footnotes li:target {
+		color: var(--foreground);
+	}
+	.mai-footnotes strong {
+		color: var(--foreground);
+	}
+	.mai-footnotes a {
+		color: var(--blog-link);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	/* Cytat */
+	.mai-quote {
+		margin: 2.5rem 0 0;
+		padding: 0.25rem 0 0.25rem 1.25rem;
+		border-left: 3px solid var(--blog-blockquote-border);
+	}
+	.mai-quote p {
+		font-family: 'Libre Baskerville', Georgia, serif;
+		font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+		font-style: italic;
+		font-weight: 700;
+		color: var(--foreground);
+	}
+
+	/* Wysiłek */
+	.mai-effort {
+		min-width: 640px;
+	}
+	.mai-effort th[scope='row'] a {
+		font-weight: 600;
+		color: var(--foreground);
+		text-decoration: none;
+	}
+	.mai-effort th[scope='row'] a:hover {
+		color: var(--primary);
+		text-decoration: underline;
+	}
+	.mai-effort td {
+		background: color-mix(in oklab, var(--primary) var(--heat, 0%), var(--card));
+	}
+	.mai-effort td b {
+		display: block;
+		font-size: 0.9375rem;
+	}
+	.mai-effort td span {
+		display: block;
+		font-size: 0.72rem;
+		color: var(--muted-foreground);
+	}
+	.mai-insights {
+		margin-top: 1.25rem;
+		display: grid;
+		gap: 0.6rem;
+		padding-left: 1.1rem;
+		list-style: disc;
+		font-size: 0.9375rem;
+		line-height: 1.6;
+		color: var(--muted-foreground);
+	}
+	.mai-insights strong {
+		color: var(--foreground);
+	}
+
+	/* Kalkulator */
+	.mai-calc {
+		padding: 1.25rem;
+	}
+	@media (min-width: 768px) {
+		.mai-calc {
+			padding: 1.75rem;
+		}
+	}
+	.mai-calc-fields {
+		display: grid;
+		gap: 1rem;
+		margin-top: 1.25rem;
+	}
+	@media (min-width: 640px) {
+		.mai-calc-fields {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 1024px) {
+		.mai-calc-fields {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+	.mai-field {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		font-size: 0.8125rem;
+		font-weight: 500;
+		color: var(--muted-foreground);
+	}
+	.mai-field output {
+		font-weight: 700;
+		color: var(--foreground);
+	}
+	.mai-field input[type='number'] {
+		width: 100%;
+		padding: 0.55rem 0.75rem;
+		border: 1px solid var(--border);
+		border-radius: 0.65rem;
+		background: var(--input);
+		font-size: 0.9375rem;
+		font-variant-numeric: tabular-nums;
+		color: var(--foreground);
+	}
+	.mai-field input[type='number']:focus {
+		outline: 2px solid var(--ring);
+		outline-offset: 1px;
+	}
+	.mai-field input[type='range'] {
+		width: 100%;
+		margin-top: 0.55rem;
+		accent-color: var(--primary);
+	}
+	.mai-calc-toggles {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.5rem;
+		margin-top: 1.25rem;
+		font-size: 0.875rem;
+		color: var(--foreground);
+	}
+	.mai-calc-toggles label {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		cursor: pointer;
+	}
+	.mai-calc-toggles input {
+		width: 1rem;
+		height: 1rem;
+		accent-color: var(--primary);
+	}
+	.mai-calc-summary {
+		margin-top: 1.25rem;
+		padding: 0.9rem 1rem;
+		border-radius: 0.75rem;
+		background: color-mix(in oklab, var(--primary) 9%, var(--card));
+		font-size: 0.875rem;
+		line-height: 1.6;
+		color: var(--foreground);
+	}
+	.mai-calc-summary strong {
+		font-weight: 600;
+	}
+	.mai-calc-table {
+		min-width: 560px;
+	}
+	.mai-calc-table tbody th a {
+		font-weight: 600;
+		color: var(--foreground);
+		text-decoration: none;
+	}
+	.mai-calc-table tbody th a:hover {
+		color: var(--primary);
+		text-decoration: underline;
+	}
+	.mai-c-prov {
+		display: block;
+		font-size: 0.72rem;
+		color: var(--muted-foreground);
+	}
+	.mai-c-flag {
+		display: inline-block;
+		margin: 0.25rem 0.3rem 0 0;
+		padding: 0.05rem 0.4rem;
+		border-radius: 9999px;
+		background: var(--muted);
+		font-size: 0.68rem;
+		font-weight: 500;
+		color: var(--muted-foreground);
+	}
+	.mai-c-cost {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 0.6rem;
+	}
+	.mai-c-bar {
+		position: relative;
+		width: 7rem;
+		height: 8px;
+		border-radius: 9999px;
+		background: var(--muted);
+		overflow: hidden;
+	}
+	.mai-c-bar i {
+		position: absolute;
+		inset: 0 auto 0 0;
+		border-radius: 0 4px 4px 0;
+		background: var(--mai-closed);
+	}
+	.mai-c-bar.is-open i {
+		background: var(--mai-open);
+	}
+	.mai-c-misfit {
+		color: var(--muted-foreground);
+		font-style: italic;
+	}
+	.mai-calc-table tbody tr.is-misfit > * {
+		background: color-mix(in oklab, var(--muted) 60%, var(--card));
+	}
+
+	/* Rankingi */
+	.mai-rank {
+		display: flex;
+		flex-direction: column;
+	}
+	.mai-rank-list {
+		margin-top: 1rem;
+		flex: 1;
+		display: grid;
+		gap: 0.1rem;
+	}
+	.mai-rank-list li {
+		display: grid;
+		grid-template-columns: 1.5rem 1fr auto;
+		align-items: baseline;
+		gap: 0.5rem;
+		padding: 0.4rem 0;
+		border-bottom: 1px solid var(--border);
+		font-size: 0.8125rem;
+	}
+	.mai-rank-list li:last-child {
+		border-bottom: 0;
+	}
+	.mai-rank-pos {
+		font-weight: 600;
+		color: var(--muted-foreground);
+		font-variant-numeric: tabular-nums;
+	}
+	.mai-rank-name a {
+		color: var(--foreground);
+		text-decoration: underline;
+		text-decoration-color: color-mix(in oklab, var(--primary) 35%, transparent);
+		text-underline-offset: 3px;
+	}
+	.mai-rank-name a:hover {
+		color: var(--primary);
+	}
+	.mai-rank-val {
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+	.mai-rank-more {
+		margin-top: 1rem;
+		font-size: 0.8125rem;
+	}
+
+	/* Haczyki, praktyka, źródła */
+	.mai-gotcha {
+		border-left: 3px solid var(--mai-open);
+	}
+	.mai-practice {
+		margin-top: 1.5rem;
+		display: grid;
+		gap: 0.9rem;
+		padding-left: 1.4rem;
+		list-style: decimal;
+		font-size: 1.0625rem;
+		line-height: 1.65;
+		color: var(--muted-foreground);
+	}
+	.mai-practice strong {
+		color: var(--foreground);
+	}
+	.mai-ask {
+		margin-top: 2rem;
+		padding: 1.1rem 1.25rem;
+		border: 1px solid var(--border);
+		border-radius: 1rem;
+		background: color-mix(in oklab, var(--accent) 50%, var(--card));
+		font-family: 'Libre Baskerville', Georgia, serif;
+		font-size: 1.0625rem;
+		line-height: 1.6;
+		color: var(--foreground);
+	}
+	.mai-ask a,
+	.mai-sources a,
+	.mai-related a {
+		color: var(--blog-link);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.mai-ask a:hover,
+	.mai-sources a:hover,
+	.mai-related a:hover {
+		color: var(--blog-link-hover);
+	}
+	.mai-oneshot {
+		margin-top: 1rem;
+		padding-left: 1.1rem;
+		list-style: disc;
+		font-family: 'Libre Baskerville', Georgia, serif;
+		font-size: 1.125rem;
+		line-height: 1.6;
+		color: var(--foreground);
+	}
+	.mai-sources {
+		margin-top: 0.75rem;
+		display: grid;
+		gap: 0.5rem;
+		font-size: 0.8125rem;
+		line-height: 1.55;
+		color: var(--muted-foreground);
+		overflow-wrap: anywhere;
+	}
+	.mai-related {
+		margin-top: 3rem;
+		padding-top: 2rem;
+		border-top: 1px solid var(--border);
+	}
+	.mai-related ul {
+		margin-top: 0.75rem;
+		display: grid;
+		gap: 0.5rem;
+		font-size: 0.9375rem;
+	}
+	.mai .sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.mai * {
+			transition: none !important;
+		}
+	}
+</style>
+
+<script>
+	/* ---------- Tabela: filtr, wyszukiwarka, sortowanie ---------- */
+	const table = document.getElementById('mai-table') as HTMLTableElement | null;
+	const tbody = table?.tBodies[0];
+	const rows = tbody ? Array.from(tbody.rows) : [];
+	const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+	const search = document.getElementById('mai-search') as HTMLInputElement | null;
+	const empty = document.getElementById('mai-empty');
+	const sortButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.mai-sort'));
+	let filter = 'all';
+	let query = '';
+	let sortKey = '';
+	let sortDir = 1;
+
+	function applyFilter() {
+		let visible = 0;
+		for (const row of rows) {
+			const open = row.dataset.open === 'true';
+			const okFilter = filter === 'all' || (filter === 'open' ? open : !open);
+			const okQuery = !query || (row.dataset.search ?? '').includes(query);
+			row.hidden = !(okFilter && okQuery);
+			if (!row.hidden) visible++;
+		}
+		if (empty) empty.hidden = visible > 0;
+	}
+
+	function setFilter(value: string) {
+		filter = value;
+		chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === value)));
+		applyFilter();
+	}
+
+	chips.forEach((chip) => chip.addEventListener('click', () => setFilter(chip.dataset.filter ?? 'all')));
+	search?.addEventListener('input', () => {
+		query = search.value.trim().toLowerCase();
+		applyFilter();
+	});
+
+	function numeric(row: HTMLTableRowElement, key: string): number | null {
+		const raw = row.dataset[key];
+		return raw === undefined || raw === '' ? null : Number(raw);
+	}
+
+	function sortRows(key: string, dir: number) {
+		rows.sort((a, b) => {
+			const order = Number(a.dataset.order) - Number(b.dataset.order);
+			if (key === 'order') return order;
+			if (key === 'name') return dir * (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '', 'pl') || order;
+			const na = numeric(a, key);
+			const nb = numeric(b, key);
+			if (na === null && nb === null) return order;
+			if (na === null) return 1;
+			if (nb === null) return -1;
+			return dir * (na - nb) || order;
+		});
+		tbody?.append(...rows);
+	}
+
+	sortButtons.forEach((btn) =>
+		btn.addEventListener('click', () => {
+			const key = btn.dataset.sort ?? 'order';
+			if (sortKey === key) sortDir *= -1;
+			else {
+				sortKey = key;
+				sortDir = btn.dataset.dir === 'desc' ? -1 : 1;
+			}
+			sortRows(key, sortDir);
+			table?.querySelectorAll('thead th').forEach((th) => th.hasAttribute('aria-sort') && th.setAttribute('aria-sort', 'none'));
+			btn.closest('th')?.setAttribute('aria-sort', sortDir === 1 ? 'ascending' : 'descending');
+		}),
+	);
+
+	document.getElementById('mai-reset-sort')?.addEventListener('click', () => {
+		sortKey = '';
+		sortRows('order', 1);
+		table?.querySelectorAll('thead th').forEach((th) => th.hasAttribute('aria-sort') && th.setAttribute('aria-sort', 'none'));
+	});
+
+	/* Link do wiersza ukrytego filtrem: pokazujemy wszystkie modele. */
+	function revealTarget() {
+		const id = decodeURIComponent(location.hash.slice(1));
+		if (!id.startsWith('model-')) return;
+		const row = document.getElementById(id);
+		if (row?.hidden) {
+			query = '';
+			if (search) search.value = '';
+			setFilter('all');
+			row.scrollIntoView({ block: 'center' });
+		}
+	}
+	window.addEventListener('hashchange', revealTarget);
+
+	/* ---------- Kalkulator ---------- */
+	interface CalcModel {
+		id: string;
+		name: string;
+		provider: string;
+		input: number;
+		output: number;
+		approx: boolean;
+		cacheRead: number | null;
+		contextTokens: number;
+		long: { threshold: number; input: number; output: number; cacheRead?: number } | null;
+		peak: { input: number; output: number; cacheRead: number } | null;
+		batch: number | null;
+		aa: number | null;
+	}
+
+	const dataEl = document.getElementById('mai-calc-data');
+	const models: CalcModel[] = dataEl ? JSON.parse(dataEl.textContent ?? '[]') : [];
+	const openIds = new Set(rows.filter((r) => r.dataset.open === 'true').map((r) => r.id.replace('model-', '')));
+
+	const PRESETS: Record<string, { req: number; in: number; out: number; cache: number }> = {
+		support: { req: 20000, in: 3000, out: 500, cache: 50 },
+		agent: { req: 2000, in: 60000, out: 6000, cache: 70 },
+		docs: { req: 1000, in: 300000, out: 3000, cache: 0 },
+		bulk: { req: 500000, in: 800, out: 50, cache: 0 },
+	};
+
+	const $ = (id: string) => document.getElementById(id) as HTMLInputElement | null;
+	const reqInput = $('mai-c-req');
+	const inInput = $('mai-c-in');
+	const outInput = $('mai-c-out');
+	const cacheInput = $('mai-c-cache');
+	const cacheOut = document.getElementById('mai-c-cache-out');
+	const batchBox = $('mai-c-batch');
+	const peakBox = $('mai-c-peak');
+	const openBox = $('mai-c-open');
+	const body = document.getElementById('mai-c-body');
+	const summary = document.getElementById('mai-c-summary');
+	const presetButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-preset]'));
+
+	const money = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+	const fmtMoney = (v: number) => (v > 0 && v < 0.01 ? '< 0,01 USD' : money.format(v));
+	const fmtTokens = (n: number) =>
+		n >= 1_000_000 ? `${(n / 1_000_000).toLocaleString('pl-PL', { maximumFractionDigits: 2 })}M` : `${Math.round(n / 1000)}K`;
+	const num = (el: HTMLInputElement | null) => Math.max(0, Number(el?.value) || 0);
+
+	function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) {
+		const node = document.createElement(tag);
+		if (cls) node.className = cls;
+		if (text !== undefined) node.textContent = text;
+		return node;
+	}
+
+	function compute() {
+		if (!body || !summary) return;
+		const req = num(reqInput);
+		const inTok = num(inInput);
+		const outTok = num(outInput);
+		const cache = Number(cacheInput?.value ?? 0) / 100;
+		if (cacheOut) cacheOut.textContent = `${Math.round(cache * 100)}%`;
+		const batch = Boolean(batchBox?.checked);
+		const peak = Boolean(peakBox?.checked);
+		const onlyOpen = Boolean(openBox?.checked);
+
+		const results = models
+			.filter((m) => !onlyOpen || openIds.has(m.id))
+			.map((m) => {
+				let pin = m.input;
+				let pout = m.output;
+				let pcache = m.cacheRead ?? m.input;
+				const flags: string[] = [];
+				if (m.long && inTok > m.long.threshold) {
+					pin = m.long.input;
+					pout = m.long.output;
+					pcache = m.long.cacheRead ?? m.long.input;
+					flags.push(`stawka powyżej ${fmtTokens(m.long.threshold)}`);
+				}
+				if (peak && m.peak) {
+					pin = m.peak.input;
+					pout = m.peak.output;
+					pcache = m.peak.cacheRead;
+					flags.push('szczyt');
+				}
+				if (batch) {
+					if (m.batch) {
+						pin *= m.batch;
+						pout *= m.batch;
+						pcache *= m.batch;
+					} else flags.push('bez trybu wsadowego');
+				}
+				if (cache > 0 && m.cacheRead === null) flags.push('bez ceny cache');
+				if (m.approx) flags.push('widełki: górna granica');
+				const fits = inTok + outTok <= m.contextTokens;
+				const perReq = (inTok * (1 - cache) * pin + inTok * cache * pcache + outTok * pout) / 1_000_000;
+				return { m, perReq, monthly: perReq * req, fits, flags };
+			});
+
+		const fitting = results.filter((r) => r.fits).sort((a, b) => a.monthly - b.monthly);
+		const misfit = results.filter((r) => !r.fits);
+		const max = Math.max(...fitting.map((r) => r.monthly), 0);
+
+		body.replaceChildren();
+		for (const r of [...fitting, ...misfit]) {
+			const tr = el('tr', r.fits ? '' : 'is-misfit');
+			const th = el('th');
+			th.scope = 'row';
+			const link = el('a', '', r.m.name);
+			link.setAttribute('href', `#model-${r.m.id}`);
+			th.append(link, el('span', 'mai-c-prov', r.m.provider));
+			for (const f of r.flags) th.append(el('span', 'mai-c-flag', f));
+			const tdMonth = el('td', 'is-num');
+			const tdK = el('td', 'is-num');
+			if (r.fits) {
+				const wrap = el('span', 'mai-c-cost');
+				const bar = el('span', `mai-c-bar${openIds.has(r.m.id) ? ' is-open' : ''}`);
+				bar.setAttribute('aria-hidden', 'true');
+				const fill = el('i');
+				fill.style.width = `${max > 0 ? Math.max(1, (r.monthly / max) * 100) : 0}%`;
+				bar.append(fill);
+				wrap.append(bar, el('b', '', fmtMoney(r.monthly)));
+				tdMonth.append(wrap);
+				tdK.textContent = fmtMoney(r.perReq * 1000);
+			} else {
+				tdMonth.append(el('span', 'mai-c-misfit', `nie mieści się w oknie ${fmtTokens(r.m.contextTokens)}`));
+				tdK.textContent = '';
+			}
+			const tdAa = el('td', 'is-num', r.m.aa !== null ? r.m.aa.toLocaleString('pl-PL', { minimumFractionDigits: 1 }) : 'b.d.');
+			tr.append(th, tdMonth, tdK, tdAa);
+			body.append(tr);
+		}
+
+		summary.replaceChildren();
+		if (!fitting.length || req === 0) {
+			summary.textContent = 'Wpisz liczbę zapytań i tokenów, a pokażemy koszt dla każdego modelu.';
+			return;
+		}
+		const cheapest = fitting[0];
+		const strong = fitting.find((r) => r.m.aa !== null && r.m.aa >= 50);
+		const priciest = fitting[fitting.length - 1];
+		const part = (label: string, r: (typeof fitting)[number]) => {
+			const span = el('span');
+			span.append(`${label}: `, el('strong', '', `${r.m.name}, ${fmtMoney(r.monthly)}`), ' miesięcznie. ');
+			return span;
+		};
+		summary.append(part('Najtaniej', cheapest));
+		if (strong) summary.append(part('Najtaniej z Indeksem AA co najmniej 50 pkt', strong));
+		summary.append(part('Najdrożej', priciest));
+	}
+
+	function setPreset(name: string) {
+		const p = PRESETS[name];
+		if (!p || !reqInput || !inInput || !outInput || !cacheInput) return;
+		reqInput.value = String(p.req);
+		inInput.value = String(p.in);
+		outInput.value = String(p.out);
+		cacheInput.value = String(p.cache);
+		presetButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.preset === name)));
+		compute();
+	}
+
+	presetButtons.forEach((b) => b.addEventListener('click', () => setPreset(b.dataset.preset ?? 'support')));
+	[reqInput, inInput, outInput, cacheInput].forEach((input) =>
+		input?.addEventListener('input', () => {
+			presetButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+			compute();
+		}),
+	);
+	[batchBox, peakBox, openBox].forEach((box) => box?.addEventListener('change', compute));
+	body?.addEventListener('click', (e) => {
+		const a = (e.target as HTMLElement).closest('a');
+		if (a?.getAttribute('href')?.startsWith('#model-')) setTimeout(revealTarget, 0);
+	});
+
+	compute();
+	revealTarget();
+</script>
