@@ -1,21 +1,30 @@
 ---
+import { collections, countPostsWithTags } from '../data/collections';
 import { getPublishedPosts } from '../utils/posts';
 
 const year = new Date().getFullYear();
-const latestPosts = (await getPublishedPosts()).slice(0, 4);
+const posts = await getPublishedPosts();
+const latestPosts = posts.slice(0, 4);
+const collectionLinks = collections.map((collection) => ({
+	title: collection.title,
+	href: `/kolekcje/${collection.slug}/`,
+	count: countPostsWithTags(posts, collection.tags),
+}));
 ---
 
 <footer class="border-t border-border bg-muted/30">
 	<div class="mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-3">
 		<div>
-			<h2 class="mb-4 text-sm font-semibold text-foreground">Kategorie</h2>
+			<h2 class="mb-4 text-sm font-semibold text-foreground">Kolekcje</h2>
 			<ul class="space-y-2.5">
-				<li><a class="text-sm text-muted-foreground hover:text-foreground" href="/all?tag=Analizy">Analizy</a></li>
-				<li><a class="text-sm text-muted-foreground hover:text-foreground" href="/all?tag=Poradniki">Poradniki</a></li>
-				<li><a class="text-sm text-muted-foreground hover:text-foreground" href="/all?tag=Narzędzia">Narzędzia</a></li>
-				<li><a class="text-sm text-muted-foreground hover:text-foreground" href="/all?tag=Recenzje">Recenzje</a></li>
-				<li><a class="text-sm text-muted-foreground hover:text-foreground" href="/all?tag=Porównania">Porównania</a></li>
-				<li><a class="text-sm text-muted-foreground hover:text-foreground" href="/all?tag=Kodowanie">Kodowanie</a></li>
+				{collectionLinks.map((collection) => (
+					<li>
+						<a class="text-sm text-muted-foreground hover:text-foreground" href={collection.href}>
+							{collection.title}
+							<span class="text-xs text-muted-foreground/70">({collection.count})</span>
+						</a>
+					</li>
+				))}
 			</ul>
 		</div>
 
