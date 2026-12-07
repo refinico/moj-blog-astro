@@ -4,7 +4,7 @@ description: "1 596 ujawnionych podatności, 97 załatanych — i bardzo różne
 pubDate: "2026-05-27"
 tags: ["AI", "Bezpieczeństwo", "CVE", "Kod", "Triage"]
 draft: false
-sourceDraftId: "da6331a1-5ef6-4d29-8a99-d5befa123041"
+sourceDraftId: "97acdb91-3d1b-4716-9993-e102c2b61ec9"
 heroImage: "../../assets/da6331a1-5ef6-4d29-8a99-d5befa123041.jpg"
 ---
 

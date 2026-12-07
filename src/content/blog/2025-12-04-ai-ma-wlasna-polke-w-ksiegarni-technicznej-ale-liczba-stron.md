@@ -4,7 +4,7 @@ description: "4 grudnia 2025 roku Chip Huyen pokazała na LinkedIn zdjęcie z ks
 pubDate: "2025-12-04"
 tags: ["AI", "Książki", "InżynieriaAI", "Edukacja", "LLM"]
 draft: false
-sourceDraftId: "5845d80c-b638-42a9-9487-ac28a8427031"
+sourceDraftId: "3084acf0-cb43-425b-a8a8-4d4a57efb38d"
 heroImage: "../../assets/5845d80c-b638-42a9-9487-ac28a8427031.jpg"
 ---
 

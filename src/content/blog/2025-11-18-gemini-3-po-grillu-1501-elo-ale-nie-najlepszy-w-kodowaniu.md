@@ -4,7 +4,7 @@ description: "1501 Elo w LMArena, 37,5 proc."
 pubDate: "2025-11-18"
 tags: ["AI", "Gemini", "Benchmarki", "LLM", "WybórModelu"]
 draft: false
-sourceDraftId: "fb20db8f-a7cb-4d2e-bac6-43495ccd21b7"
+sourceDraftId: "2f46bccc-d88b-473a-b51e-8cf0e3ce9c98"
 heroImage: "../../assets/fb20db8f-a7cb-4d2e-bac6-43495ccd21b7.jpg"
 ---
 

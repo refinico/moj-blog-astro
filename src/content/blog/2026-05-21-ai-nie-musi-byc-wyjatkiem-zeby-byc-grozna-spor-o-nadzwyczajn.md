@@ -4,7 +4,7 @@ description: "Stopa bezrobocia w USA wynosiła 4,3% w kwietniu i maju 2026 roku,
 pubDate: "2026-05-21"
 tags: ["AI", "Regulacje", "Bezpieczeństwo", "PolitykaAI", "Ryzyko"]
 draft: false
-sourceDraftId: "9f70e3b0-ad18-4926-8ac8-eae4582676e9"
+sourceDraftId: "6e266a9f-c884-47a8-b9aa-0426ed1be00b"
 heroImage: "../../assets/9f70e3b0-ad18-4926-8ac8-eae4582676e9.jpg"
 ---
 

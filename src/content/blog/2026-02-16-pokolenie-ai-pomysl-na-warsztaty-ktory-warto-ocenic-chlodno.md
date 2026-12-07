@@ -4,7 +4,7 @@ description: "79 procent uczniów deklaruje, że używa AI do prac domowych, ale
 pubDate: "2026-02-16"
 tags: ["AI", "Edukacja", "KrytyczneMyślenie", "Warsztaty", "Szkoła"]
 draft: false
-sourceDraftId: "d10a9569-3231-42b2-8f13-4fcd551e0a42"
+sourceDraftId: "1b958e87-7635-41e5-abec-fcdcc34fbbe8"
 heroImage: "../../assets/d10a9569-3231-42b2-8f13-4fcd551e0a42.jpg"
 ---
 

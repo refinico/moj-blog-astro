@@ -4,7 +4,7 @@ description: "„Zrozumienie użytkownika przewyższa relacje prasowe."
 pubDate: "2025-08-06"
 tags: ["AI", "RAG", "InżynieriaAI", "Produkt", "Ewaluacja"]
 draft: false
-sourceDraftId: "ec4b6ba4-ebab-4089-9e51-3137ac9dd59b"
+sourceDraftId: "1ac3a49f-b054-4021-ad33-28267ed2451e"
 heroImage: "../../assets/ec4b6ba4-ebab-4089-9e51-3137ac9dd59b.jpg"
 ---
 

@@ -4,7 +4,7 @@ description: "Ten sam Claude Opus 4.6, to samo pytanie o porównanie ChatGPT, Cl
 pubDate: "2026-02-18"
 tags: ["AI", "LLM", "Architektura", "Harness", "Testy"]
 draft: false
-sourceDraftId: "aa7fbdef-3d9a-42cb-b3e4-97b6695bbc2b"
+sourceDraftId: "ca349211-43e8-4901-9166-787ba188b49a"
 heroImage: "../../assets/aa7fbdef-3d9a-42cb-b3e4-97b6695bbc2b.jpg"
 ---
 

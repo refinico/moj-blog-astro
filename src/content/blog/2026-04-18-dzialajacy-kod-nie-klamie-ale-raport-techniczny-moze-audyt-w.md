@@ -4,7 +4,7 @@ description: "Tylko 19 z 73 twierdzeń o nowości w raportach technicznych model
 pubDate: "2026-04-18"
 tags: ["AI", "LLM", "Architektura", "Reprodukowalność", "Badania"]
 draft: false
-sourceDraftId: "03144774-6138-447c-bb3c-1a21614f3921"
+sourceDraftId: "0badf21c-6f1b-4f8b-a431-bd2fbd269d76"
 heroImage: "../../assets/03144774-6138-447c-bb3c-1a21614f3921.jpg"
 ---
 

@@ -4,7 +4,7 @@ description: "Ewaluator oceniający pięć kryteriów naraz nie ocenia żadnego 
 pubDate: "2025-11-23"
 tags: ["AI", "Ewaluacja", "LLM", "Testy", "Produkty"]
 draft: false
-sourceDraftId: "e78af8db-efbb-4dc8-84b9-2fa9941c1104"
+sourceDraftId: "38668082-6e0f-4506-9c68-6368a96d030a"
 heroImage: "../../assets/e78af8db-efbb-4dc8-84b9-2fa9941c1104.jpg"
 ---
 

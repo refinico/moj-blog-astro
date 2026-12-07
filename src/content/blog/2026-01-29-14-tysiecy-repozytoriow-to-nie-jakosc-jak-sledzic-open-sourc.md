@@ -4,7 +4,7 @@ description: "Chip Huyen zbudowała narzędzie śledzące około 14 tysięcy otw
 pubDate: "2026-01-29"
 tags: ["AI", "OpenSource", "GitHub", "Trendy", "InżynieriaAI"]
 draft: false
-sourceDraftId: "e29d31cc-ffb0-424e-a412-cfd9aeea34dd"
+sourceDraftId: "0b563908-e48f-4a79-a5cd-946da78d1c8a"
 heroImage: "../../assets/e29d31cc-ffb0-424e-a412-cfd9aeea34dd.jpg"
 ---
 

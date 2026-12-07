@@ -4,7 +4,7 @@ description: "Z 15,2 do 52,2 procenta dokładności na zbiorze MATH-500 — bez 
 pubDate: "2026-01-24"
 tags: ["AI", "LLM", "Reasoning", "Benchmarki", "InżynieriaAI"]
 draft: false
-sourceDraftId: "6577cabe-5f26-4cf4-bd04-b9cd52d93919"
+sourceDraftId: "829b34f9-423f-4a69-a2b0-96702f9e7194"
 heroImage: "../../assets/6577cabe-5f26-4cf4-bd04-b9cd52d93919.jpg"
 ---
 

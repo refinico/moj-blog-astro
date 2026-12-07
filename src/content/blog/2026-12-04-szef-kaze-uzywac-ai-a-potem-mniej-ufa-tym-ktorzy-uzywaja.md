@@ -4,6 +4,7 @@ description: "Badania pokazują, że przyznanie się do AI potrafi obniżyć zau
 pubDate: "2026-12-04"
 tags: ["AI", "AdopcjaAI", "Przywództwo", "KulturaPracy", "ProductOwner"]
 draft: false
+sourceDraftId: "4dca79a4-70df-44a4-ba66-ff23d76ac261"
 ---
 
 ## Czego się dowiesz

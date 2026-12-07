@@ -4,7 +4,7 @@ description: "Doświadczeni programiści pracujący nad własnymi repozytoriami 
 pubDate: "2025-10-30"
 tags: ["AI", "Produktywność", "METR", "Kodowanie", "Pomiar"]
 draft: false
-sourceDraftId: "03590c47-0e66-4e02-9249-6043f9b07273"
+sourceDraftId: "4cb3ca9a-9251-40c3-aba3-6003a68fbc8d"
 heroImage: "../../assets/03590c47-0e66-4e02-9249-6043f9b07273.jpg"
 ---
 

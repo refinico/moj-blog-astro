@@ -4,7 +4,7 @@ description: "11 stycznia 2026 roku opublikowano podsumowanie roku, w którym ks
 pubDate: "2026-01-11"
 tags: ["AI", "Kariera", "Architektura", "Weryfikacja", "METR"]
 draft: false
-sourceDraftId: "9160f7b9-5734-47ba-8a83-72c4860d932b"
+sourceDraftId: "ab03f18e-a9af-4ebb-bf92-06bcb725aa25"
 heroImage: "../../assets/9160f7b9-5734-47ba-8a83-72c4860d932b.jpg"
 ---
 

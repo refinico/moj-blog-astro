@@ -4,7 +4,7 @@ description: "34 certyfikowanych trenerów, 49 sesji, 24 miasta, ponad 1300 dewe
 pubDate: "2026-01-05"
 tags: ["AI", "Bielik", "ADK", "CloudRun", "POC"]
 draft: false
-sourceDraftId: "8deff7e5-4b0c-4b1c-a237-00ccfc784b3b"
+sourceDraftId: "4ee63f46-b69c-4af5-a0df-86cd70827686"
 heroImage: "../../assets/8deff7e5-4b0c-4b1c-a237-00ccfc784b3b.jpg"
 ---
 

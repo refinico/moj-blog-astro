@@ -4,7 +4,7 @@ description: "Meta zapłaciła 14,3 miliarda dolarów za 49-procentowy udział w
 pubDate: "2026-04-09"
 tags: ["AI", "Meta", "LLM", "ModeleAI", "Benchmarki"]
 draft: false
-sourceDraftId: "18abd24a-cc63-46f3-804b-825286136953"
+sourceDraftId: "4ef3769b-6a1e-4f6b-9fb8-3c607d7d60cb"
 heroImage: "../../assets/18abd24a-cc63-46f3-804b-825286136953.jpg"
 ---
 

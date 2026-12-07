@@ -4,7 +4,7 @@ description: "W 2023 roku sąd w Nowym Jorku ukarał dwóch prawników 5 tysiąc
 pubDate: "2026-05-19"
 tags: ["AI", "Prawo", "Weryfikacja", "RAG", "Ekspertyza"]
 draft: false
-sourceDraftId: "1b138e42-7087-42b8-807e-ea5f82599c5b"
+sourceDraftId: "52521df4-cad4-484d-b69d-b19336d42f17"
 heroImage: "../../assets/1b138e42-7087-42b8-807e-ea5f82599c5b.jpg"
 ---
 

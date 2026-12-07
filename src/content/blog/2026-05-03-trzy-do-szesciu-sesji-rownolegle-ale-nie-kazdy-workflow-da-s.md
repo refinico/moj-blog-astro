@@ -4,7 +4,7 @@ description: "Eugene Yan uruchamia zwykle od trzech do sześciu sesji z agentem 
 pubDate: "2026-05-03"
 tags: ["AI", "AgenciAI", "Kontekst", "Produktywność", "Weryfikacja"]
 draft: false
-sourceDraftId: "7c85b141-0244-47eb-8b72-234377e6cf48"
+sourceDraftId: "0060b5ea-52dc-4d6e-b4a0-ad59eafebf0e"
 heroImage: "../../assets/7c85b141-0244-47eb-8b72-234377e6cf48.jpg"
 ---
 

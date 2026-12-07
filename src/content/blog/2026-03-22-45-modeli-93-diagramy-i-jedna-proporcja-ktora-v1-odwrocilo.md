@@ -4,7 +4,7 @@ description: "Sebastian Raschka chciał napisać o DeepSeek V4."
 pubDate: "2026-03-22"
 tags: ["AI", "LLM", "Architektura", "Inferencja", "Raschka"]
 draft: false
-sourceDraftId: "e5a6f52c-d309-436d-b32f-bcf341e13878"
+sourceDraftId: "28a371a0-eaf0-4860-b31d-d3848045164d"
 heroImage: "../../assets/e5a6f52c-d309-436d-b32f-bcf341e13878.jpg"
 ---
 

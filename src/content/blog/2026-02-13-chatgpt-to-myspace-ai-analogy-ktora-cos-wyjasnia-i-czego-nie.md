@@ -4,7 +4,7 @@ description: "13 lutego 2026 roku Damian Salkowski napisał na LinkedIn trzy sł
 pubDate: "2026-02-13"
 tags: ["AI", "Produkty", "Retencja", "Biznes", "Konkurencja"]
 draft: false
-sourceDraftId: "5013d746-099e-4b21-a6b3-9d038a727ba9"
+sourceDraftId: "b70030ef-96d7-4026-acce-384742812fa2"
 heroImage: "../../assets/5013d746-099e-4b21-a6b3-9d038a727ba9.jpg"
 ---
 

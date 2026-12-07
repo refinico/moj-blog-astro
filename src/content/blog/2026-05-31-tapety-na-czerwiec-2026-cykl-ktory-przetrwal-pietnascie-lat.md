@@ -4,7 +4,7 @@ description: "Seria tapet Smashing Magazine działa od ponad piętnastu lat i w 
 pubDate: "2026-05-31"
 tags: ["AI", "Design", "Kreatywność", "SmashingMagazine", "Produktywność"]
 draft: false
-sourceDraftId: "a1243af2-41b5-46d0-9b89-2e027fff311f"
+sourceDraftId: "cb666b1f-c6bf-476f-840f-8e8d0b80efda"
 heroImage: "../../assets/a1243af2-41b5-46d0-9b89-2e027fff311f.jpg"
 ---
 

@@ -4,7 +4,7 @@ description: "Uczniowie korzystający z AI rozwiązywali zadania domowe lepiej, 
 pubDate: "2026-05-26"
 tags: ["AI", "Edukacja", "KorepetytorAI", "Uczenie", "Badania"]
 draft: false
-sourceDraftId: "68bad143-a71a-43e4-8759-4e8640dbcc4c"
+sourceDraftId: "4566b105-eea2-43c5-90b0-5f21d196f877"
 heroImage: "../../assets/68bad143-a71a-43e4-8759-4e8640dbcc4c.jpg"
 ---
 

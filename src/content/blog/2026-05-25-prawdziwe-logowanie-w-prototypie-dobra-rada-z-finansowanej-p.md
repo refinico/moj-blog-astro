@@ -4,7 +4,7 @@ description: "Uczestnik testu wpisuje hasło, unosi wzrok i sprawdza, czy „rob
 pubDate: "2026-05-25"
 tags: ["AI", "UX", "Prototypy", "BadaniaUżytkowników", "Design"]
 draft: false
-sourceDraftId: "86e6377f-571b-4d52-b913-0b0dc286934a"
+sourceDraftId: "07606ec8-7903-462a-9a28-16681b38a269"
 heroImage: "../../assets/86e6377f-571b-4d52-b913-0b0dc286934a.jpg"
 ---
 

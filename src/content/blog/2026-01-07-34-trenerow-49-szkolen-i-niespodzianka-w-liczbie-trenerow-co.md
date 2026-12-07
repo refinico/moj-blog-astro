@@ -4,7 +4,7 @@ description: "34 certyfikowanych trenerów, 49 szkoleń w 24 miastach, ponad 130
 pubDate: "2026-01-07"
 tags: ["AI", "Bielik", "Edukacja", "Wdrożenia", "Społeczność"]
 draft: false
-sourceDraftId: "9e900d0d-1f39-407c-9a5c-6f54adeb860c"
+sourceDraftId: "eba5ae65-a4d0-4aab-8b32-878f8f8ddede"
 heroImage: "../../assets/9e900d0d-1f39-407c-9a5c-6f54adeb860c.jpg"
 ---
 

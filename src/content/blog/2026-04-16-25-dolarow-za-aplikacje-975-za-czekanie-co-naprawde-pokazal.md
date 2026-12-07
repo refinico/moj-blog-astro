@@ -4,7 +4,7 @@ description: "Agent zbudował aplikację do ćwiczeń oddechowych, przygotował 
 pubDate: "2026-04-16"
 tags: ["AI", "1", "AgenciAI", "Ewaluacja", "Koszty"]
 draft: false
-sourceDraftId: "b5d7ae81-46d4-481a-94a5-aa4c0c00ccf5"
+sourceDraftId: "18e6e56a-7347-436e-b326-beb33d166f53"
 heroImage: "../../assets/b5d7ae81-46d4-481a-94a5-aa4c0c00ccf5.jpg"
 ---
 

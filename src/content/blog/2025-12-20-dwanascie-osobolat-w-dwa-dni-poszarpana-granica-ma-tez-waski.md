@@ -4,7 +4,7 @@ description: "Zespół badaczy kazał GPT-4.1 odtworzyć i zaktualizować cały 
 pubDate: "2025-12-20"
 tags: ["AI", "AgenciAI", "Ewaluacja", "WąskieGardła", "Produktywność"]
 draft: false
-sourceDraftId: "ec44eab5-6a11-4c44-a265-36c33a4182c8"
+sourceDraftId: "ec2030c1-373c-4d5c-8d73-fae0f58fbb3b"
 heroImage: "../../assets/ec44eab5-6a11-4c44-a265-36c33a4182c8.jpg"
 ---
 

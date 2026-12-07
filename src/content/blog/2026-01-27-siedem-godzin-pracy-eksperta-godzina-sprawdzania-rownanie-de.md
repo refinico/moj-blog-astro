@@ -4,7 +4,7 @@ description: "Ekspert potrzebuje średnio siedmiu godzin na zadanie zawodowe; be
 pubDate: "2026-01-27"
 tags: ["AI", "Delegowanie", "Zarządzanie", "Produktywność", "AgenciAI"]
 draft: false
-sourceDraftId: "0624929b-c14a-4604-9c5c-1bdc0b9dca17"
+sourceDraftId: "2286de8e-b400-4a8b-b30f-4c2636ab131b"
 heroImage: "../../assets/0624929b-c14a-4604-9c5c-1bdc0b9dca17.jpg"
 ---
 

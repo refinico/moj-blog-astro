@@ -4,7 +4,7 @@ description: "19 proc."
 pubDate: "2026-03-13"
 tags: ["AI", "METR", "Produktywność", "Kod", "Badania"]
 draft: false
-sourceDraftId: "68eb5be7-c7a2-4daa-a940-7a9ed019dc68"
+sourceDraftId: "95300f06-69af-4e47-a144-cd7fe0aaedf9"
 heroImage: "../../assets/68eb5be7-c7a2-4daa-a940-7a9ed019dc68.jpg"
 ---
 

@@ -4,7 +4,7 @@ description: "93 subagentów, 15 314 wywołań modelu, ponad 2,6 miliarda token�
 pubDate: "2026-05-23"
 tags: ["AI", "AgenciAI", "Google", "Demo", "InżynieriaAI"]
 draft: false
-sourceDraftId: "2d5ba7f1-61bd-44a0-9ba2-ab9cdefa7e6e"
+sourceDraftId: "b16fa5f6-4e0f-4992-8c8b-f883a35b0ba7"
 heroImage: "../../assets/2d5ba7f1-61bd-44a0-9ba2-ab9cdefa7e6e.jpg"
 ---
 

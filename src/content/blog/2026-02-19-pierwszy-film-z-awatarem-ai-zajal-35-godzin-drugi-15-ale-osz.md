@@ -4,7 +4,7 @@ description: "Juliusz Tomeczek potrzebował około 35 godzin, by zrobić pierwsz
 pubDate: "2026-02-19"
 tags: ["AI", "Awatar", "Wideo", "Produkcja", "Koszty"]
 draft: false
-sourceDraftId: "c7531847-5e03-459a-b19e-777b39c6a7aa"
+sourceDraftId: "5f1b34de-ef38-440f-a748-22c1cf3a0ffd"
 heroImage: "../../assets/c7531847-5e03-459a-b19e-777b39c6a7aa.jpg"
 ---
 

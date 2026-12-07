@@ -4,7 +4,7 @@ description: "Prawie dwa lata gorączkowego postępu w możliwościach modeli pr
 pubDate: "2026-02-24"
 tags: ["AI", "AgenciAI", "Niezawodność", "Metryki", "Testy"]
 draft: false
-sourceDraftId: "e8774eb9-f335-4e24-aa3e-2b3acb16add6"
+sourceDraftId: "42fc7841-7978-4bc5-a636-60bd33a5d260"
 heroImage: "../../assets/e8774eb9-f335-4e24-aa3e-2b3acb16add6.jpg"
 ---
 

@@ -4,6 +4,7 @@ description: "Excel podbił biura w latach 80. Dziś Claude Sheets, agenci w Exc
 pubDate: "2026-12-04"
 tags: ["AI", "Claude", "Arkusze", "Automatyzacja", "Bezpieczeństwo"]
 draft: false
+sourceDraftId: "a109583e-402d-4270-8983-778756038227"
 ---
 
 ## Czego się dowiesz

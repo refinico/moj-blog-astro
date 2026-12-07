@@ -4,7 +4,7 @@ description: "4 192 parametry."
 pubDate: "2026-02-12"
 tags: ["AI", "microgpt", "LLM", "Python", "Edukacja"]
 draft: false
-sourceDraftId: "d96b57c6-c4f9-4e58-bc97-545a9afec67d"
+sourceDraftId: "52dc4bda-e45c-4551-91b7-0611cfa5fc84"
 heroImage: "../../assets/d96b57c6-c4f9-4e58-bc97-545a9afec67d.jpg"
 ---
 

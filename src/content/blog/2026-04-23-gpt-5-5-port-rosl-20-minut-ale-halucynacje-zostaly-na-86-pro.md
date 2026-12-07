@@ -4,7 +4,7 @@ description: "86 proc."
 pubDate: "2026-04-23"
 tags: ["AI", "GPT55", "LLM", "Halucynacje", "Benchmarki"]
 draft: false
-sourceDraftId: "89d6fc98-e6a3-43fd-8f5a-9ad30070fce2"
+sourceDraftId: "9cff7bf2-7d44-4bb4-93f7-e857348bb6b6"
 heroImage: "../../assets/89d6fc98-e6a3-43fd-8f5a-9ad30070fce2.jpg"
 ---
 

@@ -4,7 +4,7 @@ description: "22 rekomendacje, trzy części i jeden „żywy dokument\" — tak
 pubDate: "2025-11-29"
 tags: ["AI", "KIRP", "RODO", "Prawo", "Zawód"]
 draft: false
-sourceDraftId: "29daacca-feae-465d-8eb1-ca611d55117e"
+sourceDraftId: "c6ff8121-964a-4331-a99b-b3949d87c7fe"
 heroImage: "../../assets/29daacca-feae-465d-8eb1-ca611d55117e.jpg"
 ---
 

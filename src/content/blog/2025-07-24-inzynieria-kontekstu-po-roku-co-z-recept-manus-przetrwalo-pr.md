@@ -4,7 +4,7 @@ description: "Manus potrzebował czterech przebudów agenta, żeby dojść do wn
 pubDate: "2025-07-24"
 tags: ["AI", "Kontekst", "AgenciAI", "Manus", "InżynieriaAI"]
 draft: false
-sourceDraftId: "c1dc616d-52f4-4951-8154-7b53c5d40780"
+sourceDraftId: "3a9de6f3-e2b7-4f2f-92b3-3892c4ca45c3"
 heroImage: "../../assets/c1dc616d-52f4-4951-8154-7b53c5d40780.jpg"
 ---
 

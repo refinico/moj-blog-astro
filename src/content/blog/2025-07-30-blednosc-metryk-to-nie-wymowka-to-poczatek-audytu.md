@@ -4,7 +4,7 @@ description: "„Wszystkie metryki są błędne” — to zdanie Chip Huyen opub
 pubDate: "2025-07-30"
 tags: ["AI", "Metryki", "Goodhart", "Audyt", "Dane"]
 draft: false
-sourceDraftId: "ead27b66-fa79-426e-a5f3-4fbc26508ba9"
+sourceDraftId: "b59fdf63-bdb2-4e2f-b061-289040aad4b6"
 heroImage: "../../assets/ead27b66-fa79-426e-a5f3-4fbc26508ba9.jpg"
 ---
 

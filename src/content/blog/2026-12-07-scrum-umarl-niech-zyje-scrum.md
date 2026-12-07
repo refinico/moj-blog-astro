@@ -4,6 +4,7 @@ description: "Agenci AI zmniejszają zespoły do 2 lub 3 osób, a kod tanieje z 
 pubDate: "2026-12-07"
 tags: ["AI", "Scrum", "Agile", "AgenticSDLC", "ProductOwner"]
 draft: false
+sourceDraftId: "bede219f-8bca-4465-af75-f4987ee92576"
 ---
 
 ## Czego się dowiesz

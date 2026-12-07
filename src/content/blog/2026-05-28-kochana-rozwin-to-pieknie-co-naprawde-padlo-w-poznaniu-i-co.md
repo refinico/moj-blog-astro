@@ -4,7 +4,7 @@ description: "„Kochana, jak mogłybyśmy to pięknie rozwinąć?” — to jed
 pubDate: "2026-05-28"
 tags: ["AI", "Weryfikacja", "Etyka", "Literatura", "Produktywność"]
 draft: false
-sourceDraftId: "66fe74c3-deae-4216-bc43-0fe9afe28cf6"
+sourceDraftId: "fa124d18-cb62-422b-ab38-60cf3f0945f5"
 heroImage: "../../assets/66fe74c3-deae-4216-bc43-0fe9afe28cf6.jpg"
 ---
 

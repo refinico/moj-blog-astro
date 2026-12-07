@@ -4,7 +4,7 @@ description: "Gemma 4 E2B ma 35 warstw transformera, ale tylko pierwsze 15 liczy
 pubDate: "2026-05-16"
 tags: ["AI", "LLM", "KV", "Architektura", "Kontekst"]
 draft: false
-sourceDraftId: "bfea0b12-dfe0-4629-8e36-367bd756112c"
+sourceDraftId: "b0f35a03-80c9-4a74-b2ac-13a6de42b623"
 heroImage: "../../assets/bfea0b12-dfe0-4629-8e36-367bd756112c.jpg"
 ---
 

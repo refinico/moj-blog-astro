@@ -4,7 +4,7 @@ description: "MIT Technology Review zbudowała cyfrowego sobowtóra dziennikarki
 pubDate: "2025-09-03"
 tags: ["AI", "DuplikatyAI", "EtykaAI", "Eksperci", "ProduktyAI"]
 draft: false
-sourceDraftId: "0646d59a-845a-4033-9020-9bda0bbe2822"
+sourceDraftId: "7702f9cc-a181-482b-a4fa-5fcfa70e0199"
 heroImage: "../../assets/0646d59a-845a-4033-9020-9bda0bbe2822.jpg"
 ---
 

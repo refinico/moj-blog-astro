@@ -4,7 +4,7 @@ description: "10 stycznia 2026 roku MongoDB i Cerebral Valley zorganizowały w S
 pubDate: "2026-01-14"
 tags: ["AI", "AgenciAI", "Hackathon", "InżynieriaAI", "Pamięć"]
 draft: false
-sourceDraftId: "c4e9251e-cd31-4477-83ed-4adb7f53dd64"
+sourceDraftId: "66ab0d7d-3488-4559-b5e3-28996bac261e"
 heroImage: "../../assets/c4e9251e-cd31-4477-83ed-4adb7f53dd64.jpg"
 ---
 

@@ -4,7 +4,7 @@ description: "Agent pracował godzinę i czternaście minut, stworzył setki pli
 pubDate: "2026-01-08"
 tags: ["AI", "ClaudeCode", "Mollick", "Prototyp", "Biznes"]
 draft: false
-sourceDraftId: "df351780-2078-4a25-8555-f81b50b41d2f"
+sourceDraftId: "9d668ba7-c026-4c50-a2eb-4badfa28b7b4"
 heroImage: "../../assets/df351780-2078-4a25-8555-f81b50b41d2f.jpg"
 ---
 

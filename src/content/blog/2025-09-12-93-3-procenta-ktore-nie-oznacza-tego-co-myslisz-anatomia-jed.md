@@ -4,7 +4,7 @@ description: "\"93,3 procenta\" — ta liczba otwiera abstrakt pracy o zintegrow
 pubDate: "2025-09-12"
 tags: ["AI", "ComputerVision", "ANPR", "Dane", "Wdrożenie"]
 draft: false
-sourceDraftId: "7f6122df-a519-409f-892a-9838e15af730"
+sourceDraftId: "c42e12f5-9301-44b0-822c-c1a2a1b25313"
 heroImage: "../../assets/7f6122df-a519-409f-892a-9838e15af730.jpg"
 ---
 

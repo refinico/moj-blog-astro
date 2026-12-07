@@ -4,7 +4,7 @@ description: "34 specjalistów finansowych, złożona wycena, GPT-4o i 1178 obse
 pubDate: "2026-04-01"
 tags: ["AI", "LLM", "UX", "Produktywność", "Badania"]
 draft: false
-sourceDraftId: "8231155c-05ee-4151-acba-bdcb22ca09de"
+sourceDraftId: "c44e20df-8f70-4d84-9ed3-7b0d9d59f4d4"
 heroImage: "../../assets/8231155c-05ee-4151-acba-bdcb22ca09de.jpg"
 ---
 

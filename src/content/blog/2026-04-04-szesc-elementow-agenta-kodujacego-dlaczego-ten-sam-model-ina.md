@@ -4,7 +4,7 @@ description: "Sebastian Raschka opublikował 4 kwietnia 2026 roku przewodnik „
 pubDate: "2026-04-04"
 tags: ["AI", "AgenciAI", "Kodowanie", "Harness", "InżynieriaAI"]
 draft: false
-sourceDraftId: "c0341235-4900-42ff-b935-ff89bf4956f0"
+sourceDraftId: "e6c5cece-cff7-4c6c-b5d1-516d482b8c40"
 heroImage: "../../assets/c0341235-4900-42ff-b935-ff89bf4956f0.jpg"
 ---
 

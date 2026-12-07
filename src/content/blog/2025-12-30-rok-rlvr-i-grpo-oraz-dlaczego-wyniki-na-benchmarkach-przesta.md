@@ -4,7 +4,7 @@ description: "Styczniowy DeepSeek R1 z 2025 roku pokazał, że zachowania „my�
 pubDate: "2025-12-30"
 tags: ["AI", "LLM", "RLVR", "Benchmarki", "Badania"]
 draft: false
-sourceDraftId: "ddf1db10-824a-44e9-9246-957cdadb25b8"
+sourceDraftId: "2bc6b6bc-35d5-4155-8836-bb9cd270dc71"
 heroImage: "../../assets/ddf1db10-824a-44e9-9246-957cdadb25b8.jpg"
 ---
 

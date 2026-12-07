@@ -4,7 +4,7 @@ description: "Z 1,97 miliona do 3,39 miliona wyświetleń w Google — wzrost o 
 pubDate: "2025-12-14"
 tags: ["AI", "SEO", "Dane", "Marketing", "Wyszukiwarka"]
 draft: false
-sourceDraftId: "e8526fe9-baf2-484c-aa94-9179e888c645"
+sourceDraftId: "094f796a-79fa-426d-b1e3-ff62d883a397"
 heroImage: "../../assets/e8526fe9-baf2-484c-aa94-9179e888c645.jpg"
 ---
 

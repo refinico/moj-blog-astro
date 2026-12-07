@@ -4,7 +4,7 @@ description: "Trzyosobowy zespół StrongDM wydawał co najmniej tysiąc dolaró
 pubDate: "2026-03-12"
 tags: ["AI", "Kodowanie", "AgenciAI", "SoftwareFactory", "Review"]
 draft: false
-sourceDraftId: "dd02332a-6f85-4bdf-a153-ca78f28b1d7c"
+sourceDraftId: "b1ac35e1-94fd-4d37-a9da-647f6f0267da"
 heroImage: "../../assets/dd02332a-6f85-4bdf-a153-ca78f28b1d7c.jpg"
 ---
 

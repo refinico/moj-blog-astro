@@ -4,7 +4,7 @@ description: "Arcee AI podała w specyfikacji Trinity Large dwie liczby, które 
 pubDate: "2026-02-25"
 tags: ["AI", "LLM", "MoE", "Architektura", "Koszty"]
 draft: false
-sourceDraftId: "9996883d-6926-4a44-9593-f226e3ab20e8"
+sourceDraftId: "b1eb3fe7-32e2-41c8-a144-245a5ef81e9c"
 heroImage: "../../assets/9996883d-6926-4a44-9593-f226e3ab20e8.jpg"
 ---
 
