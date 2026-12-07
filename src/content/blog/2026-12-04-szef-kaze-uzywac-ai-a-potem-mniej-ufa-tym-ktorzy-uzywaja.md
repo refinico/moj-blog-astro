@@ -5,6 +5,7 @@ pubDate: "2026-12-04"
 tags: ["AI", "AdopcjaAI", "Przywództwo", "KulturaPracy", "ProductOwner"]
 draft: false
 sourceDraftId: "4dca79a4-70df-44a4-ba66-ff23d76ac261"
+heroImage: "../../assets/4dca79a4-70df-44a4-ba66-ff23d76ac261.jpg"
 ---
 
 ## Czego się dowiesz
