@@ -5,6 +5,7 @@ pubDate: "2026-12-07"
 tags: ["AI", "Scrum", "Agile", "AgenticSDLC", "ProductOwner"]
 draft: false
 sourceDraftId: "bede219f-8bca-4465-af75-f4987ee92576"
+heroImage: "../../assets/bede219f-8bca-4465-af75-f4987ee92576.jpg"
 ---
 
 ## Czego się dowiesz

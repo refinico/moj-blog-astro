@@ -1,7 +1,7 @@
 ---
 title: "Forward Deployed Engineer. Ktoś musi usiąść przy biurku klienta"
 description: "Forward Deployed Engineer to najszybciej rosnąca rola w AI. Okiem Product Ownera: skąd ten boom, w którą stronę idzie rynek i jakie umiejętności będą potrzebne przy kliencie."
-pubDate: "2026-12-03"
+pubDate: "2026-12-04"
 tags: ["AI", "Kariera", "ForwardDeployedEngineer", "Wdrożenia", "Umiejętności"]
 draft: false
 sourceDraftId: "d992a40b-aed8-48cd-98b8-20d27efe110a"

@@ -39,5 +39,3 @@ Zanim dodasz kolejny trik, zmierz czy złożoność warstwy kontekstu rośnie sz
 2. [Very useful tips on tool use and memory from Manus's context engineering blog post](https://www.linkedin.com/posts/chiphuyen_aiagents-aiengineering-aiapplications-activity-7354178077108719616-BT9X) — Chip Huyen, 2025-07-24.
 3. [Manus: Context Engineering for Production AI Agents at Scale](https://www.zenml.io/llmops-database/context-engineering-for-production-ai-agents-at-scale) — ZenML, 2025.
 4. [Reducing Transformer Key-Value Cache Size with Cross-Layer Attention](https://proceedings.neurips.cc/paper_files/paper/2024/file/9e23d020c18e4c40d81c6a0fc7a46f68-Paper-Conference.pdf) — Brandon et al., NeurIPS 2024.
-
-#AI
