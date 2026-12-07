@@ -10,43 +10,70 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 			Wstecz
 		</a>
 
-		<div class="max-w-3xl">
+		<div class="max-w-5xl">
 			<p class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-primary mb-3">
 				<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
 				O blogu
 			</p>
-			<h1 class="text-3xl lg:text-5xl font-semibold tracking-tight text-foreground mb-6">Cześć! Tu Robert.</h1>
-			<p class="text-lg text-muted-foreground leading-relaxed mb-10">
+			<h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-foreground">
+				Cześć tu Robert
+			</h1>
+			<p class="mt-6 max-w-3xl font-serif text-lg lg:text-xl leading-relaxed text-muted-foreground">
 				To miejsce na notatki z codziennej pracy z technologią — głównie ze sztuczną inteligencją, automatyzacją i budowaniem oprogramowania. Piszę o tym, co działa, co mnie zaskoczyło i czego nauczyłem się po drodze.
 			</p>
 
-			<div class="article-prose">
-				<h2>Co znajdziesz na blogu</h2>
-				<p>Krótkie artykuły z konkretnymi przykładami, analizy nowych modeli i narzędzi oraz poradniki, które można od razu wykorzystać w pracy. Treści powstają po polsku i są publikowane przez merge pull requesta do gałęzi głównej.</p>
-				<h2>Kontakt</h2>
-				<p>Najprościej złapiesz mnie na <a href="https://www.linkedin.com/in/robertgorny/" target="_blank" rel="noopener noreferrer">LinkedInie</a>. Możesz też zajrzeć do kanału <a href="/rss.xml">RSS</a>.</p>
-			</div>
+			<section class="mt-14 border-t border-border pt-10">
+				<div class="grid gap-5 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
+					<div class="rounded-xl border border-border bg-muted/30 px-4 py-3 lg:px-5 lg:py-4">
+						<h2 class="font-display text-lg lg:text-xl font-semibold tracking-tight text-foreground">Co znajdziesz na blogu?</h2>
+					</div>
+					<div class="max-w-2xl font-serif text-base lg:text-lg leading-relaxed text-muted-foreground text-justify hyphens-auto">
+						<p>Krótkie artykuły z konkretnymi przykładami, analizy nowych modeli i narzędzi oraz poradniki, które można od razu wykorzystać w pracy. Treści powstają po polsku i są publikowane przez merge pull requesta do gałęzi głównej.</p>
+					</div>
+				</div>
+			</section>
 
-			<figure class="mt-12 border-t border-border pt-8">
-				<blockquote class="text-xl lg:text-2xl font-medium italic leading-snug text-foreground">
-					„Długich dni i spokojnych nocy”
-				</blockquote>
-				<figcaption class="mt-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
-					Stephen King, <cite class="not-italic">Mroczna Wieża</cite>
-				</figcaption>
-			</figure>
+			<section class="mt-12 border-t border-border pt-10">
+				<div class="grid gap-5 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
+					<div class="rounded-xl border border-border bg-muted/30 px-4 py-3 lg:px-5 lg:py-4">
+						<h2 class="font-display text-lg lg:text-xl font-semibold tracking-tight text-foreground">Kontakt</h2>
+					</div>
+					<div class="max-w-2xl font-serif text-base lg:text-lg leading-relaxed text-muted-foreground">
+						<p>Najprościej złapiesz mnie na <a class="font-semibold text-primary underline underline-offset-4 hover:text-foreground" href="https://www.linkedin.com/in/robertgorny/" target="_blank" rel="noopener noreferrer">LinkedInie</a>. Możesz też zajrzeć do kanału <a class="font-semibold text-primary underline underline-offset-4 hover:text-foreground" href="/rss.xml">RSS</a>.</p>
+					</div>
+				</div>
+			</section>
 
-			<div class="mt-8 space-y-3 text-lg lg:text-xl text-muted-foreground leading-relaxed">
-				<p>Tego życzę każdemu zajaranemu AI-owcowi.</p>
-				<p>Odkrywajcie nowe, równoległe światy.</p>
-				<p>Poznajcie magię, która do nas spływa.</p>
-				<p>Bo przyszłość naznaczona AI-owym odciskiem daje moc tworzenia i nowe poziomy kreacji.</p>
-				<p>Ale kij zawsze ma dwa końce, prawda?</p>
-			</div>
-			<p class="mt-6 text-lg lg:text-xl text-muted-foreground leading-relaxed">
-				Pozdrawiam,<br />
-				<span class="font-semibold text-foreground">Robert Górny</span>
-			</p>
+			<section class="mt-12 border-t border-border pt-10">
+				<div class="grid gap-5 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
+					<div class="rounded-xl border border-border bg-muted/30 px-4 py-3 lg:px-5 lg:py-4">
+						<h2 class="font-display text-lg lg:text-xl font-semibold tracking-tight text-foreground">Pamiętajcie przesłanie przyszłości</h2>
+					</div>
+					<div class="max-w-2xl">
+						<figure class="rounded-2xl border border-border bg-muted/30 p-6 lg:p-8">
+							<blockquote class="font-serif text-xl lg:text-2xl italic leading-snug text-foreground">
+								„Długich dni i spokojnych nocy”
+							</blockquote>
+							<figcaption class="mt-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+								Stephen King, <cite class="not-italic">Mroczna Wieża</cite>
+							</figcaption>
+						</figure>
+
+						<div class="mt-6 space-y-3 font-serif text-lg lg:text-xl text-muted-foreground leading-relaxed">
+							<p>Tego życzę każdemu zajaranemu AI-owcowi.</p>
+							<p>Odkrywajcie nowe, równoległe światy.</p>
+							<p>Poznajcie magię, która do nas spływa.</p>
+							<p>Bo przyszłość naznaczona AI-owym odciskiem daje moc tworzenia i nowe poziomy kreacji.</p>
+							<p>Ale kij zawsze ma dwa końce, prawda?</p>
+						</div>
+
+						<p class="mt-6 font-serif text-lg lg:text-xl text-muted-foreground leading-relaxed">
+							Pozdrawiam,<br />
+							<span class="font-semibold text-foreground">Robert Górny</span>
+						</p>
+					</div>
+				</div>
+			</section>
 		</div>
 	</section>
 </BaseLayout>
