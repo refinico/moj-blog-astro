@@ -31,6 +31,20 @@ heroImage: "../../assets/cover-agents.png"  # opcjonalnie
 
 Czas czytania jest liczony automatycznie z liczby słów. Okładki leżą w `src/assets/`.
 
+## Krótkie linki
+
+Krótkie przekierowania dodajesz w `src/data/shortlinks.mjs`:
+
+```js
+export const shortLinks = {
+	'/go/scrum-umarl-niech-zyje-scrum': '/blog/2026-12-07-scrum-umarl-niech-zyje-scrum/',
+};
+```
+
+Klucz to ścieżka `/go/<slug>` (bez ukośnika na końcu), a wartość to docelowa ścieżka
+wewnętrzna. Build generuje statyczną stronę przekierowania z meta refresh, canonical
+i `noindex`, więc link działa na GitHub Pages.
+
 ## Struktura
 
 ```
@@ -42,6 +56,7 @@ src/
 │  ├─ PostExplorer, Pagination
 │  └─ AllPostsView, BaseHead, FormattedDate
 ├─ content/blog/        # WPISY (.md / .mdx)
+├─ data/shortlinks.mjs  # krótkie linki /go/<slug> → docelowe ścieżki
 ├─ layouts/
 │  ├─ BaseLayout.astro  # nagłówek + stopka + motyw
 │  └─ BlogPost.astro    # strona wpisu
