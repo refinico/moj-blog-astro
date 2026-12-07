@@ -1,5 +1,8 @@
 ---
+import { getPublishedPosts } from '../utils/posts';
+
 const year = new Date().getFullYear();
+const latestPosts = (await getPublishedPosts()).slice(0, 4);
 ---
 
 <footer class="border-t border-border bg-muted/30">
@@ -17,12 +20,11 @@ const year = new Date().getFullYear();
 		</div>
 
 		<div>
-			<h2 class="mb-4 text-sm font-semibold text-foreground">Popularne wpisy</h2>
+			<h2 class="mb-4 text-sm font-semibold text-foreground">Najnowsze wpisy</h2>
 			<ul class="space-y-2.5">
-				<li><a class="text-sm text-muted-foreground hover:text-foreground" href="/blog/frameworki-agentow-ai/">Frameworki agentów AI</a></li>
-				<li><a class="text-sm text-muted-foreground hover:text-foreground" href="/blog/najlepsze-modele-ai-2026/">Najlepsze modele AI 2026</a></li>
-				<li><a class="text-sm text-muted-foreground hover:text-foreground" href="/blog/rag-i-bazy-wektorowe/">RAG i bazy wektorowe</a></li>
-				<li><a class="text-sm text-muted-foreground hover:text-foreground" href="/blog/promptowanie-dla-developerow/">Promptowanie dla developerów</a></li>
+				{latestPosts.map((post) => (
+					<li><a class="text-sm text-muted-foreground hover:text-foreground" href={`/blog/${post.id}/`}>{post.data.title}</a></li>
+				))}
 			</ul>
 		</div>
 
