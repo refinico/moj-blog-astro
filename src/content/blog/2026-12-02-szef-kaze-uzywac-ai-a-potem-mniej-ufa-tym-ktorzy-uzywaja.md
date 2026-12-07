@@ -1,7 +1,7 @@
 ---
 title: "Szef każe używać AI. A potem mniej ufa tym, którzy używają"
 description: "Badania pokazują, że przyznanie się do AI potrafi obniżyć zaufanie szefa prawie trzy razy. Skąd ten paradoks, dlaczego szefowie też się ukrywają i jak zespół może to naprawić jedną prostą umową."
-pubDate: "2026-12-02"
+pubDate: "2026-12-04"
 tags: ["AI", "AdopcjaAI", "Przywództwo", "KulturaPracy", "ProductOwner"]
 draft: false
 sourceDraftId: "4dca79a4-70df-44a4-ba66-ff23d76ac261"
