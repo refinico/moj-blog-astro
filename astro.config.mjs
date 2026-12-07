@@ -14,6 +14,11 @@ export default defineConfig({
 	// Krótkie linki /go/... są dodawane z src/data/shortlinks.mjs.
 	redirects: {
 		'/blog/2026-12-04-forward-deployed-engineer-ktos-musi-usiasc-przy-biurku-klienta': '/blog/2026-12-03-forward-deployed-engineer-ktos-musi-usiasc-przy-biurku-klienta/',
+		// Stare linki z stopki, które nie miały odpowiedników wpisów.
+		'/blog/frameworki-agentow-ai': '/kolekcje/agenci-i-modele-ai/',
+		'/blog/najlepsze-modele-ai-2026': '/kolekcje/agenci-i-modele-ai/',
+		'/blog/rag-i-bazy-wektorowe': '/blog/2025-08-06-cztery-rzeczy-ktore-naprawde-poprawiaja-aplikacje-ai-lekcja/',
+		'/blog/promptowanie-dla-developerow': '/blog/2026-11-25-ludzie-umieja-pisac-prompty-nie-wiedza-po-co/',
 		...shortLinks,
 	},
 	vite: {
