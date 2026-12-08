@@ -10,10 +10,13 @@ import ThemeToggle from './ThemeToggle.astro';
 			<span class="font-display text-lg font-bold tracking-tight text-foreground sm:text-xl">{SITE_TITLE}</span>
 		</a>
 
-		<nav class="hidden lg:flex items-center gap-6" aria-label="Nawigacja główna">
+		<nav class="hidden lg:flex items-center gap-5 xl:gap-6" aria-label="Nawigacja główna">
 			<a class="text-sm font-medium transition-colors hover:text-primary text-muted-foreground" href="/all">Wszystkie wpisy</a>
 			<a class="text-sm font-medium transition-colors hover:text-primary text-muted-foreground" href="/#collections">Kolekcje</a>
+			<span class="select-none text-sm text-muted-foreground/40" aria-hidden="true">|</span>
 			<a class="text-sm font-medium transition-colors hover:text-primary text-muted-foreground" href="/ai-tools">AI Tools</a>
+			<a class="text-sm font-medium transition-colors hover:text-primary text-muted-foreground" href="/najlepsze-modele-ai-2026/">Modele26</a>
+			<a class="text-sm font-medium transition-colors hover:text-primary text-muted-foreground" href="/blog/frameworki-agentow-ai/">Frameworki AAI</a>
 			<a class="btn-primary" href="/about">O blogu</a>
 			<ThemeToggle />
 		</nav>
@@ -38,7 +41,10 @@ import ThemeToggle from './ThemeToggle.astro';
 		<nav class="flex flex-col gap-1" aria-label="Nawigacja mobilna">
 			<a class="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted" href="/all">Wszystkie wpisy</a>
 			<a class="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted" href="/#collections">Kolekcje</a>
+			<div class="mx-3 my-1 border-t border-border" role="separator"></div>
 			<a class="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted" href="/ai-tools">AI Tools</a>
+			<a class="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted" href="/najlepsze-modele-ai-2026/">Modele26</a>
+			<a class="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted" href="/blog/frameworki-agentow-ai/">Frameworki AAI</a>
 			<a class="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted" href="/about">O blogu</a>
 		</nav>
 	</div>
