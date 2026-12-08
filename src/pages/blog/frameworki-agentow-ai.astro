@@ -98,7 +98,7 @@ const jump = [
 				</div>
 			</div>
 			<div class="aitl-hero-side">
-				<div class="aitl-hero-stamp fw-stamp" aria-hidden="true">
+				<div class="aitl-hero-stamp" aria-hidden="true">
 					<div class="num">{FRAMEWORK_COUNT}</div>
 					<div class="lbl">POZYCJI W PORÓWNANIU</div>
 				</div>
@@ -705,18 +705,7 @@ const jump = [
 </script>
 
 <style>
-	/* Tokeny ciemnego motywu dla tej strony (motyw to klasa .dark na <html>). */
-	:global(html.dark) .fw.aitl {
-		--aitl-bg: #0b1120;
-		--aitl-surface: #111827;
-		--aitl-ink: #f1f5f9;
-		--aitl-muted: #94a3b8;
-		--aitl-border: #1e293b;
-		--aitl-accent: #818cf8;
-		--aitl-accent-soft: #1e1b4b;
-		--aitl-chip: #1e293b;
-	}
-
+	/* Tokeny .aitl (jasne i ciemne) oraz klasa .is-hidden są w global.css. */
 	.fw {
 		--fw-warn: #b45309;
 		--fw-warn-soft: #fffbeb;
@@ -736,21 +725,11 @@ const jump = [
 		--fw-off-soft: #2b1212;
 	}
 
-	.is-hidden {
-		display: none !important;
-	}
-
 	.fw-wrap {
 		max-width: 78rem;
 		margin: 0 auto;
 		padding-left: 1.25rem;
 		padding-right: 1.25rem;
-	}
-
-	/* Hero: pieczątka z czytelnym kontrastem w obu motywach */
-	:global(html.dark) .fw-stamp,
-	:global(html.dark) .fw .aitl-cta-btn {
-		color: #0b1120;
 	}
 
 	/* Spis treści */

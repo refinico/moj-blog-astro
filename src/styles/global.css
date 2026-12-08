@@ -316,7 +316,8 @@ html.dark .btn-primary {
 	--aitl-accent-soft: #eef2ff;
 	--aitl-chip: #f1f5f9;
 }
-[data-theme="dark"] .aitl {
+/* Motyw ciemny to klasa .dark na <html> (ThemeToggle, BaseHead). */
+html.dark .aitl {
 	--aitl-bg: #0b1120;
 	--aitl-surface: #111827;
 	--aitl-ink: #f1f5f9;
@@ -325,6 +326,16 @@ html.dark .btn-primary {
 	--aitl-accent: #818cf8;
 	--aitl-accent-soft: #1e1b4b;
 	--aitl-chip: #1e293b;
+}
+/* Akcent w ciemnym motywie jest jasny, więc biały tekst na nim byłby nieczytelny. */
+html.dark .aitl .aitl-hero-stamp,
+html.dark .aitl .aitl-cta-btn {
+	color: #0b1120;
+}
+
+/* Wyszukiwarka i filtry ukrywają wiersze, sekcje i komunikat „Nic nie znaleziono” tą klasą. */
+.aitl .is-hidden {
+	display: none !important;
 }
 
 /* --- Hero --- */
@@ -457,6 +468,8 @@ html.dark .btn-primary {
 
 /* --- Wyszukiwarka --- */
 .aitl-search-section {
+	/* width: 100%, bo w kolumnie flex na /ai-tools auto-marginesy zwężały pole do szerokości inputu */
+	width: 100%;
 	max-width: 78rem;
 	margin: 0 auto;
 	padding: 2.5rem 1.25rem 1.5rem;
