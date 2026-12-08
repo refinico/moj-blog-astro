@@ -1,0 +1,1395 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+	CATEGORIES,
+	DECISIONS,
+	FRAMEWORK_COUNT,
+	LANG_FILTERS,
+	MATRIX,
+	SOURCES,
+	STAN_NA,
+	STATUS_LABEL,
+	TRENDS,
+	byId,
+	domain,
+	formatDownloads,
+	formatStars,
+	langGroup,
+	type Framework,
+	type LangFilter,
+} from '../../data/frameworki-agentow-ai';
+
+const title = 'Frameworki agentów AI: porównanie na grudzień 2026 | Refinico AI Daily';
+const description = `Sprawdź w 30 sekund, który framework agentów AI pasuje do Twojej chmury i zespołu. LangGraph, CrewAI, OpenAI Agents SDK, Claude Agent SDK, Google ADK, Microsoft Agent Framework i ponad ${Math.floor((FRAMEWORK_COUNT - 6) / 10) * 10} innych, z danymi na ${STAN_NA}.`;
+
+const shareUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent('Frameworki agentów AI: porównanie na grudzień 2026')}&url=${encodeURIComponent(shareUrl)}`;
+const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const langSlug = (lang: LangFilter) => (lang === '.NET' ? 'dotnet' : lang.toLowerCase());
+const langSlugs = (f: Framework) =>
+	[...new Set(f.langs.map(langGroup).filter((g): g is LangFilter => g !== null).map(langSlug))].join(' ');
+const shortVersion = (f: Framework) => f.version?.split(' (')[0];
+const initials = (name: string) => name.replace(/[^A-Za-zĄ-Żą-ż0-9 ]/g, ' ').trim().slice(0, 2).toUpperCase();
+const iconFor = (f: Framework) => {
+	const host = domain(f.url);
+	// Strony na github.com i github.io mają ogólny favicon, więc bierzemy awatar organizacji z GitHuba.
+	if ((host === 'github.com' || host.endsWith('.github.io')) && f.repo) {
+		return `https://github.com/${f.repo.split('/')[0]}.png?size=64`;
+	}
+	return `https://www.google.com/s2/favicons?domain=${host}&sz=64`;
+};
+const searchText = (f: Framework, categoryName: string) =>
+	[f.name, f.best, f.desc, f.note ?? '', f.langs.join(' '), f.license, categoryName].join(' ').toLowerCase();
+
+const claude = byId('claude-agent-sdk');
+const claudeNpm = formatDownloads(claude.downloads?.find((d) => d.source === 'npm')?.value ?? 0);
+const claudeStars = formatStars(claude.stars ?? 0);
+
+const activeCount = CATEGORIES.filter((c) => c.id !== 'archiwum').reduce((n, c) => n + c.items.length, 0);
+const archivedCount = FRAMEWORK_COUNT - activeCount;
+
+const stats = [
+	{ icon: 'grid', value: String(CATEGORIES.length), label: 'KATEGORII' },
+	{ icon: 'table', value: String(MATRIX.length), label: 'W TABELI CZOŁÓWKI' },
+	{ icon: 'archive', value: String(archivedCount), label: 'W ARCHIWUM' },
+];
+
+const marquee = [
+	`${FRAMEWORK_COUNT} POZYCJI`,
+	`${CATEGORIES.length} KATEGORII`,
+	`STAN NA ${STAN_NA.toUpperCase()}`,
+	'DANE Z GITHUB, PYPI I NPM',
+	'MCP ✦ A2A ✦ AG-UI',
+	'HARNESS TO NOWY FRAMEWORK',
+	'OD PROTOTYPU DO PRODUKCJI',
+	'ZERO HYPE',
+];
+
+const jump = [
+	{ href: '#na-start', label: 'Na start' },
+	{ href: '#zmiany-2026', label: 'Zmiany 2026' },
+	{ href: '#werdykt', label: 'Werdykt' },
+	{ href: '#tabela', label: 'Tabela' },
+	{ href: '#katalog', label: 'Katalog' },
+	{ href: '#jak-wybrac', label: 'Jak wybrać' },
+	{ href: '#haczyk', label: 'Haczyki' },
+	{ href: '#w-praktyce', label: 'W praktyce' },
+	{ href: '#zrodla', label: 'Źródła' },
+];
+---
+
+<BaseLayout {title} {description}>
+	<div class="aitl fw">
+		<!-- HERO -->
+		<section class="aitl-hero">
+			<div class="aitl-hero-main">
+				<div class="aitl-eyebrow">PORÓWNANIE ✦ STAN NA {STAN_NA.toUpperCase()}</div>
+				<h1>
+					<span class="line">FRAMEWORKI</span>
+					<span class="line"><span class="ink">AGENTÓW AI</span></span>
+					<span class="line"><span class="underline">NA DZIŚ.</span></span>
+				</h1>
+				<div class="aitl-hero-sub">
+					{FRAMEWORK_COUNT} frameworków, SDK, platform i standardów w {CATEGORIES.length} kategoriach. Wersje,
+					licencje, gwiazdki i pobrania sprawdzone u źródła, a do tego werdykt: co wybrać, kiedy i dlaczego.
+					Bez linków afiliacyjnych.
+				</div>
+			</div>
+			<div class="aitl-hero-side">
+				<div class="aitl-hero-stamp fw-stamp" aria-hidden="true">
+					<div class="num">{FRAMEWORK_COUNT}</div>
+					<div class="lbl">POZYCJI W PORÓWNANIU</div>
+				</div>
+				<div class="aitl-hero-stat-grid">
+					{
+						stats.map((s) => (
+							<div class="stat-item">
+								{s.icon === 'grid' && (
+									<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+										<rect x="3" y="3" width="7" height="7" />
+										<rect x="14" y="3" width="7" height="7" />
+										<rect x="14" y="14" width="7" height="7" />
+										<rect x="3" y="14" width="7" height="7" />
+									</svg>
+								)}
+								{s.icon === 'table' && (
+									<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+										<rect x="3" y="4" width="18" height="16" rx="2" />
+										<path d="M3 10h18M9 10v10" />
+									</svg>
+								)}
+								{s.icon === 'archive' && (
+									<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+										<rect x="2" y="4" width="20" height="5" rx="1" />
+										<path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9M10 13h4" />
+									</svg>
+								)}
+								<div class="val">{s.value}</div>
+								<div class="lbl">{s.label}</div>
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- PASEK MARQUEE -->
+		<div class="aitl-stats-bar" aria-hidden="true">
+			<div class="aitl-stats-track">
+				{[...marquee, ...marquee].map((m) => <span>{m}</span>)}
+			</div>
+		</div>
+
+		<!-- SPIS -->
+		<nav class="fw-jump" aria-label="Spis treści">
+			{jump.map((j) => <a href={j.href}>{j.label}</a>)}
+		</nav>
+
+		<!-- NA START -->
+		<section class="fw-lead fw-wrap" id="na-start" aria-labelledby="na-start-title">
+			<div class="fw-prose">
+				<div class="aitl-list-tag">SEKCJA_00 ✦ NA START</div>
+				<h2 id="na-start-title">30 listopada OpenAI wyłączył swój kreator agentów</h2>
+				<p>
+					Agent Builder działał nieco ponad rok. Kto zbudował w nim przepływy, musiał je przenieść do kodu w
+					Agents SDK albo do Workspace Agents w ChatGPT.
+				</p>
+				<p>
+					To dobry symbol całego 2026 roku. Frameworki agentów dorosły i dostały stabilne wersje, ale rynek
+					wciąż się przetasowuje: jedni wydają 1.0, inni zamykają projekty, na których stały firmy.
+				</p>
+				<p>
+					Dlatego porównujemy nie tylko funkcje. Patrzymy też na dojrzałość API, licencję, platformę
+					producenta i to, jak łatwo będzie się z danego frameworka wyprowadzić.
+				</p>
+				<p>
+					<strong>
+						W 2026 roku ważniejsze od pytania „który framework?” stało się pytanie „jak się z niego
+						wyprowadzę?”.
+					</strong>
+				</p>
+			</div>
+			<aside class="fw-learn" aria-labelledby="czego-sie-dowiesz">
+				<h2 class="fw-learn-head" id="czego-sie-dowiesz">Czego się dowiesz</h2>
+				<ul>
+					<li>Które frameworki dorosły w 2026, a które trafiły do archiwum (spoiler: także te z dziesiątkami tysięcy gwiazdek)</li>
+					<li>Co wybrać w 30 sekund, zależnie od chmury, języka i rodzaju zadania</li>
+					<li>Jak wypada {MATRIX.length} najważniejszych frameworków w jednej tabeli</li>
+					<li>Dlaczego gwiazdki na GitHubie potrafią wprowadzić w błąd</li>
+					<li>Jak wybrać tak, żeby za rok nie przepisywać agenta od zera</li>
+				</ul>
+				<div class="fw-share">
+					<span>Udostępnij:</span>
+					<a href={xUrl} target="_blank" rel="noopener" title="Udostępnij na X" class="btn-icon h-9 w-9">
+						<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
+						</svg>
+						<span class="sr-only">Udostępnij na X</span>
+					</a>
+					<a href={linkedInUrl} target="_blank" rel="noopener" title="Udostępnij na LinkedIn" class="btn-icon h-9 w-9">
+						<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+							<rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle>
+						</svg>
+						<span class="sr-only">Udostępnij na LinkedIn</span>
+					</a>
+					<button type="button" data-copy-link title="Kopiuj link" class="btn-icon h-9 w-9">
+						<svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+						</svg>
+						<span class="sr-only">Kopiuj link</span>
+					</button>
+				</div>
+			</aside>
+		</section>
+
+		<!-- ZMIANY 2026 -->
+		<section class="fw-section fw-wrap" id="zmiany-2026" aria-labelledby="zmiany-title">
+			<div class="fw-section-head">
+				<div class="aitl-list-tag">SEKCJA_01 ✦ ZMIANY 2026</div>
+				<h2 class="aitl-list-title" id="zmiany-title">Sześć zmian, które przestawiły rynek</h2>
+				<p class="aitl-list-desc">Najważniejsze wydarzenia roku w jednym rzucie oka. Każda karta ma źródło.</p>
+			</div>
+			<div class="fw-trends">
+				{
+					TRENDS.map((t, i) => (
+						<article class="fw-trend">
+							<div class="fw-trend-tag">ZMIANA_{pad(i + 1)}</div>
+							<div class="fw-trend-stat">{t.stat}</div>
+							<h3 class="fw-trend-title">{t.title}</h3>
+							<p class="fw-trend-text">{t.text}</p>
+							<a class="fw-trend-src" href={t.source.url} target="_blank" rel="noopener noreferrer">
+								Źródło: {t.source.label}
+							</a>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<!-- WERDYKT -->
+		<section class="fw-section fw-wrap" id="werdykt" aria-labelledby="werdykt-title">
+			<div class="fw-section-head">
+				<div class="aitl-list-tag">SEKCJA_02 ✦ WERDYKT W 30 SEKUND</div>
+				<h2 class="aitl-list-title" id="werdykt-title">Co wybrać, jeśli...</h2>
+				<p class="aitl-list-desc">
+					Zacznij od swojej sytuacji, a nie od rankingu. Nazwa frameworka prowadzi do jego opisu w katalogu.
+				</p>
+			</div>
+			<div class="aitl-list fw-decisions">
+				{
+					DECISIONS.map((d, i) => (
+						<div class="fw-decision">
+							<div class="fw-decision-num" aria-hidden="true">{pad(i + 1)}</div>
+							<div class="fw-decision-when">{d.when}</div>
+							<div class="fw-decision-pick">
+								<div class="fw-picks">
+									{d.pick.map((id) => (
+										<a class="fw-pick" href={`#fw-${id}`}>{byId(id).name}</a>
+									))}
+								</div>
+								{d.also && (
+									<div class="fw-also">
+										albo{' '}
+										{d.also.map((id, j) => (
+											<>
+												<a href={`#fw-${id}`}>{byId(id).name}</a>
+												{j < d.also!.length - 1 ? ', ' : ''}
+											</>
+										))}
+									</div>
+								)}
+								<div class="fw-why">{d.why}</div>
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</section>
+
+		<!-- TABELA -->
+		<section class="fw-section fw-wrap" id="tabela" aria-labelledby="tabela-title">
+			<div class="fw-section-head">
+				<div class="aitl-list-tag">SEKCJA_03 ✦ CZOŁÓWKA</div>
+				<h2 class="aitl-list-title" id="tabela-title">{MATRIX.length} frameworków w jednej tabeli</h2>
+				<p class="aitl-list-desc">
+					Te nazwy najczęściej trafiają na krótką listę. ★ to gwiazdki na GitHubie, ↓ to pobrania z ostatnich
+					30 dni. Na telefonie tabelę przewiniesz w bok.
+				</p>
+			</div>
+			<div class="fw-table-wrap" role="region" aria-labelledby="tabela-title" tabindex="0">
+				<table class="fw-table">
+					<thead>
+						<tr>
+							<th scope="col">Framework</th>
+							<th scope="col">Licencja</th>
+							<th scope="col">Jak orkiestruje</th>
+							<th scope="col">Stan, pauzy i wznawianie</th>
+							<th scope="col">Platforma producenta</th>
+							<th scope="col">Popularność</th>
+							<th scope="col">Dla kogo</th>
+						</tr>
+					</thead>
+					<tbody>
+						{
+							MATRIX.map((row) => {
+								const f = byId(row.id);
+								return (
+									<tr>
+										<th scope="row">
+											<a href={`#fw-${f.id}`}>{f.name}</a>
+											<span class="fw-td-sub">
+												{f.langs.filter((l) => l !== 'Rust').join(', ')}
+												{shortVersion(f) && <> ✦ v{shortVersion(f)}</>}
+											</span>
+										</th>
+										<td>{f.license}</td>
+										<td>{row.orchestration}</td>
+										<td>{row.state}</td>
+										<td>{row.platform}</td>
+										<td class="fw-td-num">
+											{f.stars && <span>★ {formatStars(f.stars)}</span>}
+											{(f.downloads ?? []).map((d) => (
+												<span title={`Pobrania z ostatnich 30 dni, pakiet ${d.pkg}`}>
+													↓ {formatDownloads(d.value)} {d.source}
+												</span>
+											))}
+										</td>
+										<td>{row.forWhom}</td>
+									</tr>
+								);
+							})
+						}
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<!-- KATALOG -->
+		<section class="fw-section" id="katalog" aria-labelledby="katalog-title">
+			<div class="fw-section-head fw-wrap">
+				<div class="aitl-list-tag">SEKCJA_04 ✦ KATALOG</div>
+				<h2 class="aitl-list-title" id="katalog-title">
+					Pełny katalog: {FRAMEWORK_COUNT} pozycji w {CATEGORIES.length} kategoriach
+				</h2>
+				<p class="aitl-list-desc">
+					Frameworki, SDK, platformy, standardy i narzędzia produkcyjne. Szukaj po nazwie albo zastosowaniu i
+					filtruj po języku. Dane z {STAN_NA}.
+				</p>
+			</div>
+
+			<div class="aitl-search-section fw-search-section">
+				<div class="aitl-search-box">
+					<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<circle cx="11" cy="11" r="8"></circle>
+						<path d="m21 21-4.3-4.3"></path>
+					</svg>
+					<input
+						type="search"
+						id="fw-search"
+						class="aitl-search-input"
+						placeholder="SZUKAJ: NAZWA, JĘZYK, ZASTOSOWANIE (NP. RAG, GŁOS, AWS)..."
+						autocomplete="off"
+						aria-label="Szukaj w katalogu frameworków"
+					/>
+				</div>
+				<div class="fw-filters" role="group" aria-label="Filtruj po języku">
+					<button type="button" class="fw-filter" data-lang-filter="all" aria-pressed="true">Wszystkie</button>
+					{
+						LANG_FILTERS.map((lang) => (
+							<button type="button" class="fw-filter" data-lang-filter={langSlug(lang)} aria-pressed="false">
+								{lang}
+							</button>
+						))
+					}
+				</div>
+			</div>
+
+			<div class="aitl-dir">
+				<!-- Wybór kategorii: mobile -->
+				<div class="aitl-mobile-cats">
+					<div class="aitl-mobile-label">PRZEGLĄDAJ WEDŁUG KATEGORII</div>
+					<div class="aitl-select-wrapper">
+						<select id="fw-mobile-select" aria-label="Wybierz kategorię">
+							{
+								CATEGORIES.map((cat) => (
+									<option value={`kat-${cat.id}`}>
+										{cat.name} ({cat.items.length})
+									</option>
+								))
+							}
+						</select>
+						<div class="aitl-select-arrow" aria-hidden="true">↓</div>
+					</div>
+				</div>
+
+				<!-- Boczna lista kategorii: desktop -->
+				<aside class="aitl-side" aria-label="Kategorie katalogu">
+					<div class="aitl-side-head">Kategorie</div>
+					<ul class="aitl-side-list">
+						{
+							CATEGORIES.map((cat) => (
+								<li>
+									<a href={`#kat-${cat.id}`} class="aitl-side-item" data-side-cat={cat.id}>
+										<span class="name">{cat.name}</span>
+										<span class="num">{cat.items.length}</span>
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</aside>
+
+				<!-- Sekcje kategorii -->
+				<div class="aitl-list-wrap">
+					{
+						CATEGORIES.map((cat, ci) => (
+							<div class="aitl-list-section" id={`kat-${cat.id}`} data-cat={cat.id}>
+								<div class="aitl-list-head">
+									<div class="aitl-list-tag">
+										KAT_{pad(ci + 1)} ✦ {cat.items.length} {cat.items.length >= 5 ? 'POZYCJI' : 'POZYCJE'}
+									</div>
+									<h3 class="aitl-list-title">{cat.name}</h3>
+									<div class="aitl-list-desc">{cat.desc}</div>
+								</div>
+								<div class="aitl-list">
+									{cat.items.map((f) => (
+										<article
+											class="aitl-row fw-row"
+											id={`fw-${f.id}`}
+											data-search={searchText(f, cat.name)}
+											data-langs={langSlugs(f)}
+										>
+											<div class="aitl-row-icon" aria-hidden="true">
+												<span class="aitl-row-initials">{initials(f.name)}</span>
+												<img src={iconFor(f)} alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer" />
+											</div>
+											<div class="aitl-row-body">
+												<div class="aitl-row-top">
+													<h4 class="aitl-row-name">{f.name}</h4>
+													<span class="aitl-row-best">{f.best}</span>
+													<span class={`fw-status fw-status-${f.status}`}>{STATUS_LABEL[f.status]}</span>
+												</div>
+												<div class="aitl-row-desc">{f.desc}</div>
+												{f.note && (
+													<div class="fw-note">
+														<strong>Uwaga:</strong> {f.note}
+													</div>
+												)}
+												<div class="fw-meta">
+													<span class="fw-chip">{f.langs.join(' ✦ ')}</span>
+													<span class="fw-chip">{f.license}</span>
+													{f.version && <span class="fw-chip">Wersja {f.version}</span>}
+													{f.stars && (
+														<span class="fw-chip" title="Gwiazdki na GitHubie">
+															★ {formatStars(f.stars)}
+														</span>
+													)}
+													{(f.downloads ?? []).map((d) => (
+														<span class="fw-chip" title={`Pobrania z ostatnich 30 dni, pakiet ${d.pkg}`}>
+															↓ {formatDownloads(d.value)} {d.source}
+														</span>
+													))}
+												</div>
+											</div>
+											<div class="aitl-row-cta fw-row-cta">
+												<a class="aitl-row-visit" href={f.url} target="_blank" rel="noopener noreferrer">
+													ODWIEDŹ
+												</a>
+												{f.repo && domain(f.url) !== 'github.com' && (
+													<a class="fw-row-gh" href={`https://github.com/${f.repo}`} target="_blank" rel="noopener noreferrer">
+														GITHUB
+													</a>
+												)}
+											</div>
+										</article>
+									))}
+								</div>
+							</div>
+						))
+					}
+
+					<div id="fw-empty" class="is-hidden">Nic nie znaleziono. Spróbuj innego słowa albo filtra.</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- JAK WYBRAĆ -->
+		<section class="fw-section fw-wrap" id="jak-wybrac" aria-labelledby="jak-wybrac-title">
+			<div class="fw-prose">
+				<div class="aitl-list-tag">SEKCJA_05 ✦ JAK WYBRAĆ</div>
+				<h2 id="jak-wybrac-title">Pięć pytań, które działają w każdym kwartale</h2>
+				<p>
+					Rankingi frameworków starzeją się szybciej niż mleko. Te pytania działają niezależnie od tego, kto
+					akurat prowadzi.
+				</p>
+				<ol class="fw-steps">
+					<li>
+						<strong>Gdzie stoi firma?</strong> Chmura i język zespołu zawężają wybór bardziej niż jakikolwiek
+						ranking. Azure to zwykle Agent Framework, Google Cloud to ADK, AWS to Strands, a niezależne opcje to
+						LangGraph, Pydantic AI i Mastra.
+					</li>
+					<li>
+						<strong>Jak przewidywalny ma być przebieg?</strong> Proces z audytem i akceptacjami lepiej opisać
+						grafem. Zadanie otwarte, jak research czy praca nad kodem, lepiej oddać harnessowi z pętlą agenta.
+					</li>
+					<li>
+						<strong>Co się stanie, gdy agent padnie w połowie?</strong> Jeśli zadanie trwa minuty albo godziny,
+						potrzebujesz trwałego wykonania: checkpointów albo silnika w rodzaju Temporal czy DBOS.
+					</li>
+					<li>
+						<strong>Kto będzie to utrzymywał?</strong> Framework, którego zespół nie rozumie, to dług. Mały
+						zespół w TypeScript szybciej odnajdzie się w AI SDK albo Mastrze niż w rozbudowanym grafie w
+						Pythonie.
+					</li>
+					<li>
+						<strong>Jak się wyprowadzicie?</strong> Logika w kodzie i w Git, narzędzia za MCP, prompty i zestawy
+						testów poza frameworkiem. Wtedy zmiana dostawcy to projekt na tygodnie, a nie na kwartał.
+					</li>
+				</ol>
+			</div>
+		</section>
+
+		<!-- HACZYKI -->
+		<section class="fw-section fw-wrap" id="haczyk" aria-labelledby="haczyk-title">
+			<div class="fw-prose">
+				<div class="aitl-list-tag">SEKCJA_06 ✦ OGRANICZENIA</div>
+				<h2 id="haczyk-title">Ale jest haczyk, a nawet cztery</h2>
+				<p>
+					Porównanie pomaga zawęzić wybór. Nie zastąpi jednak testu na Waszym przypadku, i to z czterech
+					powodów.
+				</p>
+				<ul class="fw-bullets">
+					<li>
+						<strong>Popularność to sygnał, nie ranking.</strong> Pobrania obejmują CI, zależności innych
+						narzędzi i automaty. Claude Agent SDK ma {claudeNpm} pobrań z npm w miesiąc przy {`${claudeStars} gwiazdek`},
+						a to mówi więcej o automatyzacji niż o liczbie zespołów.
+					</li>
+					<li>
+						<strong>Benchmarki producentów to deklaracje.</strong> Oszczędność tokenów w Strands Harness
+						zmierzył sam AWS. Każdą taką liczbę traktujemy jak hipotezę, którą trzeba sprawdzić u siebie.
+					</li>
+					<li>
+						<strong>Tempo zmian jest brutalne.</strong> Każda duża wersja z 2026 roku miała zmiany
+						niekompatybilne wstecz, a dokumentacja nie zawsze nadążała. To zestawienie też zestarzeje się za
+						kwartał i dlatego ma datę.
+					</li>
+					<li>
+						<strong>Framework nie naprawi procesu.</strong> Gartner prognozował w czerwcu 2025, że ponad 40 proc.
+						projektów agentowych zostanie anulowanych do końca 2027 roku. Powody to koszty, niejasna wartość
+						biznesowa i słaba kontrola ryzyka, czyli nic, co zależy od wyboru biblioteki.
+					</li>
+				</ul>
+				<blockquote class="fw-quote">
+					<p><strong>„Kreator możesz stracić z dnia na dzień. Kod, testy i dane zostają Twoje.”</strong></p>
+				</blockquote>
+			</div>
+		</section>
+
+		<!-- W PRAKTYCE -->
+		<section class="fw-section fw-wrap" id="w-praktyce" aria-labelledby="w-praktyce-title">
+			<div class="fw-prose">
+				<div class="aitl-list-tag">SEKCJA_07 ✦ W PRAKTYCE</div>
+				<h2 id="w-praktyce-title">Co robimy w praktyce</h2>
+				<ol class="fw-steps">
+					<li>
+						<strong>Zaczynamy od procesu, nie od frameworka.</strong> Rysujemy przepływ z punktami decyzji i
+						miejscami, w których człowiek zatwierdza wynik. Dopiero potem dobieramy narzędzie.
+					</li>
+					<li>
+						<strong>Robimy krótki spike na dwóch kandydatach.</strong> To samo zadanie, te same narzędzia i ten
+						sam zestaw testów. Porównujemy jakość, koszt i czytelność śladów, a nie wrażenia z dema.
+					</li>
+					<li>
+						<strong>Przypinamy wersje i pilnujemy łańcucha dostaw.</strong> Lockfile z hashami, aktualizacje
+						przez przegląd i osobne, wąskie tokeny dla CI. Listopadowy incydent z agent-framework pokazał, po
+						co.
+					</li>
+					<li>
+						<strong>Mierzymy od pierwszego dnia.</strong> Śledzenie na OpenTelemetry i próg jakości w CI, zanim
+						agent trafi do użytkowników.
+					</li>
+					<li>
+						<strong>Raz na kwartał robimy przegląd stosu.</strong> Sprawdzamy, co weszło w 1.0, co trafiło do
+						archiwum i czy założenia z poprzedniego wyboru są wciąż aktualne.
+					</li>
+				</ol>
+
+				<div class="fw-ask">
+					<p>
+						<strong>A u Was?</strong> Na czym stoją Wasze agenty i co musiałoby się stać, żebyście zmienili
+						framework w 2027 roku?
+					</p>
+					<p>Dajcie znać, które dwa frameworki mamy porównać na prawdziwym zadaniu w kolejnym wpisie.</p>
+				</div>
+
+				<h2 id="one-shot">One shot, jednym strzałem</h2>
+				<ul class="fw-oneshot">
+					<li>
+						W 2026 roku wygrywa nie najmodniejszy framework, tylko zespół, który trzyma logikę w kodzie,
+						narzędzia za MCP i mierzy jakość od pierwszego dnia.
+					</li>
+				</ul>
+			</div>
+		</section>
+
+		<!-- ŹRÓDŁA -->
+		<section class="fw-section fw-wrap" id="zrodla" aria-labelledby="zrodla-title">
+			<div class="fw-prose">
+				<div class="aitl-list-tag">SEKCJA_08 ✦ ŹRÓDŁA</div>
+				<h2 id="zrodla-title">Źródła i linki</h2>
+				<p class="fw-method">
+					<strong>Jak liczyliśmy.</strong> Gwiazdki pochodzą z API GitHuba. Pobrania to suma z ostatnich 30 dni
+					według pypistats.org i api.npmjs.org. Wersje to najnowsze wydania w PyPI, npm albo na GitHubie.
+					Wszystko odczytaliśmy {STAN_NA}.
+				</p>
+				<ul class="fw-sources">
+					{
+						SOURCES.map((s) => (
+							<li>
+								{s.publisher}, „{s.title}”, {s.date}:{' '}
+								<a href={s.url} target="_blank" rel="noopener noreferrer">
+									{s.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+
+		<!-- CTA -->
+		<section class="aitl-cta">
+			<div class="aitl-cta-ghost" aria-hidden="true">AGENCI AI</div>
+			<div class="aitl-cta-inner">
+				<div>
+					<div class="aitl-cta-eyebrow">CODZIENNIE <span class="star">✦</span> REFINICO AI DAILY</div>
+					<h2>Chcesz wiedzieć, które z tych <span class="blue">frameworków</span> przetrwa 2027?</h2>
+					<div class="aitl-cta-sub">
+						Na blogu na bieżąco piszemy o agentach, modelach i wdrożeniach. Krótko i bez sprzedawania.
+					</div>
+				</div>
+				<div class="aitl-cta-action fw-cta-actions">
+					<a href="/all" class="aitl-cta-btn">CZYTAJ BLOG</a>
+					<a href="/ai-tools" class="fw-cta-ghost">KATALOG NARZĘDZI AI</a>
+				</div>
+			</div>
+		</section>
+	</div>
+</BaseLayout>
+
+<script define:vars={{ shareUrl }}>
+	document.querySelectorAll('[data-copy-link]').forEach((button) =>
+		button.addEventListener('click', () => {
+			try {
+				navigator.clipboard.writeText(shareUrl);
+				const old = button.getAttribute('title');
+				button.setAttribute('title', 'Skopiowano!');
+				setTimeout(() => button.setAttribute('title', old || 'Kopiuj link'), 1500);
+			} catch (error) {
+				// brak uprawnień do schowka
+			}
+		}),
+	);
+</script>
+
+<script>
+	const search = document.getElementById('fw-search') as HTMLInputElement | null;
+	const empty = document.getElementById('fw-empty');
+	const filters = document.querySelectorAll<HTMLButtonElement>('[data-lang-filter]');
+	let lang = 'all';
+
+	function apply() {
+		const q = (search?.value ?? '').trim().toLowerCase();
+		let visible = 0;
+		document.querySelectorAll<HTMLElement>('.aitl-list-section[data-cat]').forEach((section) => {
+			let count = 0;
+			section.querySelectorAll<HTMLElement>('.fw-row').forEach((row) => {
+				const matchesText = q === '' || (row.dataset.search ?? '').includes(q);
+				const matchesLang = lang === 'all' || (row.dataset.langs ?? '').split(' ').includes(lang);
+				const show = matchesText && matchesLang;
+				row.classList.toggle('is-hidden', !show);
+				if (show) count++;
+			});
+			section.classList.toggle('is-hidden', count === 0);
+			const side = document.querySelector<HTMLElement>(`[data-side-cat="${section.dataset.cat}"]`);
+			side?.classList.toggle('is-dimmed', count === 0);
+			visible += count;
+		});
+		empty?.classList.toggle('is-hidden', visible !== 0);
+	}
+
+	search?.addEventListener('input', apply);
+	filters.forEach((button) =>
+		button.addEventListener('click', () => {
+			lang = button.dataset.langFilter ?? 'all';
+			filters.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+			apply();
+		}),
+	);
+
+	// Mobile: przejście do kategorii z selecta
+	const mobileSelect = document.getElementById('fw-mobile-select') as HTMLSelectElement | null;
+	mobileSelect?.addEventListener('change', () => {
+		document.getElementById(mobileSelect.value)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+	});
+
+	// Ikony: gdy obrazek się nie wczyta, zostają inicjały
+	document.querySelectorAll<HTMLImageElement>('.fw-row .aitl-row-icon img').forEach((img) => {
+		const hide = () => img.remove();
+		if (img.complete && img.naturalWidth === 0) hide();
+		else img.addEventListener('error', hide);
+	});
+</script>
+
+<style>
+	/* Tokeny ciemnego motywu dla tej strony (motyw to klasa .dark na <html>). */
+	:global(html.dark) .fw.aitl {
+		--aitl-bg: #0b1120;
+		--aitl-surface: #111827;
+		--aitl-ink: #f1f5f9;
+		--aitl-muted: #94a3b8;
+		--aitl-border: #1e293b;
+		--aitl-accent: #818cf8;
+		--aitl-accent-soft: #1e1b4b;
+		--aitl-chip: #1e293b;
+	}
+
+	.fw {
+		--fw-warn: #b45309;
+		--fw-warn-soft: #fffbeb;
+		--fw-ok: #047857;
+		--fw-ok-soft: #ecfdf5;
+		--fw-off: #b91c1c;
+		--fw-off-soft: #fef2f2;
+		background: var(--aitl-bg);
+		color: var(--aitl-ink);
+	}
+	:global(html.dark) .fw {
+		--fw-warn: #fbbf24;
+		--fw-warn-soft: #2a1f0a;
+		--fw-ok: #34d399;
+		--fw-ok-soft: #0b2a22;
+		--fw-off: #f87171;
+		--fw-off-soft: #2b1212;
+	}
+
+	.is-hidden {
+		display: none !important;
+	}
+
+	.fw-wrap {
+		max-width: 78rem;
+		margin: 0 auto;
+		padding-left: 1.25rem;
+		padding-right: 1.25rem;
+	}
+
+	/* Hero: pieczątka z czytelnym kontrastem w obu motywach */
+	:global(html.dark) .fw-stamp,
+	:global(html.dark) .fw .aitl-cta-btn {
+		color: #0b1120;
+	}
+
+	/* Spis treści */
+	.fw-jump {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		max-width: 78rem;
+		margin: 0 auto;
+		padding: 1.25rem 1.25rem 0;
+	}
+	.fw-jump a {
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		text-decoration: none;
+		color: var(--aitl-muted);
+		border: 1px solid var(--aitl-border);
+		border-radius: 9999px;
+		padding: 0.35rem 0.8rem;
+		background: var(--aitl-surface);
+		transition: color 120ms ease, border-color 120ms ease;
+	}
+	.fw-jump a:hover {
+		color: var(--aitl-accent);
+		border-color: var(--aitl-accent);
+	}
+
+	/* Sekcje */
+	.fw-section {
+		padding-top: 3.5rem;
+		scroll-margin-top: 5rem;
+	}
+	.fw-section-head {
+		margin-bottom: 1.5rem;
+	}
+	.fw-section-head .aitl-list-title,
+	.fw-prose h2 {
+		font-size: clamp(1.6rem, 3vw, 2.1rem);
+		font-weight: 800;
+		letter-spacing: -0.01em;
+		line-height: 1.15;
+		color: var(--aitl-ink);
+	}
+
+	/* Tekst redakcyjny */
+	.fw-prose {
+		max-width: 46rem;
+		font-size: 1.05rem;
+		line-height: 1.75;
+		color: var(--aitl-ink);
+	}
+	.fw-prose h2 {
+		margin: 0 0 1rem;
+		scroll-margin-top: 6rem;
+	}
+	.fw-prose h2#one-shot {
+		margin-top: 2.5rem;
+	}
+	.fw-prose p {
+		margin: 0 0 1rem;
+		color: var(--aitl-ink);
+		opacity: 0.92;
+	}
+	.fw-prose strong {
+		font-weight: 700;
+		color: var(--aitl-ink);
+	}
+	.fw-prose a {
+		color: var(--aitl-accent);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		overflow-wrap: anywhere;
+	}
+	.fw-steps {
+		list-style: none;
+		counter-reset: fw-step;
+		padding: 0;
+		margin: 1.25rem 0;
+	}
+	.fw-steps li {
+		counter-increment: fw-step;
+		position: relative;
+		padding: 0 0 1.1rem 3rem;
+	}
+	.fw-steps li::before {
+		content: counter(fw-step, decimal-leading-zero);
+		position: absolute;
+		left: 0;
+		top: 0.1rem;
+		font-family: 'Space Grotesk', 'Inter', sans-serif;
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		color: var(--aitl-accent);
+		background: var(--aitl-accent-soft);
+		border-radius: 0.5rem;
+		padding: 0.15rem 0.45rem;
+	}
+	.fw-bullets {
+		list-style: none;
+		padding: 0;
+		margin: 1.25rem 0;
+	}
+	.fw-bullets li {
+		position: relative;
+		padding: 0 0 1rem 1.5rem;
+	}
+	.fw-bullets li::before {
+		content: '✦';
+		position: absolute;
+		left: 0;
+		top: 0;
+		color: var(--aitl-accent);
+	}
+	.fw-quote {
+		margin: 2rem 0 0;
+		padding: 1.25rem 1.5rem;
+		border-left: 4px solid var(--aitl-accent);
+		background: var(--aitl-accent-soft);
+		border-radius: 0 1rem 1rem 0;
+		font-size: 1.2rem;
+		line-height: 1.5;
+	}
+	.fw-quote p {
+		margin: 0;
+		opacity: 1;
+	}
+
+	/* Na start: tekst + „Czego się dowiesz” */
+	.fw-lead {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 22rem;
+		gap: 3rem;
+		align-items: start;
+		padding-top: 2.5rem;
+		scroll-margin-top: 5rem;
+	}
+	.fw-learn {
+		position: sticky;
+		top: 6rem;
+		border: 2px solid var(--aitl-ink);
+		border-radius: 1rem;
+		background: var(--aitl-surface);
+		padding: 1.25rem 1.4rem;
+	}
+	.fw-learn-head {
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--aitl-accent);
+		margin-bottom: 0.75rem;
+	}
+	.fw-learn ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.fw-learn li {
+		position: relative;
+		padding: 0 0 0.7rem 1.4rem;
+		font-size: 0.92rem;
+		line-height: 1.5;
+		color: var(--aitl-ink);
+	}
+	.fw-learn li::before {
+		content: '✦';
+		position: absolute;
+		left: 0;
+		color: var(--aitl-accent);
+	}
+	.fw-share {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin-top: 0.5rem;
+		padding-top: 0.9rem;
+		border-top: 1px solid var(--aitl-border);
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: var(--aitl-muted);
+	}
+	.fw-share span:first-child {
+		margin-right: 0.25rem;
+	}
+
+	/* Karty zmian */
+	.fw-trends {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+	.fw-trend {
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--aitl-border);
+		border-radius: 1rem;
+		background: var(--aitl-surface);
+		padding: 1.25rem 1.4rem;
+		transition: border-color 120ms ease, transform 120ms ease;
+	}
+	.fw-trend:hover {
+		border-color: var(--aitl-accent);
+		transform: translateY(-2px);
+	}
+	.fw-trend-tag {
+		font-size: 0.62rem;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+		color: var(--aitl-muted);
+	}
+	.fw-trend-stat {
+		margin-top: 0.6rem;
+		font-family: 'Space Grotesk', 'Inter', sans-serif;
+		font-size: 2.4rem;
+		font-weight: 700;
+		line-height: 1;
+		color: var(--aitl-accent);
+	}
+	.fw-trend-title {
+		margin-top: 0.6rem;
+		font-size: 1.1rem;
+		font-weight: 700;
+		color: var(--aitl-ink);
+	}
+	.fw-trend-text {
+		margin-top: 0.45rem;
+		font-size: 0.9rem;
+		line-height: 1.6;
+		color: var(--aitl-muted);
+		flex: 1;
+	}
+	.fw-trend-src {
+		margin-top: 0.9rem;
+		font-size: 0.72rem;
+		font-weight: 600;
+		color: var(--aitl-muted);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.fw-trend-src:hover {
+		color: var(--aitl-accent);
+	}
+
+	/* Werdykt */
+	.fw-decisions {
+		margin-top: 0;
+	}
+	.fw-decision {
+		display: grid;
+		grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 1fr);
+		gap: 1.25rem;
+		align-items: start;
+		padding: 1.1rem 1.5rem;
+	}
+	.fw-decision + .fw-decision {
+		border-top: 1px solid var(--aitl-border);
+	}
+	.fw-decision:hover {
+		background: var(--aitl-accent-soft);
+	}
+	.fw-decision-num {
+		font-family: 'Space Grotesk', 'Inter', sans-serif;
+		font-size: 0.85rem;
+		font-weight: 700;
+		color: var(--aitl-accent);
+		padding-top: 0.15rem;
+	}
+	.fw-decision-when {
+		font-weight: 600;
+		line-height: 1.5;
+		color: var(--aitl-ink);
+	}
+	.fw-picks {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+	.fw-pick {
+		display: inline-block;
+		text-decoration: none;
+		font-size: 0.8rem;
+		font-weight: 800;
+		letter-spacing: 0.04em;
+		color: var(--aitl-surface);
+		background: var(--aitl-ink);
+		border-radius: 0.5rem;
+		padding: 0.3rem 0.65rem;
+	}
+	.fw-pick:hover {
+		background: var(--aitl-accent);
+	}
+	.fw-also {
+		margin-top: 0.4rem;
+		font-size: 0.82rem;
+		color: var(--aitl-muted);
+	}
+	.fw-also a {
+		color: var(--aitl-accent);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.fw-also a:hover {
+		text-decoration: underline;
+	}
+	.fw-why {
+		margin-top: 0.4rem;
+		font-size: 0.88rem;
+		line-height: 1.55;
+		color: var(--aitl-muted);
+	}
+
+	/* Tabela */
+	.fw-table-wrap {
+		overflow-x: auto;
+		border: 1px solid var(--aitl-border);
+		border-radius: 1rem;
+		background: var(--aitl-surface);
+	}
+	.fw-table-wrap:focus-visible {
+		outline: 2px solid var(--aitl-accent);
+	}
+	.fw-table {
+		width: 100%;
+		min-width: 64rem;
+		border-collapse: separate;
+		border-spacing: 0;
+		font-size: 0.85rem;
+		line-height: 1.45;
+	}
+	.fw-table th,
+	.fw-table td {
+		text-align: left;
+		vertical-align: top;
+		padding: 0.85rem 1rem;
+		border-bottom: 1px solid var(--aitl-border);
+		color: var(--aitl-ink);
+	}
+	.fw-table tbody tr:last-child th,
+	.fw-table tbody tr:last-child td {
+		border-bottom: 0;
+	}
+	.fw-table thead th {
+		font-size: 0.65rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--aitl-muted);
+		background: var(--aitl-chip);
+		white-space: nowrap;
+	}
+	.fw-table tbody th {
+		position: sticky;
+		left: 0;
+		z-index: 1;
+		min-width: 11rem;
+		background: var(--aitl-surface);
+		border-right: 1px solid var(--aitl-border);
+	}
+	.fw-table thead th:first-child {
+		position: sticky;
+		left: 0;
+		z-index: 2;
+		border-right: 1px solid var(--aitl-border);
+	}
+	.fw-table tbody tr:hover td,
+	.fw-table tbody tr:hover th {
+		background: var(--aitl-accent-soft);
+	}
+	.fw-table tbody th a {
+		font-weight: 800;
+		color: var(--aitl-ink);
+		text-decoration: none;
+	}
+	.fw-table tbody th a:hover {
+		color: var(--aitl-accent);
+	}
+	.fw-td-sub {
+		display: block;
+		margin-top: 0.25rem;
+		font-size: 0.72rem;
+		font-weight: 500;
+		color: var(--aitl-muted);
+	}
+	.fw-td-num span {
+		display: block;
+		white-space: nowrap;
+		font-weight: 600;
+	}
+	/* Szerokości kolumn: Licencja, Jak orkiestruje, Stan, Platforma, Popularność, Dla kogo */
+	.fw-table td:nth-child(2) {
+		min-width: 7rem;
+	}
+	.fw-table td:nth-child(3) {
+		min-width: 10rem;
+	}
+	.fw-table td:nth-child(4) {
+		min-width: 13rem;
+	}
+	.fw-table td:nth-child(5) {
+		min-width: 10rem;
+	}
+	.fw-table td:nth-child(7) {
+		min-width: 12rem;
+	}
+
+	/* Katalog */
+	.fw-search-section {
+		padding-top: 0;
+	}
+	.fw-filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: 1rem;
+	}
+	.fw-filter {
+		cursor: pointer;
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		color: var(--aitl-muted);
+		background: var(--aitl-surface);
+		border: 2px solid var(--aitl-border);
+		border-radius: 9999px;
+		padding: 0.35rem 0.9rem;
+		transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
+	}
+	.fw-filter:hover {
+		color: var(--aitl-accent);
+		border-color: var(--aitl-accent);
+	}
+	.fw-filter[aria-pressed='true'] {
+		color: var(--aitl-surface);
+		background: var(--aitl-ink);
+		border-color: var(--aitl-ink);
+	}
+	.fw .aitl-side-item.is-dimmed {
+		opacity: 0.35;
+	}
+	.fw-row {
+		scroll-margin-top: 6rem;
+	}
+	.fw-row:target {
+		box-shadow: inset 4px 0 0 var(--aitl-accent);
+		background: var(--aitl-accent-soft);
+	}
+	.fw .aitl-row-icon img {
+		position: relative;
+		background: var(--aitl-chip);
+	}
+	.fw-status {
+		font-size: 0.65rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		border-radius: 9999px;
+		padding: 0.15rem 0.55rem;
+		color: var(--aitl-muted);
+		border: 1px solid var(--aitl-border);
+	}
+	.fw-status-stabilny {
+		color: var(--fw-ok);
+		background: var(--fw-ok-soft);
+		border-color: transparent;
+	}
+	.fw-status-wczesny,
+	.fw-status-spowolniony {
+		color: var(--fw-warn);
+		background: var(--fw-warn-soft);
+		border-color: transparent;
+	}
+	.fw-status-archiwum {
+		color: var(--fw-off);
+		background: var(--fw-off-soft);
+		border-color: transparent;
+	}
+	.fw-note {
+		margin-top: 0.6rem;
+		font-size: 0.82rem;
+		line-height: 1.5;
+		color: var(--aitl-ink);
+		background: var(--fw-warn-soft);
+		border-left: 3px solid var(--fw-warn);
+		border-radius: 0 0.5rem 0.5rem 0;
+		padding: 0.45rem 0.7rem;
+		max-width: 46rem;
+	}
+	.fw-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		margin-top: 0.6rem;
+	}
+	.fw-chip {
+		font-size: 0.72rem;
+		font-weight: 600;
+		color: var(--aitl-ink);
+		background: var(--aitl-chip);
+		border-radius: 0.4rem;
+		padding: 0.2rem 0.5rem;
+	}
+	.fw-row-cta {
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+		align-items: stretch;
+	}
+	.fw-row-cta .aitl-row-visit {
+		text-align: center;
+	}
+	.fw-row-gh {
+		text-align: center;
+		text-decoration: none;
+		font-size: 0.65rem;
+		font-weight: 800;
+		letter-spacing: 0.12em;
+		color: var(--aitl-muted);
+		border: 1px solid var(--aitl-border);
+		border-radius: 0.6rem;
+		padding: 0.35rem 0.8rem;
+	}
+	.fw-row-gh:hover {
+		color: var(--aitl-ink);
+		border-color: var(--aitl-ink);
+	}
+	#fw-empty {
+		padding: 3rem 1.5rem;
+		text-align: center;
+		color: var(--aitl-muted);
+		font-weight: 600;
+	}
+
+	/* Pytanie i One shot */
+	.fw-ask {
+		margin-top: 2rem;
+		border: 2px dashed var(--aitl-border);
+		border-radius: 1rem;
+		padding: 1.1rem 1.4rem;
+	}
+	.fw-ask p:last-child {
+		margin-bottom: 0;
+	}
+	.fw-oneshot {
+		list-style: none;
+		margin: 0;
+		padding: 1.25rem 1.5rem;
+		border-radius: 1rem;
+		background: var(--aitl-ink);
+	}
+	.fw-oneshot li {
+		font-size: 1.15rem;
+		font-weight: 700;
+		line-height: 1.5;
+		color: var(--aitl-surface);
+	}
+
+	/* Źródła */
+	.fw-method {
+		font-size: 0.95rem;
+	}
+	.fw-sources {
+		list-style: none;
+		margin: 1rem 0 0;
+		padding: 0;
+		font-size: 0.85rem;
+		line-height: 1.55;
+	}
+	.fw-sources li {
+		padding: 0.45rem 0;
+		border-bottom: 1px solid var(--aitl-border);
+		color: var(--aitl-muted);
+	}
+
+	/* CTA */
+	.fw .aitl-cta {
+		margin-top: 4rem;
+	}
+	.fw .aitl-cta-ghost {
+		color: var(--aitl-ink);
+	}
+	.fw-cta-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		align-items: center;
+	}
+	.fw-cta-ghost {
+		display: inline-block;
+		text-decoration: none;
+		font-size: 0.8rem;
+		font-weight: 800;
+		letter-spacing: 0.12em;
+		color: var(--aitl-ink);
+		border: 2px solid var(--aitl-ink);
+		border-radius: 0.75rem;
+		padding: 0.8rem 1.4rem;
+	}
+	.fw-cta-ghost:hover {
+		background: var(--aitl-ink);
+		color: var(--aitl-surface);
+	}
+
+	/* Responsywność */
+	@media (max-width: 60rem) {
+		.fw-lead {
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+		}
+		.fw-learn {
+			position: static;
+		}
+		.fw-trends {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.fw-decision {
+			grid-template-columns: 2rem minmax(0, 1fr);
+		}
+		.fw-decision-pick {
+			grid-column: 2;
+		}
+		.fw-row-cta {
+			flex-direction: row;
+		}
+		.fw-row-cta > a {
+			flex: 1;
+		}
+	}
+	@media (max-width: 40rem) {
+		.fw-trends {
+			grid-template-columns: 1fr;
+		}
+		.fw-decision {
+			padding: 1rem;
+		}
+		.fw-prose {
+			font-size: 1rem;
+		}
+	}
+</style>
