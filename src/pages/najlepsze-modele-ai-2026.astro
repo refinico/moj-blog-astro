@@ -3,6 +3,7 @@ import cover from '../assets/cover-models.png';
 import ModelScatter from '../components/ModelScatter.astro';
 import {
 	EFFORT,
+	EFFORT_ADDED_AT,
 	EFFORT_LEVELS,
 	HIGHLIGHTS,
 	MEASURES,
@@ -42,7 +43,7 @@ const scout = model('llama-4-scout');
 const effort = (id: string, level: (typeof EFFORT_LEVELS)[number]) => {
 	const row = EFFORT.find((e) => e.id === id);
 	const step = row?.steps[EFFORT_LEVELS.indexOf(level)];
-	if (!step) throw new Error(`Brak wariantu ${level} dla ${id}`);
+	if (!step || !('index' in step)) throw new Error(`Brak wyniku ${level} dla ${id}`);
 	return step;
 };
 const fableHigh = effort('claude-fable-5-2', 'High');
@@ -50,6 +51,13 @@ const fableMax = effort('claude-fable-5-2', 'Max');
 const solHigh = effort('gpt-6-2-sol', 'High');
 const sonnetMax = effort('claude-sonnet-5-5', 'Max');
 const opusMax = effort('claude-opus-5-5', 'Max');
+const flashMax = effort('deepseek-v4-1-flash', 'Max');
+const proMax = effort('deepseek-v4-pro', 'Max');
+const dsPro = model('deepseek-v4-pro');
+
+/** Tabela wysiłku: pierwsza kolumna to wariant bez myślenia, potem poziomy z EFFORT_LEVELS. */
+const effortCols = EFFORT_LEVELS.length + 1;
+const heat = (index: number) => `--heat:${Math.round(4 + Math.max(0, index - 20) * 0.6)}%`;
 
 const priced = MODELS.filter((m) => m.output);
 const outMin = Math.min(...priced.map((m) => m.output!.from ?? m.output!.value));
@@ -215,7 +223,8 @@ const sources = [
 				when: '27.10.2026',
 				url: 'https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5',
 			},
-			{ who: 'Artificial Analysis', what: '„LLM Leaderboard”', when: 'odczyt 8.12.2026', url: 'https://artificialanalysis.ai/leaderboards/models' },
+			{ who: 'Artificial Analysis', what: '„LLM Leaderboard”', when: 'odczyt 8.12.2026, wiersze DeepSeek i Kimi K3.1 Pro 11.12.2026', url: 'https://artificialanalysis.ai/leaderboards/models' },
+			{ who: 'Artificial Analysis', what: '„Kimi K3”, strona modelu (poziom Low)', when: 'odczyt 11.12.2026', url: 'https://artificialanalysis.ai/models/kimi-k3' },
 			{ who: 'Arena', what: '„Text Arena”', when: '22.11.2026', url: 'https://arena.ai/leaderboard/text' },
 			{ who: 'Arena', what: '„Code Arena: WebDev”', when: '4.12.2026', url: 'https://arena.ai/leaderboard/code/webdev' },
 			{ who: 'OpenRouter', what: '„Rankings”', when: 'tydzień do 8.12.2026', url: 'https://openrouter.ai/rankings' },
@@ -520,14 +529,16 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 				<h3 class="mt-12 font-display text-xl font-semibold text-foreground lg:text-2xl">Ten sam model, inny poziom wysiłku</h3>
 				<p class="mai-lead">
 					Modele z rozumowaniem pozwalają ustawić poziom wysiłku, czyli jak długo myślą. To drugi suwak ceny obok stawki
-					za token. W komórce: Indeks AA i koszt jednego zadania.
+					za token. W komórce: Indeks AA i koszt jednego zadania. Modele DeepSeek można też uruchomić bez myślenia, a Kimi K3.1 Pro
+					ma jeden stały wariant.
 				</p>
 				<div class="mai-table-wrap mt-6">
 					<table class="mai-effort">
-						<caption class="sr-only">Indeks AA i koszt zadania dla poziomów wysiłku od Low do Max</caption>
+						<caption class="sr-only">Indeks AA i koszt zadania dla wariantu bez myślenia i poziomów wysiłku od Low do Max</caption>
 						<thead>
 							<tr>
 								<th scope="col">Model</th>
+								<th scope="col" class="is-num">Bez myślenia</th>
 								{EFFORT_LEVELS.map((l) => <th scope="col" class="is-num">{l}</th>)}
 							</tr>
 						</thead>
@@ -537,18 +548,32 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 									<tr>
 										<th scope="row">
 											<a href={`#model-${r.id}`}>{r.name}</a>
+											{r.note && <span class="mai-effort-note">{r.note}</span>}
 										</th>
-										{r.steps.map((s) =>
-											s ? (
-												<td class="is-num" style={`--heat:${Math.round(4 + Math.max(0, s.index - 20) * 0.6)}%`}>
-													<b>{pl(s.index)}</b>
-													<span>{usd(s.cost)} USD</span>
-												</td>
-											) : (
-												<td class="is-num">
-													<span class="mai-na">b.d.</span>
-												</td>
-											),
+										{r.single ? (
+											<td class="is-num mai-effort-single" colspan={effortCols} style={heat(r.single.index)}>
+												<div class="mai-effort-single-row">
+													<b>{pl(r.single.index)}</b>
+													<span>{usd(r.single.cost)} USD</span>
+																				</div>
+											</td>
+										) : (
+											[r.nonReasoning ?? null, ...r.steps].map((s) =>
+												!s ? (
+													<td class="is-num">
+														<span class="mai-na">brak</span>
+													</td>
+												) : 'unscored' in s ? (
+													<td class="is-num">
+														<span class="mai-na">b.d.</span>
+													</td>
+												) : (
+													<td class="is-num" style={heat(s.index)}>
+														<b>{pl(s.index)}</b>
+														<span>{usd(s.cost)} USD</span>
+													</td>
+												),
+											)
 										)}
 									</tr>
 								))
@@ -556,6 +581,10 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 						</tbody>
 					</table>
 				</div>
+				<p class="mt-3 text-xs leading-relaxed text-muted-foreground">
+					<span class="font-semibold text-foreground">brak</span>: tego poziomu nie ma w zestawieniu Artificial Analysis.{' '}
+					<span class="font-semibold text-foreground">b.d.</span>: poziom jest, ale bez wyniku w Indeksie v5.
+				</p>
 				<ul class="mai-insights">
 					<li>
 						<strong>Claude Fable 5.2 na poziomie High</strong> ma {pl(fableHigh.index)} pkt za {usd(fableHigh.cost)} USD. Max
@@ -565,8 +594,14 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 						<strong>Claude Sonnet 5.5 kosztuje za token połowę tego, co Opus 5.5.</strong> Na poziomie Max zadanie wychodzi
 						jednak tak samo drogo: {usd(sonnetMax.cost)} wobec {usd(opusMax.cost)} USD.
 					</li>
+					<li>
+						<strong>DeepSeek-V4.1-Flash wygrywa z DeepSeek-V4-Pro.</strong> Na poziomie Max ma {pl(flashMax.index)} pkt za {usd(flashMax.cost)} USD,
+						a Pro {pl(proMax.index)} pkt za {usd(proMax.cost)} USD. Flash jest nowszy: premiera {releaseLabel(dsFlash.released)} wobec {releaseLabel(dsPro.released)}.
+					</li>
 				</ul>
-				<p class="mt-4 text-xs text-muted-foreground">Źródło: Artificial Analysis, odczyt {STAN_NA}.</p>
+				<p class="mt-4 text-xs text-muted-foreground">
+					Źródło: Artificial Analysis, odczyt {STAN_NA}. Wiersze DeepSeek i Kimi: odczyt {EFFORT_ADDED_AT}.
+				</p>
 			</div>
 		</section>
 
@@ -1389,7 +1424,38 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
 	/* Wysiłek */
 	.mai-effort {
-		min-width: 640px;
+		min-width: 780px;
+	}
+	.mai-effort-note {
+		display: block;
+		margin-top: 0.15rem;
+		font-size: 0.72rem;
+		font-weight: 400;
+		color: var(--muted-foreground);
+	}
+	.mai-effort td.mai-effort-single {
+		text-align: left;
+	}
+	.mai-effort-single-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.15rem 1rem;
+	}
+	/* Pierwsza kolumna zostaje na miejscu przy przewijaniu tabeli w bok (telefon). */
+	.mai-effort thead th:first-child,
+	.mai-effort tbody th[scope='row'] {
+		position: sticky;
+		left: 0;
+		z-index: 1;
+		width: 10.5rem;
+		min-width: 10.5rem;
+		max-width: 10.5rem;
+		background: var(--card);
+		box-shadow: 1px 0 0 var(--border);
+	}
+	.mai-effort thead th:first-child {
+		background: var(--muted);
 	}
 	.mai-effort th[scope='row'] a {
 		font-weight: 600;

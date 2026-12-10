@@ -465,6 +465,7 @@ export const MODELS: Model[] = [
 		cacheRead: 0.3,
 		openWeights: true,
 		license: 'Kimi K3 License',
+		remark: 'Indeks AA tylko dla poziomu Low (tabela wysiłku niżej)',
 		aaSlug: 'kimi-k3',
 		aa: null,
 	},
@@ -623,11 +624,28 @@ export const HIGHLIGHTS = {
 /** Ten sam model na różnych poziomach wysiłku (Artificial Analysis, Indeks v5). */
 export const EFFORT_LEVELS = ['Low', 'Medium', 'High', 'Xhigh', 'Max'] as const;
 
+/** Data odczytu wierszy DeepSeek i Kimi, dopisanych po odczycie z 8 grudnia (wyniki pozostałych sprawdzone ponownie, bez zmian). */
+export const EFFORT_ADDED_AT = '11 grudnia 2026';
+
+/**
+ * Komórka tabeli wysiłku:
+ * - { index, cost }: wynik w Indeksie AA i koszt zadania,
+ * - null: tego poziomu nie ma w zestawieniu AA ("brak"),
+ * - { unscored: true }: poziom jest, ale AA nie podaje dla niego wyniku w Indeksie v5 ("b.d.").
+ */
+export type EffortStep = { index: number; cost: number } | { unscored: true } | null;
+
 export interface EffortRow {
 	id: string;
 	name: string;
-	/** Kolejność jak w EFFORT_LEVELS; null, gdy wariantu nie ma w zestawieniu. */
-	steps: ({ index: number; cost: number } | null)[];
+	/** Krótka uwaga pod nazwą modelu. */
+	note?: string;
+	/** Wariant bez myślenia (Non-reasoning), jeśli AA go mierzy. */
+	nonReasoning?: EffortStep;
+	/** Kolejność jak w EFFORT_LEVELS. Pusta tablica przy modelu z jednym wariantem. */
+	steps: EffortStep[];
+	/** Model z jednym wariantem, bez wyboru poziomu wysiłku. */
+	single?: { index: number; cost: number };
 }
 
 export const EFFORT: EffortRow[] = [
@@ -696,6 +714,31 @@ export const EFFORT: EffortRow[] = [
 			{ index: 54.1, cost: 3.16 },
 			null,
 		],
+	},
+	{
+		id: 'deepseek-v4-1-flash',
+		name: 'DeepSeek-V4.1-Flash',
+		nonReasoning: { index: 18.5, cost: 0.43 },
+		steps: [null, null, { index: 28.7, cost: 0.46 }, null, { index: 32.4, cost: 0.6 }],
+	},
+	{
+		id: 'deepseek-v4-pro',
+		name: 'DeepSeek-V4-Pro',
+		nonReasoning: { index: 12.6, cost: 0.98 },
+		steps: [null, null, { index: 20.8, cost: 0.85 }, null, { index: 23.1, cost: 1.77 }],
+	},
+	{
+		id: 'kimi-k3-1-pro',
+		name: 'Kimi K3.1 Pro',
+		note: 'jeden wariant, bez wyboru poziomu wysiłku',
+		steps: [],
+		single: { index: 46.6, cost: 3.68 },
+	},
+	{
+		id: 'kimi-k3',
+		name: 'Kimi K3',
+		note: 'wycofany z rankingu AA',
+		steps: [{ index: 17.4, cost: 2.37 }, null, null, null, { unscored: true }],
 	},
 ];
 
