@@ -13,6 +13,7 @@
 export const shortLinks = {
 	'/go/scrum-umarl-niech-zyje-scrum': '/blog/2026-12-07-scrum-umarl-niech-zyje-scrum/',
 	'/go/aa-kill-switch/': '/blog/2026-12-09-czerwony-guzik-dla-agenta-ai-kiedy-ostatnio-go-wcisneliscie/',
+	'/go/przepis-na-kill-switch/': '/blog/2026-12-11-kill-switch-dla-agentow-ai-wytyczne-i-przepisy/',
 	'/go/forward-deployed-engineer': '/blog/2026-12-03-forward-deployed-engineer-ktos-musi-usiasc-przy-biurku-klienta/',
 };
 

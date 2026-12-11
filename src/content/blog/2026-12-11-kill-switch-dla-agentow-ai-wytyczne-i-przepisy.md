@@ -5,6 +5,7 @@ pubDate: "2026-12-11"
 tags: ["AI", "AgenticAI", "Bezpieczeństwo", "ClaudeCode", "OpenMercato"]
 draft: false
 sourceDraftId: "9ae9d7c9-fd50-47c6-bc0c-ffa4250617be"
+heroImage: "../../assets/graphic-f75aeab6-3200-494d-a759-81c7095f0487.jpg"
 ---
 
 ## Czego się dowiesz
@@ -307,13 +308,12 @@ Kolejka zgód pozwala anulować to, co jeszcze nie ruszyło. Operację już wyko
 
 ## Ale jest haczyk
 
-- **Open Mercato.** Dokumentacja modułu nie opisuje ogólnego API do przerwania działającego agenta. Wbudowany limiter czatu przy awarii przepuszcza ruch, więc nie zastępuje własnego licznika, który w takiej sytuacji blokuje zapisy.
 - **Claude Code.** W jednym ze zgłoszeń exit 2 blokował Bash, ale nie blokował Write i Edit. Każde narzędzie testujcie osobno.
 - **OpenAI Agents SDK.** Guardrail agenta uruchomiony równolegle może zadziałać, gdy narzędzia już się wykonały. Przy zapisach liczy się guardrail na narzędziu albo tryb blokujący.
 - **LangGraph.** `GraphRecursionError` przerywa przebieg wyjątkiem. Bez obsługi tego wyjątku użytkownik dostaje zwykły błąd serwera.
 - **Bramka chroni tylko ruch, który przez nią przechodzi.** Agent z tokenem o zbyt szerokich uprawnieniach może zrobić szkodę zwykłym `curl`. Czarna lista rozpozna tylko przewidziane warianty. W PocketOS token leżał w pliku niezwiązanym z bieżącym zadaniem, a jedno wywołanie API usunęło wolumen z bazą.
 
-## Jeśli macie na to tylko godzinę
+## Jeśli macie na to tylko ograniczony czas / zasoby
 
 1. **Ustawcie limit pętli.** `maxSteps`, `max_turns` albo `recursion_limit`, zależnie od platformy.
 2. **Zablokujcie rozpoznane operacje o dużym wpływie.** W wersji testowej hook albo guardrail może je tylko odrzucić. Dopiero mechanizm zatwierdzania przekazuje decyzję człowiekowi.
