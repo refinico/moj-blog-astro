@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" font-family="Inter, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Kolejność wdrożenia wyłącznika agenta</title>
+  <desc id="d">Najpierw decyzje o operacjach dużego wpływu, normalnym tempie, skali pracy i odpowiedzialności. Lokalne MVP obejmuje bramkę, limit pętli i flagę narzędzi, ale nadaje się tylko do testów lub trybu read-only. Przed produkcyjnymi zapisami potrzebne są kolejka zgód, wspólny licznik i zewnętrzny wyłącznik sesji, kluczy, modelu, sieci oraz restartu. Co miesiąc odbywa się próba.</desc>
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#4B5563"/></marker>
+  </defs>
+  <rect width="600" height="560" rx="16" fill="#FFFFFF"/>
+  <text x="24" y="38" font-size="20" font-weight="700" fill="#1F2937">Kolejność wdrożenia</text>
+  <text x="24" y="62" font-size="13" fill="#4B5563">MVP to wersja testowa. Przed produkcyjnymi zapisami potrzebny jest pełny wyłącznik.</text>
+
+  <rect x="14" y="184" width="578" height="80" rx="12" fill="#EEF5FC"/>
+  <rect x="14" y="304" width="578" height="88" rx="12" fill="#FAECE7"/>
+
+  <g font-size="11.5" font-weight="700" fill="#6B7280">
+    <text x="24" y="124" font-size="13">Decyzje</text>
+    <text x="24" y="208">MVP: test</text>
+    <text x="24" y="227">lub read-only</text>
+    <text x="24" y="318">Przed</text>
+    <text x="24" y="336">zapisami</text>
+    <text x="24" y="354">produkcyjnymi</text>
+    <text x="24" y="504" font-size="13">Co miesiąc</text>
+  </g>
+
+  <g stroke="#4B5563" stroke-width="1.6" fill="none" marker-end="url(#g)">
+    <line x1="180" y1="150" x2="180" y2="182"/>
+    <line x1="344" y1="150" x2="344" y2="182"/>
+    <line x1="508" y1="150" x2="508" y2="182"/>
+    <line x1="180" y1="256" x2="180" y2="302"/>
+    <path d="M300 150H258V288H318V302"/>
+    <line x1="508" y1="256" x2="508" y2="302"/>
+    <line x1="190" y1="384" x2="268" y2="462"/>
+    <line x1="344" y1="384" x2="344" y2="462"/>
+    <line x1="498" y1="384" x2="420" y2="462"/>
+  </g>
+
+  <g fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2">
+    <rect x="104" y="84" width="152" height="66" rx="12"/>
+    <rect x="268" y="84" width="152" height="66" rx="12"/>
+    <rect x="432" y="84" width="152" height="66" rx="12"/>
+  </g>
+  <rect x="104" y="190" width="152" height="66" rx="12" fill="#E6F1FB" stroke="#185FA5" stroke-width="2"/>
+  <rect x="268" y="190" width="152" height="66" rx="12" fill="#E6F1FB" stroke="#185FA5" stroke-width="2"/>
+  <rect x="432" y="190" width="152" height="66" rx="12" fill="#E6F1FB" stroke="#185FA5" stroke-width="2"/>
+  <rect x="104" y="312" width="152" height="72" rx="12" fill="#FFFFFF" stroke="#993C1D" stroke-width="1.5"/>
+  <rect x="268" y="312" width="152" height="72" rx="12" fill="#FFFFFF" stroke="#993C1D" stroke-width="1.5"/>
+  <rect x="432" y="312" width="152" height="72" rx="12" fill="#FFFFFF" stroke="#993C1D" stroke-width="1.5"/>
+  <rect x="214" y="464" width="260" height="66" rx="12" fill="#FAECE7" stroke="#993C1D" stroke-width="1.5"/>
+
+  <g text-anchor="middle">
+    <g font-size="15" font-weight="700" fill="#1F2937">
+      <text x="180" y="106">Co ma duży</text>
+      <text x="180" y="124">wpływ?</text>
+      <text x="344" y="106">Jakie tempo</text>
+      <text x="344" y="124">i skala pracy?</text>
+      <text x="508" y="106">Kto zatrzymuje</text>
+      <text x="508" y="124">i wznawia?</text>
+      <text x="180" y="212">Bramka przed</text>
+      <text x="180" y="230">wykonaniem</text>
+      <text x="344" y="223">Limit pętli</text>
+      <text x="508" y="212">Lokalna flaga</text>
+      <text x="508" y="230">MVP</text>
+      <text x="180" y="335">Kolejka zgód</text>
+      <text x="344" y="328">Wspólny licznik</text>
+      <text x="344" y="346">tempa</text>
+      <text x="508" y="328">Zewnętrzny</text>
+      <text x="508" y="346">wyłącznik</text>
+      <text x="344" y="490">Próba z pomiarem czasu</text>
+    </g>
+    <g font-size="12" fill="#374151">
+      <text x="180" y="141">pytanie 1</text>
+      <text x="344" y="141">pytanie 2, logi</text>
+      <text x="508" y="141">pytania 5 i 7</text>
+      <text x="180" y="247">hook, guardrail</text>
+      <text x="344" y="240">kroki, czas, budżet</text>
+      <text x="508" y="247">tylko objęte narzędzia</text>
+      <text x="180" y="357">decyzja, TTL</text>
+      <text x="180" y="374">ponowna kontrola</text>
+      <text x="344" y="365">atomowo, fail-closed</text>
+      <text x="508" y="363">sesja, klucze, model</text>
+      <text x="508" y="379">sieć i blokada restartu</text>
+      <text x="344" y="511">sesja, zadania, restart, wznowienie</text>
+    </g>
+  </g>
+</svg>

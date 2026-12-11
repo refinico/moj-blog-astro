@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640" font-family="Inter, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Docelowy graf stanów agenta po wciśnięciu guzika</title>
+  <desc id="d">Model docelowy. Agent może działać, czekać na zgodę albo mieć przerwany przebieg po limicie. Z każdego z tych stanów guzik prowadzi do stanu Wyłączony, w którym sesja, klucze, model i sieć są odcięte. Następuje kwarantanna z przeglądem logów i zadań. Wznowienie wymaga drugiej osoby, nowych poświadczeń i testu.</desc>
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#4B5563"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#993C1D"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#185FA5"/></marker>
+  </defs>
+  <rect width="600" height="640" rx="16" fill="#FFFFFF"/>
+  <text x="24" y="38" font-size="20" font-weight="700" fill="#1F2937">Co ma zrobić docelowy guzik</text>
+  <text x="24" y="62" font-size="13.5" fill="#4B5563">Model docelowy, nie opis każdego SDK. Zatrzymuje jedna osoba.</text>
+
+  <g stroke="#4B5563" stroke-width="1.6" fill="none">
+    <line x1="236" y1="164" x2="160" y2="226" marker-start="url(#g)" marker-end="url(#g)"/>
+    <line x1="364" y1="164" x2="440" y2="226" marker-start="url(#g)" marker-end="url(#g)"/>
+    <line x1="300" y1="444" x2="300" y2="514" marker-end="url(#g)"/>
+  </g>
+  <g stroke="#993C1D" stroke-width="1.8" stroke-dasharray="6 5" fill="none">
+    <line x1="300" y1="164" x2="300" y2="378" marker-end="url(#r)"/>
+    <line x1="160" y1="290" x2="236" y2="378" marker-end="url(#r)"/>
+    <line x1="440" y1="290" x2="364" y2="378" marker-end="url(#r)"/>
+  </g>
+  <path d="M200 548H14V132H198" stroke="#185FA5" stroke-width="1.8" fill="none" marker-end="url(#b)"/>
+
+  <rect x="200" y="100" width="200" height="64" rx="12" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.5"/>
+  <rect x="34" y="226" width="200" height="64" rx="12" fill="#FDF3E1" stroke="#B7791F" stroke-width="1.5"/>
+  <rect x="366" y="226" width="200" height="64" rx="12" fill="#FDF3E1" stroke="#B7791F" stroke-width="1.5"/>
+  <rect x="190" y="380" width="220" height="64" rx="12" fill="#FAECE7" stroke="#993C1D" stroke-width="2"/>
+  <rect x="200" y="516" width="200" height="64" rx="12" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+
+  <g text-anchor="middle" fill="#1F2937">
+    <g font-size="17" font-weight="700">
+      <text x="300" y="127">Działa</text>
+      <text x="134" y="253">Czeka na zgodę</text>
+      <text x="466" y="253">Przebieg przerwany</text>
+      <text x="300" y="407">Wyłączony</text>
+      <text x="300" y="543">Kwarantanna</text>
+    </g>
+    <g font-size="13.5" fill="#374151">
+      <text x="300" y="150">zwykła praca agenta</text>
+      <text x="134" y="276">akcja w kolejce zgód</text>
+      <text x="466" y="276">limit lub tempo, bez ponowienia</text>
+      <text x="300" y="430">sesja, klucze, model i sieć odcięte</text>
+      <text x="300" y="566">logi i decyzje o zadaniach</text>
+    </g>
+  </g>
+
+  <g font-size="13.5" fill="#374151">
+    <text x="40" y="190">akcja o dużym wpływie</text>
+    <text x="40" y="208">powrót po decyzji</text>
+    <text x="424" y="190">limit kroków lub tempa</text>
+    <text x="424" y="208">powrót po sprawdzeniu</text>
+    <text x="314" y="474">blokada restartu</text>
+    <text x="314" y="492">przegląd zadań w toku</text>
+    <text x="26" y="486" font-weight="700" fill="#1F2937">wznowienie</text>
+    <text x="26" y="506">druga osoba</text>
+    <text x="26" y="524">nowe poświadczenia</text>
+    <text x="26" y="542">ponowny test</text>
+  </g>
+  <rect x="208" y="316" width="184" height="24" rx="12" fill="#FFFFFF"/>
+  <text x="300" y="333" font-size="14" font-weight="700" fill="#1F2937" text-anchor="middle">guzik z każdego stanu</text>
+  <text x="300" y="615" font-size="13" fill="#374151" text-anchor="middle">Zadania: anuluj, bezpiecznie domknij albo oddaj człowiekowi.</text>
+</svg>
