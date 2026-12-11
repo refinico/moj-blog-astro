@@ -4,6 +4,7 @@ description: "Konkretne konfiguracje dla Open Mercato, Claude Code, OpenAI Agent
 pubDate: "2026-12-11"
 tags: ["AI", "AgenticAI", "Bezpieczeństwo", "ClaudeCode", "OpenMercato"]
 draft: false
+sourceDraftId: "9ae9d7c9-fd50-47c6-bc0c-ffa4250617be"
 ---
 
 ## Czego się dowiesz

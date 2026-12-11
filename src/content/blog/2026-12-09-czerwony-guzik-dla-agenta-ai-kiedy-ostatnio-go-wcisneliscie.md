@@ -4,6 +4,7 @@ description: "Firmy wierzą, że zatrzymają agenta AI w kwadrans, ale tylko co 
 pubDate: "2026-12-09"
 tags: ["AI", "AgenticAI", "Bezpieczeństwo", "Governance", "ProductOwner"]
 draft: false
+sourceDraftId: "a51e75bb-02b5-4224-b20f-2c1240596e1e"
 heroImage: "../../assets/graphic-74772fe4-e9a8-46cb-ba76-3245937789e4.jpg"
 ---
 
