@@ -1,7 +1,7 @@
 ---
 title: "Ta sama cena, nowy mózg. Opus 5.6 i Sonnet 5.6 okiem PO"
 description: "Nowe modele Anthropic kosztują tyle co poprzednie, a potrafią wyraźnie więcej. Sprawdzamy, gdzie widać skok, gdzie jest krok w tył i co przetestować, zanim przepniecie na nie zespół."
-pubDate: "2026-12-21"
+pubDate: "2026-12-22"
 tags: ["AI", "Claude", "AgenticAI", "Koszty", "ProductOwner"]
 draft: false
 heroImage: "../../assets/opus-5-6-sonnet-5-6-nowy-mozg.jpg"
