@@ -15,6 +15,7 @@ import {
 	formatDownloads,
 	formatStars,
 	langGroup,
+	plural,
 	type Framework,
 	type LangFilter,
 } from '../../data/frameworki-agentow-ai';
@@ -27,6 +28,7 @@ const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent('Framew
 const linkedInUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
 
 const pad = (n: number) => String(n).padStart(2, '0');
+const pozycje = (n: number) => plural(n, 'pozycje', 'pozycji');
 const langSlug = (lang: LangFilter) => (lang === '.NET' ? 'dotnet' : lang.toLowerCase());
 const langSlugs = (f: Framework) =>
 	[...new Set(f.langs.map(langGroup).filter((g): g is LangFilter => g !== null).map(langSlug))].join(' ');
@@ -57,7 +59,7 @@ const stats = [
 ];
 
 const marquee = [
-	`${FRAMEWORK_COUNT} POZYCJI`,
+	`${FRAMEWORK_COUNT} ${pozycje(FRAMEWORK_COUNT).toUpperCase()}`,
 	`${CATEGORIES.length} KATEGORII`,
 	`STAN NA ${STAN_NA.toUpperCase()}`,
 	'DANE Z GITHUB, PYPI I NPM',
@@ -92,7 +94,9 @@ const jump = [
 					<span class="line"><span class="underline">NA DZIŚ.</span></span>
 				</h1>
 				<div class="aitl-hero-sub">
-					{FRAMEWORK_COUNT} frameworków, SDK, platform i standardów w {CATEGORIES.length} kategoriach. Wersje,
+					{FRAMEWORK_COUNT}{' '}
+					{plural(FRAMEWORK_COUNT, 'frameworki, SDK, platformy i standardy', 'frameworków, SDK, platform i standardów')}{' '}
+					w {CATEGORIES.length} kategoriach. Wersje,
 					licencje, gwiazdki i pobrania sprawdzone u źródła, a do tego werdykt: co wybrać, kiedy i dlaczego.
 					Bez linków afiliacyjnych.
 				</div>
@@ -100,7 +104,7 @@ const jump = [
 			<div class="aitl-hero-side">
 				<div class="aitl-hero-stamp" aria-hidden="true">
 					<div class="num">{FRAMEWORK_COUNT}</div>
-					<div class="lbl">POZYCJI W PORÓWNANIU</div>
+					<div class="lbl">{pozycje(FRAMEWORK_COUNT).toUpperCase()} W PORÓWNANIU</div>
 				</div>
 				<div class="aitl-hero-stat-grid">
 					{
@@ -332,7 +336,7 @@ const jump = [
 			<div class="fw-section-head fw-wrap">
 				<div class="aitl-list-tag">SEKCJA_04 ✦ KATALOG</div>
 				<h2 class="aitl-list-title" id="katalog-title">
-					Pełny katalog: {FRAMEWORK_COUNT} pozycji w {CATEGORIES.length} kategoriach
+					Pełny katalog: {FRAMEWORK_COUNT} {pozycje(FRAMEWORK_COUNT)} w {CATEGORIES.length} kategoriach
 				</h2>
 				<p class="aitl-list-desc">
 					Frameworki, SDK, platformy, standardy i narzędzia produkcyjne. Szukaj po nazwie albo zastosowaniu i
@@ -409,7 +413,7 @@ const jump = [
 							<div class="aitl-list-section" id={`kat-${cat.id}`} data-cat={cat.id}>
 								<div class="aitl-list-head">
 									<div class="aitl-list-tag">
-										KAT_{pad(ci + 1)} ✦ {cat.items.length} {cat.items.length >= 5 ? 'POZYCJI' : 'POZYCJE'}
+										KAT_{pad(ci + 1)} ✦ {cat.items.length} {pozycje(cat.items.length).toUpperCase()}
 									</div>
 									<h3 class="aitl-list-title">{cat.name}</h3>
 									<div class="aitl-list-desc">{cat.desc}</div>
@@ -602,8 +606,9 @@ const jump = [
 				<h2 id="zrodla-title">Źródła i linki</h2>
 				<p class="fw-method">
 					<strong>Jak liczyliśmy.</strong> Gwiazdki pochodzą z API GitHuba. Pobrania to suma z ostatnich 30 dni
-					według pypistats.org i api.npmjs.org. Wersje to najnowsze wydania w PyPI, npm albo na GitHubie.
-					Wszystko odczytaliśmy {STAN_NA}.
+					według pypistats.org i api.npmjs.org. Wersje to najnowsze wydania w PyPI, npm, Maven Central albo
+					na GitHubie. Gdy projekt wydaje nową wersję pod inną nazwą pakietu (MCP, Microsoft Copilot SDK), sumujemy
+					stary i nowy pakiet. Wszystko odczytaliśmy {STAN_NA}.
 				</p>
 				<ul class="fw-sources">
 					{
