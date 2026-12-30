@@ -1,16 +1,16 @@
 ---
 /**
- * Wykres punktowy: Indeks AA v5 (oś Y) a koszt jednego zadania (oś X, skala logarytmiczna).
+ * Wykres punktowy: Indeks AA v5.1 (oś Y) a koszt jednego zadania (oś X, skala logarytmiczna).
  * Dane z src/data/modele-ai-2026.ts. Kolor = dostęp (API albo otwarte wagi), podpisy przy punktach.
  */
-import { MODELS, pl, priceLabel, usd } from '../data/modele-ai-2026';
+import { MODELS, STAN_NA, pl, priceLabel, usd } from '../data/modele-ai-2026';
 
 const W = 760;
 const H = 460;
 const M = { top: 24, right: 24, bottom: 58, left: 56 };
 const PW = W - M.left - M.right;
 const PH = H - M.top - M.bottom;
-const X_MIN = 0.3;
+const X_MIN = 0.2;
 const X_MAX = 40;
 const Y_MAX = 70;
 const LOG_MIN = Math.log10(X_MIN);
@@ -20,33 +20,34 @@ const sx = (v: number) => M.left + ((Math.log10(v) - LOG_MIN) / LOG_SPAN) * PW;
 const sy = (v: number) => M.top + (1 - v / Y_MAX) * PH;
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
-const xTicks = [0.5, 1, 2, 5, 10, 20];
+const xTicks = [0.2, 0.5, 1, 2, 5, 10, 20];
 const yTicks = [0, 10, 20, 30, 40, 50, 60, 70];
 
 type Anchor = 'start' | 'middle' | 'end';
 /** Ręczne położenie podpisów, żeby się nie nakładały (dx, dy względem punktu). */
 const LABELS: Record<string, { dx: number; dy: number; anchor: Anchor }> = {
+	'claude-opus-5-6': { dx: 0, dy: -12, anchor: 'middle' },
 	'claude-fable-5-2': { dx: -6, dy: -10, anchor: 'end' },
-	'gpt-6-2-astra': { dx: -6, dy: -12, anchor: 'end' },
-	'gemini-4-neon': { dx: 0, dy: -13, anchor: 'middle' },
-	'gemini-4-carbon': { dx: 8, dy: -6, anchor: 'start' },
-	'claude-opus-5-5': { dx: 9, dy: 4, anchor: 'start' },
+	'gpt-6-3-astra': { dx: -8, dy: -4, anchor: 'end' },
+	'gemini-4-neon': { dx: 9, dy: 4, anchor: 'start' },
+	'claude-sonnet-5-6': { dx: -9, dy: -4, anchor: 'end' },
+	'gemini-4-carbon': { dx: 9, dy: 4, anchor: 'start' },
+	'gemini-helium': { dx: 0, dy: 19, anchor: 'middle' },
 	'gpt-6-2-sol': { dx: -9, dy: 4, anchor: 'end' },
-	'claude-sonnet-5-5': { dx: 9, dy: 4, anchor: 'start' },
-	'gemini-4-hydrogen': { dx: 9, dy: 4, anchor: 'start' },
-	'gpt-6-1-terra': { dx: 9, dy: 4, anchor: 'start' },
-	'glm-5-4': { dx: 9, dy: 4, anchor: 'start' },
-	'claude-haiku-5-5': { dx: 12, dy: 6, anchor: 'start' },
+	'gpt-6-1-terra': { dx: -9, dy: 4, anchor: 'end' },
+	'kimi-k3-2-flash': { dx: -9, dy: 4, anchor: 'end' },
 	'kimi-k3-1-pro': { dx: 9, dy: 4, anchor: 'start' },
-	'deepseek-v4-1-flash': { dx: 9, dy: -2, anchor: 'start' },
+	'deepseek-v4-1-flash': { dx: 9, dy: 0, anchor: 'start' },
+	'mistral-5-flash': { dx: -9, dy: 2, anchor: 'end' },
+	'mistral-5-nano': { dx: -9, dy: 4, anchor: 'end' },
+	'glm-5-4': { dx: 9, dy: 4, anchor: 'start' },
+	'claude-haiku-5-5': { dx: 9, dy: 4, anchor: 'start' },
 	'inkling-2-small': { dx: 9, dy: 4, anchor: 'start' },
-	'glm-5-3-flash': { dx: 9, dy: 4, anchor: 'start' },
-	'muse-spark-open': { dx: 9, dy: -2, anchor: 'start' },
-	'deepseek-v4-pro': { dx: 9, dy: 8, anchor: 'start' },
+	'glm-5-3-flash': { dx: -9, dy: 4, anchor: 'end' },
+	'mistral-large-4': { dx: 9, dy: 4, anchor: 'start' },
+	'gpt-6-luna': { dx: 9, dy: 4, anchor: 'start' },
 	'inkling-2-mini': { dx: 9, dy: 4, anchor: 'start' },
-	'nemotron-3-5-super-vl': { dx: 9, dy: -7, anchor: 'start' },
-	inkling: { dx: -8, dy: 14, anchor: 'end' },
-	'nemotron-3-ultra': { dx: 9, dy: 4, anchor: 'start' },
+	'nemotron-3-5-super-vl': { dx: 9, dy: 4, anchor: 'start' },
 };
 
 const points = MODELS.filter((m) => m.aa).map((m) => {
@@ -90,7 +91,7 @@ const costRatio = Math.round(Math.max(...points.map((p) => p.cost)) / Math.min(.
 		<svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="msc-title msc-desc" class="msc-svg">
 			<title id="msc-title">Indeks AA a koszt jednego zadania</title>
 			<desc id="msc-desc">
-				Wykres punktowy {points.length} modeli. Oś pionowa: Indeks AA v5 w punktach. Oś pozioma: koszt
+				Wykres punktowy {points.length} modeli. Oś pionowa: Indeks AA v5.1 w punktach. Oś pozioma: koszt
 				jednego zadania z Indeksu w USD, w skali logarytmicznej. Granicę opłacalności tworzą: {frontierNames}.
 				Te same liczby są w tabeli modeli.
 			</desc>
@@ -115,7 +116,7 @@ const costRatio = Math.round(Math.max(...points.map((p) => p.cost)) / Math.min(.
 					Koszt jednego zadania z Indeksu AA, USD (skala logarytmiczna)
 				</text>
 				<text class="msc-axis-title" transform={`translate(16 ${M.top + PH / 2}) rotate(-90)`} text-anchor="middle">
-					Indeks AA v5, pkt
+					Indeks AA v5.1, pkt
 				</text>
 				<text class="msc-hint" x={M.left + 10} y={M.top + 16}>↖ wyżej i bardziej w lewo: więcej jakości za mniej</text>
 			</g>
@@ -155,7 +156,7 @@ const costRatio = Math.round(Math.max(...points.map((p) => p.cost)) / Math.min(.
 	<figcaption class="msc-caption">
 		Kropka to najlepszy wariant modelu w Indeksie AA (np. Max albo Xhigh). Oś pozioma ma skalę logarytmiczną, bo
 		koszt zadania różni się tu nawet {costRatio} razy. Linia łączy modele, które dają najwyższy wynik w swoim
-		budżecie. Źródło: Artificial Analysis, odczyt 8 grudnia 2026.
+		budżecie. Źródło: Artificial Analysis, odczyt {STAN_NA}.
 	</figcaption>
 </figure>
 

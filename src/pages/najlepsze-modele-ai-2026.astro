@@ -3,7 +3,6 @@ import cover from '../assets/cover-models.png';
 import ModelScatter from '../components/ModelScatter.astro';
 import {
 	EFFORT,
-	EFFORT_ADDED_AT,
 	EFFORT_LEVELS,
 	HIGHLIGHTS,
 	MEASURES,
@@ -30,33 +29,35 @@ const title = 'Najlepsze modele AI 2026: ceny, rankingi i porównanie | Refinico
 const description = `Porównanie ${MODELS.length} modeli AI: ceny API za milion tokenów, okna kontekstu, wyniki Artificial Analysis i Arena oraz kalkulator kosztów. Stan na grudzień 2026.`;
 
 const fable = model('claude-fable-5-2');
-const astra = model('gpt-6-2-astra');
+const astra = model('gpt-6-3-astra');
 const sol = model('gpt-6-2-sol');
-const hydrogen = model('gemini-4-hydrogen');
-const opus = model('claude-opus-5-5');
-const sonnet = model('claude-sonnet-5-5');
+const helium = model('gemini-helium');
+const opus = model('claude-opus-5-6');
+const sonnet = model('claude-sonnet-5-6');
 const haiku = model('claude-haiku-5-5');
+const luna = model('gpt-6-luna');
 const dsFlash = model('deepseek-v4-1-flash');
 const kimi = model('kimi-k3-1-pro');
 const scout = model('llama-4-scout');
 
-const effort = (id: string, level: (typeof EFFORT_LEVELS)[number]) => {
+const effort = (id: string, level: (typeof EFFORT_LEVELS)[number] | 'bez') => {
 	const row = EFFORT.find((e) => e.id === id);
-	const step = row?.steps[EFFORT_LEVELS.indexOf(level)];
+	const step = level === 'bez' ? row?.nonReasoning : row?.steps[EFFORT_LEVELS.indexOf(level)];
 	if (!step || !('index' in step)) throw new Error(`Brak wyniku ${level} dla ${id}`);
 	return step;
 };
-const fableHigh = effort('claude-fable-5-2', 'High');
+const opusLow = effort('claude-opus-5-6', 'Low');
+const opusXhigh = effort('claude-opus-5-6', 'Xhigh');
+const opusMax = effort('claude-opus-5-6', 'Max');
 const fableMax = effort('claude-fable-5-2', 'Max');
 const solHigh = effort('gpt-6-2-sol', 'High');
-const sonnetMax = effort('claude-sonnet-5-5', 'Max');
-const opusMax = effort('claude-opus-5-5', 'Max');
-const flashMax = effort('deepseek-v4-1-flash', 'Max');
-const proMax = effort('deepseek-v4-pro', 'Max');
-const dsPro = model('deepseek-v4-pro');
+const solMax = effort('gpt-6-2-sol', 'Max');
+const sonnetHigh = effort('claude-sonnet-5-6', 'High');
+const astraMax = effort('gpt-6-3-astra', 'Max');
+const flashBare = effort('deepseek-v4-1-flash', 'bez');
+const flashLow = effort('deepseek-v4-1-flash', 'Low');
 
 /** Tabela wysiłku: pierwsza kolumna to wariant bez myślenia, potem poziomy z EFFORT_LEVELS. */
-const effortCols = EFFORT_LEVELS.length + 1;
 const heat = (index: number) => `--heat:${Math.round(4 + Math.max(0, index - 20) * 0.6)}%`;
 
 const priced = MODELS.filter((m) => m.output);
@@ -87,66 +88,66 @@ const toc = [
 
 const takeaways = [
 	{
-		title: 'Szczyt rankingu słono kosztuje',
-		text: `Claude Fable 5.2 ma najwyższy Indeks AA: ${pl(fable.aa!.index)} pkt. Jedno zadanie testowe kosztuje jednak ${usd(fable.aa!.costPerTask)} USD, a GPT-6.2 Astra zdobywa ${pl(astra.aa!.index)} pkt za ${usd(astra.aa!.costPerTask)} USD.`,
+		title: 'Nowy Opus przebija Fable i kosztuje mniej',
+		text: `Claude Opus 5.6 ma najwyższy Indeks AA: ${pl(opus.aa!.index)} pkt. Nawet na niższym poziomie Xhigh wyprzedza Fable 5.2 na Max (${pl(opusXhigh.index)} wobec ${pl(fableMax.index)} pkt), a zadanie kosztuje ${usd(opusXhigh.cost)} USD zamiast ${usd(fableMax.cost)} USD.`,
 	},
 	{
 		title: 'Najwięcej jakości za dolara',
-		text: `GPT-6.2 Sol daje ${pl(sol.aa!.index)} pkt za ${usd(sol.aa!.costPerTask)} USD za zadanie. Gemini 4 Hydrogen: ${pl(hydrogen.aa!.index)} pkt za ${usd(hydrogen.aa!.costPerTask)} USD i darmowy próg na testy.`,
+		text: `Claude Opus 5.6 na poziomie Low daje ${pl(opusLow.index)} pkt za ${usd(opusLow.cost)} USD za zadanie, a GPT-6.2 Sol na Max ${pl(solMax.index)} pkt za ${usd(solMax.cost)} USD. Na testy bez płacenia zostaje Gemini Helium: ${pl(helium.aa!.index)} pkt i darmowy próg.`,
 	},
 	{
-		title: 'Każdy ranking ma innego lidera',
-		text: 'Ludzie w Arena najchętniej wybierają Gemini 4 Carbon, w budowie stron wygrywa Claude Opus 5.5, a najwięcej tokenów przerabia DeepSeek-V4.1-Flash.',
+		title: 'Każdy ranking ma swojego lidera',
+		text: 'W testach AA prowadzi Claude Opus 5.6, w obu rankingach Arena GPT-6.3 Astra, a najwięcej tokenów przez OpenRouter przerabia DeepSeek-V4.1-Flash.',
 	},
 	{
-		title: 'Otwarte wagi gonią czołówkę',
-		text: `Kimi K3.1 Pro to najlepszy model z otwartymi wagami w Indeksie AA (${pl(kimi.aa!.index)} pkt). W Terminal-Bench 4.0 ma najwyższy wynik w całym zestawieniu: ${pl(HIGHLIGHTS.kimiTerminalBench)}%.`,
+		title: 'Otwarte wagi mają mocne punkty',
+		text: `Kimi K3.1 Pro to najlepszy model z otwartymi wagami w Indeksie AA (${pl(kimi.aa!.index)} pkt), wciąż daleko za czołówką. W Terminal-Bench 4.1 ma jednak drugi wynik w całym zestawieniu: ${pl(HIGHLIGHTS.kimiTerminalBench)}%.`,
 	},
 ];
 
 const useCases = [
 	{
 		label: 'Najtrudniejsze problemy',
-		pick: fable,
-		why: `Najwyższy wynik w Indeksie AA i ${pl(HIGHLIGHTS.fableHleDiamond)}% w HLE-Diamond, najtrudniejszym teście wiedzy w Indeksie.`,
-		alt: 'GPT-6.2 Astra, gdy liczy się koszt zadania.',
+		pick: opus,
+		why: `Najwyższy wynik w Indeksie AA: ${pl(opus.aa!.index)} pkt.`,
+		alt: `Claude Fable 5.2, gdy liczy się sama wiedza: ${pl(HIGHLIGHTS.fableHleDiamond)}% w HLE-Diamond, najlepszy wynik w zestawieniu, przy ${usd(fable.aa!.costPerTask)} USD za zadanie.`,
 	},
 	{
 		label: 'Kod i agenci',
-		pick: opus,
-		why: `W Arena WebDev ma tyle samo punktów co Fable 5.2, a za token płacimy o połowę mniej: ${pl(opus.input!.value, 0)} / ${pl(opus.output!.value, 0)} USD.`,
-		alt: `Claude Sonnet 5.5, trzeci w WebDev, za ${pl(sonnet.input!.value, 0)} / ${pl(sonnet.output!.value, 0)} USD.`,
+		pick: sonnet,
+		why: `W FrontierCode 2.0 na poziomie High ma ${pl(HIGHLIGHTS.sonnetFrontierCode)}%, niewiele mniej niż najlepszy Opus 5.6 (${pl(HIGHLIGHTS.opusFrontierCode)}%), a za token płacimy o połowę mniej: ${pl(sonnet.input!.value, 0)} / ${pl(sonnet.output!.value, 0)} USD.`,
+		alt: `GPT-6.3 Astra, lider Arena WebDev, za ${pl(astra.input!.value, 0)} / ${pl(astra.output!.value, 0)} USD.`,
 	},
 	{
 		label: 'Codzienna praca zespołu',
 		pick: sol,
 		why: `Na poziomie High daje ${pl(solHigh.index)} pkt za ${usd(solHigh.cost)} USD za zadanie. Dobry punkt startu dla asystentów i automatyzacji.`,
-		alt: `Gemini 4 Hydrogen, gdy liczy się szybkość (${hydrogen.aa!.speed} tok./s).`,
+		alt: `Gemini Helium, gdy liczy się szybkość (${helium.aa!.speed} tok./s).`,
 	},
 	{
 		label: 'Duże wolumeny',
 		pick: dsFlash,
-		why: `${usd(dsFlash.input!.value)} / ${usd(dsFlash.output!.value)} USD poza szczytem, ${dsFlash.aa!.speed} tok./s i otwarte wagi.`,
-		alt: `Claude Haiku 5.5 za ${usd(haiku.input!.value)} / ${usd(haiku.output!.value)} USD, gdy prompt nie przekracza 100K tokenów.`,
+		why: `${usd(dsFlash.input!.value)} / ${usd(dsFlash.output!.value)} USD poza szczytem, ${dsFlash.aa!.speed} tok./s, otwarte wagi i pierwsze miejsce w zużyciu tokenów na OpenRouter.`,
+		alt: `GPT-6 Luna albo Claude Haiku 5.5 za ${usd(luna.input!.value)} / ${usd(luna.output!.value)} USD. Stawka Haiku obowiązuje do 100K tokenów promptu.`,
 	},
 	{
 		label: 'Własny serwer lub laptop',
 		pick: model('inkling-2-mini'),
 		why: '26,4 mld parametrów, z czego 3,4 mld aktywnych, i około 20 GB pamięci. Od premiery działa w Ollama, vLLM i SGLang.',
-		alt: 'większe otwarte modele: Kimi K3.1 Pro i DeepSeek-V4.1-Flash.',
+		alt: 'Mistral 5 Nano, który według Mistrala uruchomimy na jednym GPU serwerowym (Nvidia Hopper), albo większe DeepSeek-V4.1-Flash i Kimi K3.1 Pro.',
 	},
 	{
 		label: 'Bardzo długie dokumenty',
-		pick: scout,
-		why: `${scout.context} tokenów okna w specyfikacji, od ${usd(scout.input!.from ?? scout.input!.value)} USD za milion tokenów wejścia.`,
-		alt: 'wśród zamkniętych Claude i Gemini 4 liczą jedną stawkę aż do 1M tokenów.',
+		pick: helium,
+		why: `1M tokenów w jednej stawce, ${usd(helium.input!.value)} USD za milion tokenów wejścia i ${helium.aa!.speed} tok./s.`,
+		alt: `Llama 4 Scout ma w specyfikacji ${scout.context}, ale u dostawców z OpenRouter tylko do 328K tokenów.`,
 	},
 ];
 
 const gotchas = [
 	{
 		title: 'Długi prompt zmienia cennik.',
-		text: 'GPT-6.2 i GPT-6.1 drożeją powyżej 272K tokenów wejścia, a Claude Haiku 5.5 powyżej 100K. Fable, Opus, Sonnet i Gemini 4 liczą jedną stawkę aż do 1M.',
+		text: 'GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra i GPT-6 Luna drożeją powyżej 272K tokenów wejścia, i to dla całego zapytania. Claude Haiku 5.5 powyżej 100K. Fable, Opus, Sonnet i Gemini liczą jedną stawkę aż do 1M.',
 	},
 	{
 		title: 'Szczyt DeepSeek to polski poranek.',
@@ -158,22 +159,34 @@ const gotchas = [
 	},
 	{
 		title: 'Cenniki zmieniają się co kilka tygodni.',
-		text: 'Google wygasza Gemini 4 Argon 15 grudnia 2026, a od 1 stycznia 2027 podwaja ceny Gemini 3.8 Flash.',
+		text: 'Google wycofało Gemini 4 Argon 15 grudnia 2026, a od 1 stycznia 2027 podwaja ceny Gemini 3.8 Flash.',
+	},
+	{
+		title: 'Ta sama nazwa albo cena, inny model.',
+		text: 'Pod nazwą deepseek-flash działa od 14 grudnia wersja 1214, a w Opus 5.6 i Sonnet 5.6 nie da się wyłączyć myślenia. Przed zmianą sprawdzamy integracje na własnych zadaniach.',
+	},
+	{
+		title: 'Nowy Indeks AA, inne punkty.',
+		text: 'Od 18 grudnia 2026 AA liczy Indeks w wersji 5.1. Nie porównujemy go wprost z v5, więc wszystkie wyniki AA na tej stronie pochodzą z nowego odczytu.',
+	},
+	{
+		title: 'Więcej wysiłku to nie zawsze lepszy wynik.',
+		text: `GPT-6.3 Astra w trybie Persistent kosztuje 32,18 USD za zadanie i daje mniej punktów niż tryb Max za ${usd(astraMax.cost)} USD.`,
 	},
 	{
 		title: 'Otwarte wagi to nie zawsze open source.',
-		text: 'Inkling 2 Mini ma licencję Apache 2.0, ale Muse Spark Open i Kimi K3 mają własne licencje. Czytamy je przed wdrożeniem w firmie.',
+		text: 'Inkling 2 Mini ma licencję Apache 2.0, a DeepSeek-V4.1-Flash MIT. Mistral 5, GLM-5.4, Muse Spark Open i Kimi K3 mają własne licencje. Czytamy je przed wdrożeniem w firmie.',
 	},
 	{
 		title: 'Cache działa tylko przy powtarzalnym początku promptu.',
-		text: 'Odczyt z cache kosztuje ułamek stawki wejścia, ale tylko dla identycznego prefiksu. Modele Gemini 4 obsługują wyłącznie cache automatyczny.',
+		text: 'Odczyt z cache kosztuje ułamek stawki wejścia, ale tylko dla identycznego prefiksu. Modele Gemini Carbon, Neon i Helium obsługują wyłącznie cache automatyczny.',
 	},
 ];
 
 const practice = [
 	{
 		title: 'Zaczynamy od średniej półki.',
-		text: 'GPT-6.2 Sol, Gemini 4 Hydrogen albo Claude Sonnet 5.5 na niższym poziomie wysiłku. Topowy model dostaje tylko trudne przypadki.',
+		text: 'GPT-6.2 Sol, Gemini Helium albo Claude Sonnet 5.6 na niższym poziomie wysiłku. Topowy model dostaje tylko trudne przypadki.',
 	},
 	{
 		title: 'Liczymy koszt zadania, nie tokenu.',
@@ -197,16 +210,17 @@ const sources = [
 	{
 		group: 'Cenniki',
 		items: [
-			{ who: 'Google', what: '„Gemini API pricing”', when: 'stan na 8.12.2026', url: provider('google').url },
-			{ who: 'Anthropic', what: '„Pricing”', when: 'stan na 8.12.2026', url: provider('anthropic').url },
-			{ who: 'OpenAI', what: '„API pricing”', when: 'stan na 8.12.2026', url: provider('openai').url },
-			{ who: 'DeepSeek', what: '„Models & Pricing”', when: 'stan na 8.12.2026', url: provider('deepseek').url },
-			{ who: 'Z.ai', what: '„Pricing”', when: 'stan na 8.12.2026', url: provider('zai').url },
-			{ who: 'Moonshot AI', what: '„Kimi API pricing”', when: 'stan na 8.12.2026', url: provider('moonshot').url },
+			{ who: 'Google', what: '„Gemini API pricing”', when: 'stan na 30.12.2026', url: provider('google').url },
+			{ who: 'Anthropic', what: '„Pricing”', when: 'stan na 30.12.2026', url: provider('anthropic').url },
+			{ who: 'OpenAI', what: '„API pricing”', when: 'stan na 30.12.2026', url: provider('openai').url },
+			{ who: 'Mistral AI', what: '„API pricing”', when: 'stan na 30.12.2026', url: provider('mistral').url },
+			{ who: 'DeepSeek', what: '„Models & Pricing”', when: 'stan na 30.12.2026', url: provider('deepseek').url },
+			{ who: 'Z.ai', what: '„Pricing”', when: 'stan na 30.12.2026', url: provider('zai').url },
+			{ who: 'Moonshot AI', what: '„Kimi API pricing”', when: 'stan na 30.12.2026', url: provider('moonshot').url },
 			{
 				who: 'OpenRouter',
 				what: 'ceny dostawców hostujących modele z otwartymi wagami',
-				when: 'stan na 8.12.2026',
+				when: 'stan na 30.12.2026',
 				links: MODELS.filter((m) => m.priceUrl?.startsWith('https://openrouter.ai')).map((m) => ({
 					label: m.name,
 					url: m.priceUrl!,
@@ -219,29 +233,38 @@ const sources = [
 		items: [
 			{
 				who: 'Artificial Analysis',
-				what: '„Artificial Analysis Intelligence Index v5”',
-				when: '27.10.2026',
-				url: 'https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5',
+				what: '„Artificial Analysis Intelligence Index v5.1”',
+				when: '18.12.2026',
+				url: 'https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1',
 			},
-			{ who: 'Artificial Analysis', what: '„LLM Leaderboard”', when: 'odczyt 8.12.2026, wiersze DeepSeek i Kimi K3.1 Pro 11.12.2026', url: 'https://artificialanalysis.ai/leaderboards/models' },
-			{ who: 'Artificial Analysis', what: '„Kimi K3”, strona modelu (poziom Low)', when: 'odczyt 11.12.2026', url: 'https://artificialanalysis.ai/models/kimi-k3' },
-			{ who: 'Arena', what: '„Text Arena”', when: '22.11.2026', url: 'https://arena.ai/leaderboard/text' },
-			{ who: 'Arena', what: '„Code Arena: WebDev”', when: '4.12.2026', url: 'https://arena.ai/leaderboard/code/webdev' },
-			{ who: 'OpenRouter', what: '„Rankings”', when: 'tydzień do 8.12.2026', url: 'https://openrouter.ai/rankings' },
+			{ who: 'Artificial Analysis', what: '„LLM Leaderboard”', when: 'odczyt 30.12.2026', url: 'https://artificialanalysis.ai/leaderboards/models' },
+			{ who: 'Arena', what: '„Text Arena”', when: '28.12.2026', url: 'https://arena.ai/leaderboard/text' },
+			{ who: 'Arena', what: '„Code Arena: WebDev”', when: '29.12.2026', url: 'https://arena.ai/leaderboard/code/webdev' },
+			{ who: 'OpenRouter', what: '„Rankings”', when: 'tydzień do 29.12.2026', url: 'https://openrouter.ai/rankings' },
 		],
 	},
 	{
 		group: 'Premiery i licencje',
 		items: [
+			{ who: 'Anthropic', what: '„Introducing Claude Opus 5.6 and Claude Sonnet 5.6”', when: '21.12.2026', url: 'https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6' },
+			{ who: 'Anthropic', what: '„Models overview”', when: 'stan na 30.12.2026', url: 'https://platform.claude.com/docs/en/about-claude/models/overview' },
+			{ who: 'Google', what: '„Gemini Helium”', when: 'stan na 30.12.2026', url: 'https://aistudio.google.com/docs/models/gemini-helium' },
+			{ who: 'Google', what: '„Gemini deprecations”', when: 'stan na 30.12.2026', url: 'https://aistudio.google.com/docs/deprecations' },
+			{ who: 'Mistral AI', what: '„Mistral 5. Nano and Flash”', when: '17.12.2026', url: 'https://mistral.ai/news/mistral-5' },
+			{ who: 'DeepSeek', what: '„DeepSeek-V4.1-Flash-1214 Update”', when: '14.12.2026', url: 'https://api-docs.deepseek.com/updates' },
+			{ who: 'Moonshot AI', what: '„Kimi K3.2 Flash”, przewodnik startowy', when: 'stan na 30.12.2026', url: 'https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart' },
 			{ who: 'Thinking Machines', what: '„Inkling 2 Mini”', when: '20.11.2026', url: provider('thinking').url },
-			{ who: 'Hugging Face', what: 'karta modelu Inkling 2 Mini (licencja Apache 2.0)', when: 'stan na 8.12.2026', url: 'https://huggingface.co/thinkingmachines/Inkling-2-Mini' },
+			{ who: 'Hugging Face', what: 'karta modelu Inkling 2 Mini (licencja Apache 2.0)', when: 'stan na 30.12.2026', url: 'https://huggingface.co/thinkingmachines/Inkling-2-Mini' },
 			{ who: 'Meta', what: '„Muse Spark Open”', when: '15.10.2026', url: provider('meta').url },
-			{ who: 'Hugging Face', what: 'karta modelu Kimi K3 (Kimi K3 License)', when: 'stan na 8.12.2026', url: 'https://huggingface.co/moonshotai/Kimi-K3' },
+			{ who: 'Hugging Face', what: 'karta modelu Kimi K3 (Kimi K3 License)', when: 'stan na 30.12.2026', url: 'https://huggingface.co/moonshotai/Kimi-K3' },
+			{ who: 'Hugging Face', what: 'karta modelu GLM-5.4 (własna licencja)', when: 'stan na 30.12.2026', url: 'https://huggingface.co/zai-org/GLM-5.4' },
 		],
 	},
 ];
 
 const RELATED_IDS = [
+	'2026-12-22-ta-sama-cena-nowy-mozg-opus-5-6-i-sonnet-5-6-okiem-po',
+	'2026-12-14-deepseek-puka-do-drzwi-mikolaj-przyjechal-z-hangzhou',
 	'2026-01-24-drozszy-token-lepszy-interes-co-naprawde-daje-skalowanie-w-c',
 	'2026-05-16-dlugi-kontekst-ma-swoja-cene-co-naprawde-zmienilo-sie-w-arch',
 	'2026-02-25-1-56-czy-3-25-jak-czytac-specyfikacje-modelu-moe-bez-wyciaga',
@@ -420,7 +443,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 											data-cache={m.cacheRead ?? ''}
 											data-aa={m.aa?.index ?? ''}
 											data-cost={m.aa?.costPerTask ?? ''}
-											data-speed={m.aa?.speed ?? ''}
+											data-speed={m.aa?.speed ?? m.speed ?? ''}
 										>
 											<th scope="row">
 												<span class="mai-prov">
@@ -459,7 +482,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 												)}
 											</td>
 											<td class="is-num">{m.aa ? usd(m.aa.costPerTask) : <span class="mai-na">b.d.</span>}</td>
-											<td class="is-num">{m.aa ? m.aa.speed : <span class="mai-na">b.d.</span>}</td>
+											<td class="is-num">{m.aa?.speed ?? m.speed ?? <span class="mai-na">b.d.</span>}</td>
 											<td>
 												<span class={`mai-pill ${m.openWeights ? 'is-open' : 'is-closed'}`}>
 													{m.openWeights ? 'Otwarte' : 'API'}
@@ -487,9 +510,9 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
 				<dl class="mai-legend-notes">
 					<div><dt>Cache</dt><dd>odczyt z pamięci podręcznej, gdy początek promptu się powtarza.</dd></div>
-					<div><dt>Indeks AA</dt><dd>wynik w Artificial Analysis Intelligence Index v5. AA na swojej stronie zaokrągla go do pełnych punktów.</dd></div>
+					<div><dt>Indeks AA</dt><dd>wynik w Artificial Analysis Intelligence Index v5.1. AA na swojej stronie zaokrągla go do pełnych punktów.</dd></div>
 					<div><dt>Koszt zadania</dt><dd>ile w USD kosztowało średnio jedno zadanie z Indeksu AA.</dd></div>
-					<div><dt>b.d.</dt><dd>brak danych w źródle.</dd></div>
+					<div><dt>b.d.</dt><dd>brak danych w źródle, na przykład AA nie ocenił modelu w v5.1.</dd></div>
 				</dl>
 
 				<h3 class="mt-10 font-display text-lg font-semibold text-foreground">Przypisy do tabeli</h3>
@@ -529,8 +552,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 				<h3 class="mt-12 font-display text-xl font-semibold text-foreground lg:text-2xl">Ten sam model, inny poziom wysiłku</h3>
 				<p class="mai-lead">
 					Modele z rozumowaniem pozwalają ustawić poziom wysiłku, czyli jak długo myślą. To drugi suwak ceny obok stawki
-					za token. W komórce: Indeks AA i koszt jednego zadania. Modele DeepSeek można też uruchomić bez myślenia, a Kimi K3.1 Pro
-					ma jeden stały wariant.
+					za token. W komórce: Indeks AA i koszt jednego zadania. Modele DeepSeek można też uruchomić bez myślenia.
 				</p>
 				<div class="mai-table-wrap mt-6">
 					<table class="mai-effort">
@@ -550,30 +572,21 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 											<a href={`#model-${r.id}`}>{r.name}</a>
 											{r.note && <span class="mai-effort-note">{r.note}</span>}
 										</th>
-										{r.single ? (
-											<td class="is-num mai-effort-single" colspan={effortCols} style={heat(r.single.index)}>
-												<div class="mai-effort-single-row">
-													<b>{pl(r.single.index)}</b>
-													<span>{usd(r.single.cost)} USD</span>
-																				</div>
-											</td>
-										) : (
-											[r.nonReasoning ?? null, ...r.steps].map((s) =>
-												!s ? (
-													<td class="is-num">
-														<span class="mai-na">brak</span>
-													</td>
-												) : 'unscored' in s ? (
-													<td class="is-num">
-														<span class="mai-na">b.d.</span>
-													</td>
-												) : (
-													<td class="is-num" style={heat(s.index)}>
-														<b>{pl(s.index)}</b>
-														<span>{usd(s.cost)} USD</span>
-													</td>
-												),
-											)
+										{[r.nonReasoning ?? null, ...r.steps].map((s) =>
+											!s ? (
+												<td class="is-num">
+													<span class="mai-na">brak</span>
+												</td>
+											) : 'unscored' in s ? (
+												<td class="is-num">
+													<span class="mai-na">b.d.</span>
+												</td>
+											) : (
+												<td class="is-num" style={heat(s.index)}>
+													<b>{pl(s.index)}</b>
+													<span>{usd(s.cost)} USD</span>
+												</td>
+											),
 										)}
 									</tr>
 								))
@@ -583,24 +596,24 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 				</div>
 				<p class="mt-3 text-xs leading-relaxed text-muted-foreground">
 					<span class="font-semibold text-foreground">brak</span>: tego poziomu nie ma w zestawieniu Artificial Analysis.{' '}
-					<span class="font-semibold text-foreground">b.d.</span>: poziom jest, ale bez wyniku w Indeksie v5.
+					<span class="font-semibold text-foreground">b.d.</span>: poziom jest, ale bez wyniku w Indeksie v5.1.
 				</p>
 				<ul class="mai-insights">
 					<li>
-						<strong>Claude Fable 5.2 na poziomie High</strong> ma {pl(fableHigh.index)} pkt za {usd(fableHigh.cost)} USD. Max
-						dokłada {pl(fableMax.index - fableHigh.index)} pkt, a koszt zadania rośnie prawie trzykrotnie.
+						<strong>Claude Opus 5.6 na poziomie Low</strong> ma {pl(opusLow.index)} pkt za {usd(opusLow.cost)} USD. Max
+						dokłada {pl(opusMax.index - opusLow.index)} pkt, a koszt zadania rośnie {Math.round(opusMax.cost / opusLow.cost)} razy.
 					</li>
 					<li>
-						<strong>Claude Sonnet 5.5 kosztuje za token połowę tego, co Opus 5.5.</strong> Na poziomie Max zadanie wychodzi
-						jednak tak samo drogo: {usd(sonnetMax.cost)} wobec {usd(opusMax.cost)} USD.
+						<strong>Tańsza stawka to nie zawsze tańsze zadanie.</strong> Sonnet 5.6 kosztuje za token połowę tego, co Opus 5.6,
+						ale na poziomie High ma {pl(sonnetHigh.index)} pkt za {usd(sonnetHigh.cost)} USD, a Opus na Low {pl(opusLow.index)} pkt za {usd(opusLow.cost)} USD.
 					</li>
 					<li>
-						<strong>DeepSeek-V4.1-Flash wygrywa z DeepSeek-V4-Pro.</strong> Na poziomie Max ma {pl(flashMax.index)} pkt za {usd(flashMax.cost)} USD,
-						a Pro {pl(proMax.index)} pkt za {usd(proMax.cost)} USD. Flash jest nowszy: premiera {releaseLabel(dsFlash.released)} wobec {releaseLabel(dsPro.released)}.
+						<strong>U DeepSeek myślenie prawie nic nie kosztuje.</strong> Flash na poziomie Low ma {pl(flashLow.index)} pkt,
+						a bez myślenia {pl(flashBare.index)} pkt, przy koszcie {usd(flashLow.cost)} wobec {usd(flashBare.cost)} USD za zadanie.
 					</li>
 				</ul>
 				<p class="mt-4 text-xs text-muted-foreground">
-					Źródło: Artificial Analysis, odczyt {STAN_NA}. Wiersze DeepSeek i Kimi: odczyt {EFFORT_ADDED_AT}.
+					Źródło: Artificial Analysis, odczyt {STAN_NA}.
 				</p>
 			</div>
 		</section>
@@ -668,9 +681,10 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 					<p class="mt-5 text-xs leading-relaxed text-muted-foreground">
 						Jak liczymy: tokeny wejścia razy stawka wejścia, tokeny z cache razy stawka cache i tokeny wyjścia razy stawka
 						wyjścia. Gdy dostawca nie podaje ceny cache, liczymy pełną stawkę wejścia. Przy widełkach bierzemy górną
-						granicę. Tryb wsadowy: połowa stawki u Google, Anthropic i OpenAI, 60% stawki u Moonshot AI. Modele z
-						rozumowaniem zużywają dodatkowe tokeny wyjścia na myślenie, więc najlepiej wpisać liczbę z własnych logów, a
-						nie samą długość odpowiedzi.
+						granicę. Tryb wsadowy: połowa stawki u Google, Anthropic i OpenAI, 60% stawki u Moonshot AI (poza Kimi K3.2
+						Flash). Gdy nie mamy stawki wsadowej, liczymy pełną. Przy Llama 4 sprawdzamy okno u dostawców z OpenRouter.
+						Modele z rozumowaniem zużywają dodatkowe tokeny wyjścia na myślenie, więc najlepiej wpisać liczbę z własnych
+						logów, a nie samą długość odpowiedzi.
 					</p>
 				</div>
 				<script is:inline type="application/json" id="mai-calc-data" set:html={calcJson} />
@@ -1433,15 +1447,6 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 		font-weight: 400;
 		color: var(--muted-foreground);
 	}
-	.mai-effort td.mai-effort-single {
-		text-align: left;
-	}
-	.mai-effort-single-row {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 0.15rem 1rem;
-	}
 	/* Pierwsza kolumna zostaje na miejscu przy przewijaniu tabeli w bok (telefon). */
 	.mai-effort thead th:first-child,
 	.mai-effort tbody th[scope='row'] {
@@ -1950,7 +1955,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 						pin *= m.batch;
 						pout *= m.batch;
 						pcache *= m.batch;
-					} else flags.push('bez trybu wsadowego');
+					} else flags.push('brak stawki Batch w danych');
 				}
 				if (cache > 0 && m.cacheRead === null) flags.push('bez ceny cache');
 				if (m.approx) flags.push('widełki: górna granica');
